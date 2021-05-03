@@ -18,16 +18,18 @@ Tiến trình này sẽ được thực hiện bởi user mặc định của AW
 
 1. Truy cập **Amazon S3 Management console**.
 2. Ở thanh điều hướng, chọn **Buckets**.
-3. Chọn bucket bạn tạo cho việc lưu trữ máy ảo được export (VD: **import-bucket-20201011**)
+3. Tạo một bucket tên **export-bucket-2021**, bỏ chọn **Block all public access**
+![Create Bucket](../../../images/3/1.png?width=90pc)
 4. Trong trang thông tin bucket, chọn mục **Permissions**.
-![ACL](../../../images/3/1.png?width=90pc)
+![ACL](../../../images/3/2.png?width=90pc)
 5. Ở phía dưới, mục **Access control list (ACL)**, chọn **Edit** để thay đổi ACL.
 6. Trong trang thay đổi **Access control list (ACL)**, chọn **Add grantee**.
+![ACL](../../../images/3/3.png?width=90pc)
 7. Nhập các thông tin của grantee mới:
    - Grantee: Nhập Canonical ID của user cần thêm quyền (VD: **c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322**)
    - Objects: Chọn **Write**
    - Bucket ACL: Chọn **Read**
-![ACL](../../../images/3/2.png?width=90pc)
+![ACL](../../../images/3/4.png?width=90pc)
 {{% notice note %}}
 Ở nội dung Grantee, đối với mỗi Region khác nhau, chúng ta có các Canonical ID khác nhau tùy thuộc vào từng Region. Danh sách Canonical ID được liệt kê ở bên dưới.
 {{% /notice %}}

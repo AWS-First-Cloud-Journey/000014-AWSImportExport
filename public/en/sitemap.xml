@@ -18,17 +18,17 @@
   </url>
   
   <url>
-    <loc>/3-export-vm-from-aws/1-config-s3-for-exporting/</loc>
+    <loc>/1-deploy-application-server/</loc>
     <lastmod>1970-01-01T07:33:40+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/3-export-vm-from-aws/1-config-s3-for-exporting/"
+                href="/vi/1-deploy-application-server/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/3-export-vm-from-aws/1-config-s3-for-exporting/"
+                href="/1-deploy-application-server/"
                 />
   </url>
   
@@ -48,17 +48,17 @@
   </url>
   
   <url>
-    <loc>/1-deploy-application-server/</loc>
+    <loc>/3-export-vm-from-aws/1-config-s3-for-exporting/</loc>
     <lastmod>1970-01-01T07:33:40+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/1-deploy-application-server/"
+                href="/vi/3-export-vm-from-aws/1-config-s3-for-exporting/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/1-deploy-application-server/"
+                href="/3-export-vm-from-aws/1-config-s3-for-exporting/"
                 />
   </url>
   
@@ -164,6 +164,21 @@
                 rel="alternate"
                 hreflang="en"
                 href="/2-import-vm-to-aws/4-deploy-imported-vm/"
+                />
+  </url>
+  
+  <url>
+    <loc>/4-video/</loc>
+    <lastmod>1970-01-01T07:33:40+07:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-video/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-video/"
                 />
   </url>
   

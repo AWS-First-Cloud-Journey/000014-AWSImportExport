@@ -1,5 +1,5 @@
 +++
-title = "Config S3 bucket's ACL"
+title = "Thiết lập S3 bucket ACL"
 date = 2020
 weight = 1
 chapter = false
@@ -10,24 +10,26 @@ Khi thực hiện thao tác export instance từ AWS sang các định dạng m�
 
 Tiến trình này sẽ được thực hiện bởi user mặc định của AWS là vm-import-export@amazon.com. Vì vậy, bạn cần phải gán quyền cho user này trên S3 bucket thông qua ACL.
 
-**Contents:**
-- [Config ACL for S3 bucket](#config-acl-for-s3-bucket)
+**Nội dung**
+- [Cấu hình ACL cho S3 bucket](#cấu-hình-acl-cho-s3-bucket)
 - [Danh sách Canonical ID của user vm-import-export@amazon.com theo từng Region:](#danh-sách-canonical-id-của-user-vm-import-exportamazoncom-theo-từng-region)
 
-#### Config ACL for S3 bucket
+#### Cấu hình ACL cho S3 bucket
 
 1. Truy cập **Amazon S3 Management console**.
 2. Ở thanh điều hướng, chọn **Buckets**.
-3. Chọn bucket bạn tạo cho việc lưu trữ máy ảo được export (VD: **import-bucket-20201011**)
+3. Tạo một bucket tên **export-bucket-2021**, bỏ chọn **Block all public access**
+![Create Bucket](../../../images/3/1.png?width=90pc)
 4. Trong trang thông tin bucket, chọn mục **Permissions**.
-![ACL](../../../images/3/1.png?width=90pc)
+![ACL](../../../images/3/2.png?width=90pc)
 5. Ở phía dưới, mục **Access control list (ACL)**, chọn **Edit** để thay đổi ACL.
 6. Trong trang thay đổi **Access control list (ACL)**, chọn **Add grantee**.
+![ACL](../../../images/3/3.png?width=90pc)
 7. Nhập các thông tin của grantee mới:
    - Grantee: Nhập Canonical ID của user cần thêm quyền (VD: **c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322**)
    - Objects: Chọn **Write**
    - Bucket ACL: Chọn **Read**
-![ACL](../../../images/3/2.png?width=90pc)
+![ACL](../../../images/3/4.png?width=90pc)
 {{% notice note %}}
 Ở nội dung Grantee, đối với mỗi Region khác nhau, chúng ta có các Canonical ID khác nhau tùy thuộc vào từng Region. Danh sách Canonical ID được liệt kê ở bên dưới.
 {{% /notice %}}

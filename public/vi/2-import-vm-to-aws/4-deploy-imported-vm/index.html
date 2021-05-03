@@ -12,21 +12,21 @@
     <title>Triển khai Instance từ AMI :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1611017670" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1611017670" rel="stylesheet">
-    <link href="/css/hybrid.css?1611017670" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1611017670" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1611017670" rel="stylesheet">
-    <link href="/css/auto-complete.css?1611017670" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1611017670" rel="stylesheet">
-    <link href="/css/theme.css?1611017670" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1611017670" rel="stylesheet">
+    <link href="/css/nucleus.css?1620060539" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1620060539" rel="stylesheet">
+    <link href="/css/hybrid.css?1620060539" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1620060539" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1620060539" rel="stylesheet">
+    <link href="/css/auto-complete.css?1620060539" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1620060539" rel="stylesheet">
+    <link href="/css/theme.css?1620060539" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1620060539" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1611017670" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1620060539" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1611017670"></script>
+    <script src="/js/jquery-3.3.1.min.js?1620060539"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1611017670"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1611017670"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1620060539"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1620060539"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1611017670"></script>
+<script type="text/javascript" src="/js/search.js?1620060539"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Hyper-V" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ Hyper-V
+          <b>2.1. </b>Export máy ảo từ Onpremise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -372,6 +372,32 @@
  
 
           
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-video/" title="Video tham khảo" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-video/">
+          <b>4. </b>Video tham khảo
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
          
     </ul>
 
@@ -556,31 +582,30 @@
 <li>Truy cập vào <strong>EC2 Management console</strong>.</li>
 <li>Ở thanh điều hướng, chọn <strong>AMIs</strong>.</li>
 <li>Chọn AMI vừa được bạn import từ máy ảo (VD: <strong>import-ami-08a9efac866dfcb04</strong>). Sau đó chọn <strong>Launch</strong>.
-<img src="../../../images/2/23.png?width=90pc" alt="Deploy"></li>
+<img src="../../../images/2/16.png?width=90pc" alt="Deploy"></li>
 <li>Việc khởi tạo máy ảo sẽ được chuyển ngay đến <strong>Step 2: Choose an Instance Type</strong>.</li>
 <li>Ở trang <strong>Step 2: Choose an Instance Type</strong>, chọn loại EC2 mà bạn cần triển khai.
-<img src="../../../images/2/24.png?width=90pc" alt="Deploy"></li>
+<img src="../../../images/2/17.png?width=90pc" alt="Deploy"></li>
 <li>Chọn <strong>Review and Launch</strong>.
 
 <div class="notices note" ><p>Nếu bạn cần thiết lập các cấu hình khác cho EC2, hãy chọn <strong>Next</strong> từng mục.</p>
 </div>
 </li>
 <li>Ở trang <strong>Step 7: Review Instance Launch</strong>, kiểm tra lại các thiết lập và chọn <strong>Launch</strong>.
-<img src="../../../images/2/25.png?width=90pc" alt="Deploy"></li>
+<img src="../../../images/2/18.png?width=90pc" alt="Deploy"></li>
 <li>Ở cửa sổ <strong>Select an existing key pair or create a new key pair</strong>, chọn key pair mà bạn sử dụng, sau đó chọn <strong>Launch Instances</strong>.
-<img src="../../../images/2/26.png?width=90pc" alt="Deploy"></li>
+<img src="../../../images/2/19.png?width=90pc" alt="Deploy"></li>
 <li>Hãy chờ một chút, máy ảo sẽ được triển khai và khởi động.
-<img src="../../../images/2/27.png?width=90pc" alt="Deploy">
-<img src="../../../images/2/28.png?width=90pc" alt="Deploy"></li>
+<img src="../../../images/2/20.png?width=90pc" alt="Deploy">
+<img src="../../../images/2/21.png?width=90pc" alt="Deploy"></li>
 </ol>
-<p>Vậy là chúng đã hoàn tất việc import máy ảo từ Hyper-V lên nền tảng AWS thông qua việc tạo ra AMI từ tập tin VHDX của máy ảo.</p>
+<p>Vậy là chúng đã hoàn tất việc import máy ảo từ onpremise lên nền tảng AWS thông qua việc tạo ra AMI từ tập tin VHDX của máy ảo.</p>
 <h4 id="kiểm-thử-hoạt-động-máy-ảo-ec2">Kiểm thử hoạt động máy ảo EC2</h4>
 <p>Sau khi EC2 instance được tạo và khởi động, chúng ta sẽ thử truy cập vào instance này để kiểm tra khả năng hoạt động của máy chủ ứng dụng sau khi import.</p>
 <ol>
-<li>Sử dụng SSH Client kết nối đến EC2 Instance.
-<img src="../../../images/2/29.png?width=90pc" alt="Deploy"></li>
+<li>Sử dụng SSH Client kết nối đến EC2 Instance.</li>
 <li>Truy cập thử vào ứng dụng đã được khởi chạy trên EC2 Instance.
-<img src="../../../images/2/30.png?width=90pc" alt="Deploy"></li>
+<img src="../../../images/2/22.png?width=90pc" alt="Deploy"></li>
 </ol>
 <p>Ta thấy kết quả là máy ảo sau khi import vẫn hoạt động bình thường và khởi chạy ứng dụng.</p>
 <p>Chúng ta đã hoàn tất quá trình Import máy chủ lên AWS.</p>
@@ -794,6 +819,22 @@
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
         
@@ -816,19 +857,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1611017670"></script>
-    <script src="/js/jquery.sticky.js?1611017670"></script>
-    <script src="/js/featherlight.min.js?1611017670"></script>
-    <script src="/js/highlight.pack.js?1611017670"></script>
+    <script src="/js/clipboard.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1620060539"></script>
+    <script src="/js/jquery.sticky.js?1620060539"></script>
+    <script src="/js/featherlight.min.js?1620060539"></script>
+    <script src="/js/highlight.pack.js?1620060539"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1611017670"></script>
-    <script src="/js/learn.js?1611017670"></script>
-    <script src="/js/hugo-learn.js?1611017670"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1620060539"></script>
+    <script src="/js/learn.js?1620060539"></script>
+    <script src="/js/hugo-learn.js?1620060539"></script>
 
-    <link href="/mermaid/mermaid.css?1611017670" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1611017670"></script>
+    <link href="/mermaid/mermaid.css?1620060539" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1620060539"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Config S3 bucket&#39;s ACL on AWS Import/Export</title>
+    <title>Thiết lập S3 bucket ACL on AWS Import/Export</title>
     <link>/3-export-vm-from-aws/1-config-s3-for-exporting/</link>
-    <description>Recent content in Config S3 bucket&#39;s ACL on AWS Import/Export</description>
+    <description>Recent content in Thiết lập S3 bucket ACL on AWS Import/Export</description>
     <generator>Hugo -- gohugo.io</generator>
     <lastBuildDate>Thu, 01 Jan 1970 07:33:40 +0700</lastBuildDate>
     

@@ -12,21 +12,21 @@
     <title>Thiết lập S3 bucket ACL :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1611017670" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1611017670" rel="stylesheet">
-    <link href="/css/hybrid.css?1611017670" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1611017670" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1611017670" rel="stylesheet">
-    <link href="/css/auto-complete.css?1611017670" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1611017670" rel="stylesheet">
-    <link href="/css/theme.css?1611017670" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1611017670" rel="stylesheet">
+    <link href="/css/nucleus.css?1620060539" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1620060539" rel="stylesheet">
+    <link href="/css/hybrid.css?1620060539" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1620060539" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1620060539" rel="stylesheet">
+    <link href="/css/auto-complete.css?1620060539" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1620060539" rel="stylesheet">
+    <link href="/css/theme.css?1620060539" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1620060539" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1611017670" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1620060539" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1611017670"></script>
+    <script src="/js/jquery-3.3.1.min.js?1620060539"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1611017670"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1611017670"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1620060539"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1620060539"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1611017670"></script>
+<script type="text/javascript" src="/js/search.js?1620060539"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Hyper-V" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ Hyper-V
+          <b>2.1. </b>Export máy ảo từ Onpremise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -372,6 +372,32 @@
  
 
           
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-video/" title="Video tham khảo" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-video/">
+          <b>4. </b>Video tham khảo
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
          
     </ul>
 
@@ -556,17 +582,19 @@
 <ol>
 <li>Truy cập <strong>Amazon S3 Management console</strong>.</li>
 <li>Ở thanh điều hướng, chọn <strong>Buckets</strong>.</li>
-<li>Chọn bucket bạn tạo cho việc lưu trữ máy ảo được export (VD: <strong>import-bucket-20201011</strong>)</li>
+<li>Tạo một bucket tên <strong>export-bucket-2021</strong>, bỏ chọn <strong>Block all public access</strong>
+<img src="../../../images/3/1.png?width=90pc" alt="Create Bucket"></li>
 <li>Trong trang thông tin bucket, chọn mục <strong>Permissions</strong>.
-<img src="../../../images/3/1.png?width=90pc" alt="ACL"></li>
+<img src="../../../images/3/2.png?width=90pc" alt="ACL"></li>
 <li>Ở phía dưới, mục <strong>Access control list (ACL)</strong>, chọn <strong>Edit</strong> để thay đổi ACL.</li>
-<li>Trong trang thay đổi <strong>Access control list (ACL)</strong>, chọn <strong>Add grantee</strong>.</li>
+<li>Trong trang thay đổi <strong>Access control list (ACL)</strong>, chọn <strong>Add grantee</strong>.
+<img src="../../../images/3/3.png?width=90pc" alt="ACL"></li>
 <li>Nhập các thông tin của grantee mới:
 <ul>
 <li>Grantee: Nhập Canonical ID của user cần thêm quyền (VD: <strong>c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322</strong>)</li>
 <li>Objects: Chọn <strong>Write</strong></li>
 <li>Bucket ACL: Chọn <strong>Read</strong>
-<img src="../../../images/3/2.png?width=90pc" alt="ACL">
+<img src="../../../images/3/4.png?width=90pc" alt="ACL">
 
 <div class="notices note" ><p>Ở nội dung Grantee, đối với mỗi Region khác nhau, chúng ta có các Canonical ID khác nhau tùy thuộc vào từng Region. Danh sách Canonical ID được liệt kê ở bên dưới.</p>
 </div>
@@ -799,6 +827,22 @@
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
         
@@ -821,19 +865,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1611017670"></script>
-    <script src="/js/jquery.sticky.js?1611017670"></script>
-    <script src="/js/featherlight.min.js?1611017670"></script>
-    <script src="/js/highlight.pack.js?1611017670"></script>
+    <script src="/js/clipboard.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1620060539"></script>
+    <script src="/js/jquery.sticky.js?1620060539"></script>
+    <script src="/js/featherlight.min.js?1620060539"></script>
+    <script src="/js/highlight.pack.js?1620060539"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1611017670"></script>
-    <script src="/js/learn.js?1611017670"></script>
-    <script src="/js/hugo-learn.js?1611017670"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1620060539"></script>
+    <script src="/js/learn.js?1620060539"></script>
+    <script src="/js/hugo-learn.js?1620060539"></script>
 
-    <link href="/mermaid/mermaid.css?1611017670" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1611017670"></script>
+    <link href="/mermaid/mermaid.css?1620060539" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1620060539"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

@@ -12,21 +12,21 @@
     <title>Import máy ảo vào AWS :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1611017670" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1611017670" rel="stylesheet">
-    <link href="/css/hybrid.css?1611017670" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1611017670" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1611017670" rel="stylesheet">
-    <link href="/css/auto-complete.css?1611017670" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1611017670" rel="stylesheet">
-    <link href="/css/theme.css?1611017670" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1611017670" rel="stylesheet">
+    <link href="/css/nucleus.css?1620060539" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1620060539" rel="stylesheet">
+    <link href="/css/hybrid.css?1620060539" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1620060539" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1620060539" rel="stylesheet">
+    <link href="/css/auto-complete.css?1620060539" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1620060539" rel="stylesheet">
+    <link href="/css/theme.css?1620060539" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1620060539" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1611017670" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1620060539" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1611017670"></script>
+    <script src="/js/jquery-3.3.1.min.js?1620060539"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1611017670"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1611017670"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1620060539"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1620060539"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1611017670"></script>
+<script type="text/javascript" src="/js/search.js?1620060539"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Hyper-V" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ Hyper-V
+          <b>2.1. </b>Export máy ảo từ Onpremise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -372,6 +372,32 @@
  
 
           
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-video/" title="Video tham khảo" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-video/">
+          <b>4. </b>Video tham khảo
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
          
     </ul>
 
@@ -555,27 +581,34 @@
 <ol>
 <li>Truy cập vào <strong>IAM Management console</strong>.</li>
 <li>Ở thanh điều hướng, chọn <strong>Roles</strong>.
-<img src="../../../images/2/11.png?width=90pc" alt="S3 bucket"></li>
-<li>Nếu chưa thấy role <strong>vmimport</strong>, chọn <strong>Create role</strong> (Trường hợp bạn đã tạo, hãy kiểm tra lại quyền hạn phù hợp)</li>
-<li>Ở trang <strong>Create role</strong>, chọn <strong>AWS Services</strong>. Sau đó chọn dịch vụ EC2 rồi chọn <strong>Next: Permission</strong>.
-<img src="../../../images/2/12.png?width=90pc" alt="S3 bucket"></li>
-<li>Giữ nguyên các thiết lập mặc định ở các bước kế tiếp.</li>
-<li>Ở trang <strong>Review</strong>, thiết lập thông tin cho role.
-<ul>
-<li>Role name: <strong>vmimport</strong></li>
-<li>Giữ giá trị mặc định cho các thiết lập khác.
 <img src="../../../images/2/13.png?width=90pc" alt="S3 bucket"></li>
-</ul>
-</li>
-<li>Chọn <strong>Create role</strong>.
-<img src="../../../images/2/14.png?width=90pc" alt="S3 bucket"></li>
-<li>Chọn role vmimport ở danh sách role.</li>
-<li>Ở trang <strong>Summary</strong>, chọn <strong>Attach policies</strong> để thêm Policy cho role vừa tạo.
-<img src="../../../images/2/14a.png?width=90pc" alt="S3 bucket"></li>
-<li>Ở trang <strong>Add permissions to vmimport</strong>, chọn <strong>Create policy</strong>.</li>
-<li>Ở trang <strong>Create policy</strong>, chuyển sang sử dụng JSON, bạn sử dụng đoạn json sau để thiết lập policy cho role.</li>
+<li>Nếu chưa thấy role <strong>vmimport</strong> tiến hành tạo role vmimport.</li>
+<li>Tạo một file tên <strong>trust-policy.json</strong> có nội dung như sau</li>
 </ol>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-JSON" data-lang="JSON">{
+   <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+   <span style="color:#f92672">&#34;Statement&#34;</span>: [
+      {
+         <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+         <span style="color:#f92672">&#34;Principal&#34;</span>: { <span style="color:#f92672">&#34;Service&#34;</span>: <span style="color:#e6db74">&#34;vmie.amazonaws.com&#34;</span> },
+         <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;sts:AssumeRole&#34;</span>,
+         <span style="color:#f92672">&#34;Condition&#34;</span>: {
+            <span style="color:#f92672">&#34;StringEquals&#34;</span>:{
+               <span style="color:#f92672">&#34;sts:Externalid&#34;</span>: <span style="color:#e6db74">&#34;vmimport&#34;</span>
+            }
+         }
+      }
+   ]
+}
+</code></pre></div><ol start="5">
+<li>Thực thi lệnh sau để tạo role</li>
+</ol>
+<pre><code>aws iam create-role --role-name vmimport --assume-role-policy-document &quot;file://E:\trust-policy.json&quot;
+</code></pre><p><img src="../../../images/2/14.png?width=90pc" alt="Role"></p>
+<ol>
+<li>Tạo một file <strong>role-policy.json</strong> chứa các policy sau</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-JSON" data-lang="JSON">{
    <span style="color:#f92672">&#34;Version&#34;</span>:<span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
    <span style="color:#f92672">&#34;Statement&#34;</span>:[
       {
@@ -586,8 +619,8 @@
             <span style="color:#e6db74">&#34;s3:ListBucket&#34;</span> 
          ],
          <span style="color:#f92672">&#34;Resource&#34;</span>: [
-            <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-20201011&#34;</span>,
-            <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-20201011/*&#34;</span>
+            <span style="color:#e6db74">&#34;arn:aws:s3:::disk-image-file-bucket&#34;</span>,
+            <span style="color:#e6db74">&#34;arn:aws:s3:::disk-image-file-bucket/*&#34;</span>
          ]
       },
       {
@@ -600,8 +633,8 @@
             <span style="color:#e6db74">&#34;s3:GetBucketAcl&#34;</span>
          ],
          <span style="color:#f92672">&#34;Resource&#34;</span>: [
-            <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-20201011&#34;</span>,
-            <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-20201011/*&#34;</span>
+            <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket&#34;</span>,
+            <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket/*&#34;</span>
          ]
       },
       {
@@ -616,71 +649,35 @@
       }
    ]
 }
-</code></pre></div><p><img src="../../../images/2/15.png?width=90pc" alt="S3 bucket">
-12. Chọn <strong>Review policy</strong>.
-13. Ở trang <strong>Review policy</strong>, nhập tên của policy cần tạo (VD: <strong>ImportAmiPolicy</strong>)
-<img src="../../../images/2/16.png?width=90pc" alt="S3 bucket">
-14. Chọn <strong>Create policy</strong>.
-15. Tiếp tục, chúng ta chuyển trang tab <strong>Trust relationships</strong>. Chọn <strong>Edit trust relationship</strong>.
-<img src="../../../images/2/17.png?width=90pc" alt="S3 bucket">
-16. Sử dụng đoạn json sau để thiết lập relationship liên quan đến VM Import/Export cho role.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
-  <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
-  <span style="color:#f92672">&#34;Statement&#34;</span>: [
-    {
-      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
-      <span style="color:#f92672">&#34;Principal&#34;</span>: {
-        <span style="color:#f92672">&#34;Service&#34;</span>: <span style="color:#e6db74">&#34;ec2.amazonaws.com&#34;</span>
-      },
-      <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;sts:AssumeRole&#34;</span>
-    },
-    {
-      <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
-      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
-      <span style="color:#f92672">&#34;Principal&#34;</span>: {
-        <span style="color:#f92672">&#34;Service&#34;</span>: <span style="color:#e6db74">&#34;vmie.amazonaws.com&#34;</span>
-      },
-      <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;sts:AssumeRole&#34;</span>,
-      <span style="color:#f92672">&#34;Condition&#34;</span>: {
-        <span style="color:#f92672">&#34;StringEquals&#34;</span>: {
-          <span style="color:#f92672">&#34;sts:ExternalId&#34;</span>: <span style="color:#e6db74">&#34;vmimport&#34;</span>
-        }
-      }
-    }
-  ]
-}
-</code></pre></div><p><img src="../../../images/2/18.png?width=90pc" alt="S3 bucket">
-17. Chọn <strong>Update Trust Policy</strong>.</p>
-<h4 id="import-máy-ảo-thành-ami">Import máy ảo thành AMI</h4>
-<p>
+</code></pre></div><p>Trong đó, <strong>disk-image-file-bucket</strong> là S3 bucket lưu các file đã export từ onpremise; <strong>export-bucket</strong> là S3 bucket dùng để export ec2 instance sẽ dùng cho phần <strong>Export VM from AWS</strong> ở sau.
+7. Sử dụng lệnh sau để attach policy vào role <strong>vmimport</strong> đã tạo</p>
+<pre><code>aws iam put-role-policy --role-name vmimport --policy-name vmimport --policy-document &quot;file://E:\role-policy.json&quot;
+</code></pre><h4 id="import-máy-ảo-thành-ami">Import máy ảo thành AMI</h4>
+
 <div class="notices warning" ><p>Đối với máy ảo ở On-premise, hãy chắc chắn rằng bạn không sử dụng UEFI boot cho máy ảo. UEFI boot không được hỗ trợ trên AWS. Việc convert sẽ không thành công và  xuất hiện lỗi <strong>ClientError: EFI partition detected. UEFI booting is not supported in EC2.</strong></p>
 </div>
 
-<img src="../../../images/2/19.png?width=90pc" alt="S3 bucket"></p>
-<p>
+
 <div class="notices warning" ><p>Đối với máy ảo Linux, hãy kiểm tra phiên bản kernel mới nhất đang được AWS support. Các kernel mới hơn hỗ trợ của AWS sẽ không thực hiện được. Yêu cầu về Hệ điều hành bạn có thể tham khảo tại <a href="https://docs.aws.amazon.com/vm-import/latest/userguide/vmie_prereqs.html#vmimport-operating-systems">Yêu cầu Hệ điều hành</a></p>
 </div>
 
-<img src="../../../images/2/20.png?width=90pc" alt="S3 bucket"></p>
 <p>Chúng ta sẽ sử dụng AWS CLI để khởi chạy tiến trình Import máy ảo thành AMI.</p>
-<p>Trong Terminal trên Linux (hoặc Command Prompt/Power Shell trên Windows), chạy lệnh <code>aws ec2 import-image</code> để bắt đầu việc import máy ảo đã được export từ Hyper-V ra và convert thành AMI. Các thiết lập có liên quan sau:</p>
+<p>Trong Terminal trên Linux (hoặc Command Prompt/Power Shell trên Windows), chạy lệnh <code>aws ec2 import-image</code> để bắt đầu việc import máy ảo đã được export và convert thành AMI. Các thiết lập có liên quan sau:</p>
 <ul>
 <li>&ndash;description: Đặt mô tả cho AMI</li>
-<li>&ndash;disk-containers: Chứa thông tin xác định tập tin máy ảo. (Extension (vhdx), bucket lưu trữ (import-bucket-20201011) và đường dẫn tập tin (ShareNoteApp.vhdx))</li>
+<li>&ndash;disk-containers: Chứa thông tin xác định tập tin máy ảo. (Extension (vhdx), bucket lưu trữ (import-bucket-2021) và đường dẫn tập tin (Ubuntu.vhdx))</li>
 </ul>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">aws ec2 import-image --description <span style="color:#e6db74">&#34;ShareNoteApp VM Image&#34;</span> --disk-containers Format<span style="color:#f92672">=</span>vhdx,UserBucket<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;{S3Bucket=import-bucket-20201011,S3Key=ShareNoteApp.vhdx}&#34;</span>
-</code></pre></div><p><img src="../../../images/2/21.png?width=90pc" alt="Import"></p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">aws ec2 import-image --description <span style="color:#e6db74">&#34;VM Image&#34;</span> --disk-containers Format<span style="color:#f92672">=</span>vhdx,UserBucket<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;{S3Bucket=import-bucket-2021,S3Key=Ubuntu.vhdx}&#34;</span>
+</code></pre></div><p><img src="../../../images/2/15.png?width=90pc" alt="Import"></p>
 
 <div class="notices warning" ><p>Nếu khi chạy lệnh bạn gặp lỗi <strong>An error occurred (InvalidParameter) when calling the ImportImage operation: The service role vmimport provided does not exist or does not have sufficient permissions</strong>, hãy kiểm tra lại bước tạo role vmimport và chắc chắn rằng role đã được tạo và thiết lập đủ quyền.</p>
 </div>
 
-<p><img src="../../../images/2/10.png?width=90pc" alt="Import"></p>
 <p>Sẽ mất 5 - 10 phút tùy thuộc vào kích thước của máy ảo để AWS có thể convert máy ảo thành AMI.</p>
 <p>Chúng ta có thể kiểm tra tiến trình đang chạy bằng lệnh <code>aws ec2 describe-import-image-tasks</code> với &ndash;import-task-ids là id của task chúng ta vừa tạo ra ở trên.</p>
 <div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">aws ec2 describe-import-image-tasks --import-task-ids import-ami-08a9efac866dfcb04
-</code></pre></div><p><img src="../../../images/2/22.png?width=90pc" alt="Import"></p>
-<p>Sau khi hoàn thành, chúng ta sẽ thấy trong danh sách AMI sẽ có thêm một AMI nữa với <strong>AMI name</strong> chính là task id mà chúng ta tạo ở trên. (VD: <strong>import-ami-08a9efac866dfcb04</strong>)</p>
-<p><img src="../../../images/2/23.png?width=90pc" alt="Import"></p>
+</code></pre></div><p>Sau khi hoàn thành, chúng ta sẽ thấy trong danh sách AMI sẽ có thêm một AMI nữa với <strong>AMI name</strong> chính là task id mà chúng ta tạo ở trên. 
+<img src="../../../images/2/16.png?width=90pc" alt="Import"></p>
 
 
 
@@ -891,6 +888,22 @@
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
         
@@ -913,19 +926,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1611017670"></script>
-    <script src="/js/jquery.sticky.js?1611017670"></script>
-    <script src="/js/featherlight.min.js?1611017670"></script>
-    <script src="/js/highlight.pack.js?1611017670"></script>
+    <script src="/js/clipboard.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1620060539"></script>
+    <script src="/js/jquery.sticky.js?1620060539"></script>
+    <script src="/js/featherlight.min.js?1620060539"></script>
+    <script src="/js/highlight.pack.js?1620060539"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1611017670"></script>
-    <script src="/js/learn.js?1611017670"></script>
-    <script src="/js/hugo-learn.js?1611017670"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1620060539"></script>
+    <script src="/js/learn.js?1620060539"></script>
+    <script src="/js/hugo-learn.js?1620060539"></script>
 
-    <link href="/mermaid/mermaid.css?1611017670" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1611017670"></script>
+    <link href="/mermaid/mermaid.css?1620060539" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1620060539"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

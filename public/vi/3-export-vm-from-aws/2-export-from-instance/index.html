@@ -12,21 +12,21 @@
     <title>Export máy ảo từ Instance :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1611017670" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1611017670" rel="stylesheet">
-    <link href="/css/hybrid.css?1611017670" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1611017670" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1611017670" rel="stylesheet">
-    <link href="/css/auto-complete.css?1611017670" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1611017670" rel="stylesheet">
-    <link href="/css/theme.css?1611017670" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1611017670" rel="stylesheet">
+    <link href="/css/nucleus.css?1620060539" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1620060539" rel="stylesheet">
+    <link href="/css/hybrid.css?1620060539" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1620060539" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1620060539" rel="stylesheet">
+    <link href="/css/auto-complete.css?1620060539" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1620060539" rel="stylesheet">
+    <link href="/css/theme.css?1620060539" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1620060539" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1611017670" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1620060539" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1611017670"></script>
+    <script src="/js/jquery-3.3.1.min.js?1620060539"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1611017670"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1611017670"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1620060539"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1620060539"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1611017670"></script>
+<script type="text/javascript" src="/js/search.js?1620060539"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Hyper-V" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ Hyper-V
+          <b>2.1. </b>Export máy ảo từ Onpremise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -372,6 +372,32 @@
  
 
           
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-video/" title="Video tham khảo" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-video/">
+          <b>4. </b>Video tham khảo
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
          
     </ul>
 
@@ -550,52 +576,30 @@
 <li><a href="#export-m%C3%A1y-%E1%BA%A3o-t%E1%BB%AB-ec2-instance">Export máy ảo từ EC2 Instance</a></li>
 <li><a href="#th%E1%BB%AD-nghi%E1%BB%87m-tri%E1%BB%83n-khai-m%C3%A1y-%E1%BA%A3o-%C4%91%C3%A3-export">Thử nghiệm triển khai máy ảo đã export</a></li>
 </ul>
+<p>Để export máy ảo nhằm triển khai lên môi trường ảo hóa, AWS hỗ trợ việc export trực tiếp từ EC2 Instance và export từ AIM thông qua việc sử dụng AWS CLI.</p>
 <h4 id="export-máy-ảo-từ-ec2-instance">Export máy ảo từ EC2 Instance</h4>
-<p>Để export máy ảo nhằm triển khai lên môi trường ảo hóa, AWS hỗ trợ việc export trực tiếp từ EC2 Instance thông qua việc sử dụng AWS CLI.</p>
 <ol>
-<li>Bạn hãy access vào <strong>EC2 Management console</strong> để lấy thông tin <strong>Instance ID</strong> cần export. (VD: <strong>i-087d31f809bed2934</strong>)
-<img src="../../../images/3/0.png?width=90pc" alt="Export Instance"></li>
+<li>Bạn hãy access vào <strong>EC2 Management console</strong> để lấy thông tin <strong>Instance ID</strong> cần export. 
+<img src="../../../images/3/5.png?width=90pc" alt="Export Instance"></li>
 <li>Chạy lệnh <code>aws ec2 create-instance-export-task</code> để khởi chạy tiến trình export EC2 Instance ra định dạng mong muốn cho môi trường ảo hóa của bạn.
 <ul>
-<li>&ndash;instance-id: Instance ID đã lấy từ danh sách EC2 instance. (VD: <strong>i-087d31f809bed2934</strong>)</li>
+<li>&ndash;instance-id: Instance ID đã lấy từ danh sách EC2 instance.</li>
 <li>&ndash;target-environment: Môi trường ảo hóa mục tiêu (VD: <strong>microsoft</strong>)</li>
-<li>&ndash;export-to-s3-task: Xác định các thông số máy ảo được export ra (Định dạng (<strong>vhd</strong>), S3 bucket lưu trữ (<strong>import-bucket-20201011</strong>), Đường dẫn lưu trữ trong bucket (<strong>export/</strong>))</li>
+<li>&ndash;export-to-s3-task: Xác định các thông số máy ảo được export ra (Định dạng (<strong>vhd</strong>), S3 bucket lưu trữ (<strong>export-bucket-2021</strong>), Đường dẫn lưu trữ trong bucket (<strong>vms/</strong>))</li>
 </ul>
 </li>
 </ol>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">aws ec2 create-instance-export-task --instance-id i-087d31f809bed2934 --target-environment microsoft --export-to-s3-task DiskImageFormat<span style="color:#f92672">=</span>vhd,S3Bucket<span style="color:#f92672">=</span>import-bucket-20201011,S3Prefix<span style="color:#f92672">=</span>export/
-------------------------------------------------------------------
-|                    CreateInstanceExportTask                    |
-+----------------------------------------------------------------+
-<span style="color:#f92672">||</span>                          ExportTask                          <span style="color:#f92672">||</span>
-|+--------------------+-----------------------------------------+|
-<span style="color:#f92672">||</span>  ExportTaskId      |  export-i-0e570ad88febaf0eb             <span style="color:#f92672">||</span>
-<span style="color:#f92672">||</span>  State             |  active                                 <span style="color:#f92672">||</span>
-|+--------------------+-----------------------------------------+|
-<span style="color:#f92672">||</span>|                       ExportToS3Task                       <span style="color:#f92672">||</span>|
-<span style="color:#f92672">||</span>+------------------+-----------------------------------------+<span style="color:#f92672">||</span>
-<span style="color:#f92672">||</span>|  DiskImageFormat |  vhd                                    <span style="color:#f92672">||</span>|
-<span style="color:#f92672">||</span>|  S3Bucket        |  import-bucket-20201011                 <span style="color:#f92672">||</span>|
-<span style="color:#f92672">||</span>|  S3Key           |  export/export-i-0e570ad88febaf0eb.vhd  <span style="color:#f92672">||</span>|
-<span style="color:#f92672">||</span>+------------------+-----------------------------------------+<span style="color:#f92672">||</span>
-<span style="color:#f92672">||</span>|                    InstanceExportDetails                   <span style="color:#f92672">||</span>|
-<span style="color:#f92672">||</span>+----------------------------+-------------------------------+<span style="color:#f92672">||</span>
-<span style="color:#f92672">||</span>|  InstanceId                |  i-087d31f809bed2934          <span style="color:#f92672">||</span>|
-<span style="color:#f92672">||</span>|  TargetEnvironment         |  microsoft                    <span style="color:#f92672">||</span>|
-<span style="color:#f92672">||</span>+----------------------------+-------------------------------+<span style="color:#f92672">||</span>
-</code></pre></div><p><img src="../../../images/3/3.png?width=90pc" alt="Export Instance"></p>
+<p><img src="../../../images/3/6.png?width=90pc" alt="Export Instance"></p>
 <ol start="3">
 <li>Sẽ mất một khoảng thời gian để có thể export instance ra tập tin <strong>VHD</strong> sử dụng để triển khai trên môi trường ảo hóa Hyper-V. Bạn có thể sử dụng lệnh <code>aws ec2 describe-export-tasks</code> để kiểm tra tiến độ export</li>
 </ol>
 <div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">aws ec2 describe-export-tasks --export-task-ids export-i-0e570ad88febaf0eb
-</code></pre></div><p><img src="../../../images/3/4.png?width=90pc" alt="Export Instance">
-4. Sau khi hoàn thành, bạn sẽ có tập tin ổ đĩa của máy ảo được lưu trữ trong S3 bucket.
-<img src="../../../images/3/5.png?width=90pc" alt="Export Instance"></p>
+</code></pre></div><ol start="4">
+<li>Sau khi hoàn thành, bạn sẽ có tập tin ổ đĩa của máy ảo được lưu trữ trong S3 bucket.
+<img src="../../../images/3/7.png?width=90pc" alt="Export Instance"></li>
+</ol>
 <h4 id="thử-nghiệm-triển-khai-máy-ảo-đã-export">Thử nghiệm triển khai máy ảo đã export</h4>
 <p>Sau khi tải tập tin đĩa cứng vhd về hệ thống on-premise, bạn có thể thử triển khai máy ảo sử dụng tập tin vhd này.</p>
-<p><img src="../../../images/3/6.png?width=90pc" alt="Export Instance"></p>
-<p>Máy ảo được khởi chạy thành công.</p>
-<p><img src="../../../images/3/7.png?width=90pc" alt="Export Instance"></p>
 
 
 
@@ -806,6 +810,22 @@
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
         
@@ -828,19 +848,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.min.js?1611017670"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1611017670"></script>
-    <script src="/js/jquery.sticky.js?1611017670"></script>
-    <script src="/js/featherlight.min.js?1611017670"></script>
-    <script src="/js/highlight.pack.js?1611017670"></script>
+    <script src="/js/clipboard.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.min.js?1620060539"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1620060539"></script>
+    <script src="/js/jquery.sticky.js?1620060539"></script>
+    <script src="/js/featherlight.min.js?1620060539"></script>
+    <script src="/js/highlight.pack.js?1620060539"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1611017670"></script>
-    <script src="/js/learn.js?1611017670"></script>
-    <script src="/js/hugo-learn.js?1611017670"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1620060539"></script>
+    <script src="/js/learn.js?1620060539"></script>
+    <script src="/js/hugo-learn.js?1620060539"></script>
 
-    <link href="/mermaid/mermaid.css?1611017670" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1611017670"></script>
+    <link href="/mermaid/mermaid.css?1620060539" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1620060539"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

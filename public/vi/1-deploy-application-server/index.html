@@ -12,21 +12,21 @@
     <title>Chuẩn bị máy ảo :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1620060539" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1620060539" rel="stylesheet">
-    <link href="/css/hybrid.css?1620060539" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1620060539" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1620060539" rel="stylesheet">
-    <link href="/css/auto-complete.css?1620060539" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1620060539" rel="stylesheet">
-    <link href="/css/theme.css?1620060539" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1620060539" rel="stylesheet">
+    <link href="/css/nucleus.css?1625192637" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1625192637" rel="stylesheet">
+    <link href="/css/hybrid.css?1625192637" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1625192637" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1625192637" rel="stylesheet">
+    <link href="/css/auto-complete.css?1625192637" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1625192637" rel="stylesheet">
+    <link href="/css/theme.css?1625192637" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1625192637" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1620060539" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1625192637" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1620060539"></script>
+    <script src="/js/jquery-3.3.1.min.js?1625192637"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1620060539"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1620060539"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1625192637"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1625192637"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1620060539"></script>
+<script type="text/javascript" src="/js/search.js?1625192637"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ On-premise" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ Onpremise
+          <b>2.1. </b>Export máy ảo từ On-premise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -398,6 +398,32 @@
  
 
           
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-clean-up/" title="Dọn dẹp tài nguyên" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-clean-up/">
+          <b>5. </b>Dọn dẹp tài nguyên
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
          
     </ul>
 
@@ -479,11 +505,11 @@
     <section id="footer">
       <left>
     
-    
-
-    
-
-    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7832978&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
 </left>
 
 <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -565,42 +591,54 @@
 
 
 
-	<p>Ở bài thực hành này, chúng ta sẽ thực hiện việc import và export các máy ảo giữa môi trường ảo hóa on-premise và nền tảng AWS. Máy ảo được sử dụng là Ubuntu 16.04.6 Desktop</p>
-<p><strong>Nội dụng:</strong></p>
+	<h4 id="tổng-quan">Tổng quan</h4>
+<p>Ở bước này, bạn sẽ thực hiện khởi tạo một máy ảo trên môi trường ảo hóa on-prem của bạn. Máy ảo mà sẽ khởi tạo là <strong>Ubuntu 16.04.6 Desktop</strong>.</p>
+<p><strong>Nội dung:</strong></p>
 <ul>
 <li><a href="#11-chu%E1%BA%A9n-b%E1%BB%8B-m%C3%A1y-%E1%BA%A3o-t%E1%BA%A1i-m%C3%B4i-tr%C6%B0%E1%BB%9Dng-%E1%BA%A3o-h%C3%B3a-hyper-v">1.1. Chuẩn bị máy ảo tại môi trường ảo hóa Hyper-V</a></li>
 <li><a href="#12-chu%E1%BA%A9n-b%E1%BB%8B-m%C3%A1y-%E1%BA%A3o-t%E1%BA%A1i-m%C3%B4i-tr%C6%B0%E1%BB%9Dng-%E1%BA%A3o-h%C3%B3a-vmware-workstation">1.2. Chuẩn bị máy ảo tại môi trường ảo hóa VMWare Workstation</a></li>
 </ul>
-<p>Trong khuôn khổ bài thực hành, chúng ta sẽ triển khai máy ảo tại môi trường ảo hóa Hyper-V và VMWare Workstation ở on-premise.</p>
+<p>Trong khuôn khổ bài thực hành, bạn sẽ triển khai máy ảo tại môi trường ảo hóa <strong>Hyper-V</strong> hoặc <strong>VMWare Workstation</strong> ở on-premise.</p>
 <h4 id="11-chuẩn-bị-máy-ảo-tại-môi-trường-ảo-hóa-hyper-v">1.1. Chuẩn bị máy ảo tại môi trường ảo hóa Hyper-V</h4>
+
+<div class="notices note" ><p><strong>Hyper-V</strong> là công nghệ ảo hóa dành riêng cho các máy chủ sử dụng hệ điều hành Windows. Bạn chỉ có quyền truy cập vào công nghệ này nếu máy tính của bạn sử dụng <strong>Windows 10</strong> với các phiên bản <em>Enterprise</em>, <em>Professional</em>, hay <em>Education</em>. Nếu không, bạn sẽ không thể sử dụng được Hyper-V và nên sử dụng VMWare Workstation cho xuyên suốt bài thực hành này.</p>
+</div>
+
 <ol>
-<li>Truy cập Hyper-V, chọn <strong>New</strong>, chọn <strong>Virtual Machine</strong>
+<li>Cài đặt Hyper-V theo chỉ dẫn ở <a href="https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v">Install Hyper-V on Windows 10</a>.</li>
+<li>Truy cập vào Hyper-V, chọn <strong>New</strong>, chọn <strong>Virtual Machine</strong>
 <img src="../../../images/1/hyper1.png?width=90pc" alt="HyperV"></li>
 <li>Tại <strong>Before you begin</strong> chọn <strong>Next</strong>
 <img src="../../../images/1/hyper2.png?width=90pc" alt="HyperV"></li>
-<li>Đặt tên cho máy ảo, ở đây đặt <strong>Ubuntu</strong>
+<li>Đặt tên cho máy ảo, ở đây đặt <strong>Ubuntu</strong>. Tại <strong>Location</strong>, chọn thư mục lưu trữ cho bài lab này.
 <img src="../../../images/1/hyper3.png?width=90pc" alt="HyperV"></li>
-<li>Tại <strong>Specify Generation</strong> chọn <strong>Generation 1</strong></li>
-<li>Tại <strong>Assign Memory</strong> đặt thông số Ram phù hợp với nhu cầu</li>
-<li>Tại <strong>Configure Networking</strong> chọn <strong>Default Switch</strong></li>
-<li>Tại <strong>Connect Virtual Hard Disk</strong> chọn <strong>Size</strong> là 20GB.</li>
-<li>Tại <strong>Installation Options</strong> chọn tới <strong>Image file (.iso)</strong> của Ubuntu 16.04.6 Desktop.</li>
+<li>Tại bước <strong>Specify Generation</strong>, chọn <strong>Generation 1</strong></li>
+<li>Tại bước <strong>Assign Memory</strong>, đặt thông số Ram phù hợp với nhu cầu</li>
+<li>Tại bước <strong>Configure Networking</strong>, chọn <strong>Default Switch</strong></li>
+<li>Tại bước <strong>Connect Virtual Hard Disk</strong>, chọn <strong>Size</strong> là 20GB.</li>
+<li>Tại bước <strong>Installation Options</strong>, chọn tới <strong>Image file (.iso)</strong> của <strong>Ubuntu 16.04.6 Desktop</strong>. Bạn có thể tải file này ở <a href="https://releases.ubuntu.com/16.04/">trang Ubuntu Releases</a></li>
 <li>Ta có tổng hợp thông tin cấu hình như sau:
 <img src="../../../images/1/hyper4.png?width=90pc" alt="HyperV"></li>
 <li>Chọn <strong>Finish</strong> để hoàn tất</li>
 <li>Trong quá trình cài đặt máy ảo Ubuntu, đặt tên người dùng là <strong>awsstudent</strong></li>
-<li>Sau khi quá trình cài đặt và cấu hình hoàn tất, chúng ta cài đặt OpenSSH Server để kết nối SSH tới máy ảo này bằng các câu lệnh sau:</li>
-</ol>
+<li>Sau khi quá trình cài đặt và cấu hình hoàn tất, bạn cần cài đặt <strong>OpenSSH Server</strong> trên máy ảo vừa được tạo để kết nối SSH tới máy ảo này bằng các câu lệnh sau:
 <pre><code>sudo apt install openssh-server
 sudo systemctl start ssh
 sudo systemctl enable ssh
-</code></pre><h4 id="12-chuẩn-bị-máy-ảo-tại-môi-trường-ảo-hóa-vmware-workstation">1.2. Chuẩn bị máy ảo tại môi trường ảo hóa VMWare Workstation</h4>
+</code></pre></li>
+</ol>
+<h4 id="12-chuẩn-bị-máy-ảo-tại-môi-trường-ảo-hóa-vmware-workstation">1.2. Chuẩn bị máy ảo tại môi trường ảo hóa VMWare Workstation</h4>
+
+<div class="notices note" ><p>Để thực hiện được bước này, bạn cần cài đặt <strong>VMWare Workstation Pro</strong>. Tuy ứng dụng có tính phí, nhưng bạn sẽ được phép sử dụng miễn phí trong vòng 30 ngày đầu tiên.</p>
+</div>
+
 <ol>
-<li>Truy cập VMWare Workstation, chọn <strong>File</strong>, chọn <strong>New Virtual Machine</strong>
+<li>Cài đặt VMWare Workstation Pro tại <a href="https://www.vmware.com/products/workstation-pro/workstation-pro-evaluation.html">Download WMWare Workstation Pro</a>.</li>
+<li>Truy cập vào VMWare Workstation, chọn <strong>File</strong>, chọn <strong>New Virtual Machine</strong>
 <img src="../../../images/1/vm1.png?width=90pc" alt="VMWare"></li>
-<li>Tại <strong>Welcome to the New Virtual Machine Wizard</strong> chọn <strong>Typical (recommended)</strong>
+<li>Tại <strong>Welcome to the New Virtual Machine Wizard</strong>, chọn <strong>Typical (recommended)</strong>
 <img src="../../../images/1/vm2.png?width=90pc" alt="VMWare"></li>
-<li>Tại <strong>Guest Operating System Installation</strong> chọn tới file iso Ubuntu 16.04.6 Desktop
+<li>Tại <strong>Guest Operating System Installation</strong>, chọn tới <strong>Image file (.iso)</strong> của <strong>Ubuntu 16.04.6 Desktop</strong>. Bạn có thể tải file này ở <a href="https://releases.ubuntu.com/16.04/">trang Ubuntu Releases</a>
 <img src="../../../images/1/vm3.png?width=90pc" alt="VMWare"></li>
 <li>Tại <strong>Easy Install Information</strong> điền Username là <strong>awsstudent</strong> và nhập mật khẩu
 <img src="../../../images/1/vm4.png?width=90pc" alt="VMWare"></li>
@@ -608,12 +646,13 @@ sudo systemctl enable ssh
 <li>Tại <strong>Specify Disk Capacity</strong> nhập 20GB</li>
 <li>Xem lại các thông số và chọn <strong>Finish</strong> để tiến hành cài đặt
 <img src="../../../images/1/vm5.png?width=90pc" alt="VMWare"></li>
-<li>Sau khi quá trình cài đặt và cấu hình hoàn tất, chúng ta cài đặt OpenSSH Server để kết nối SSH tới máy ảo này bằng các câu lệnh sau:</li>
-</ol>
+<li>Sau khi quá trình cài đặt và cấu hình hoàn tất, bạn cài đặt OpenSSH Server để kết nối SSH tới máy ảo này bằng các câu lệnh sau:
 <pre><code>sudo apt install openssh-server
 sudo systemctl start ssh
 sudo systemctl enable ssh
-</code></pre>
+</code></pre></li>
+</ol>
+
 
 
 
@@ -832,6 +871,22 @@ sudo systemctl enable ssh
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
         
@@ -854,19 +909,19 @@ sudo systemctl enable ssh
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1620060539"></script>
-    <script src="/js/perfect-scrollbar.min.js?1620060539"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1620060539"></script>
-    <script src="/js/jquery.sticky.js?1620060539"></script>
-    <script src="/js/featherlight.min.js?1620060539"></script>
-    <script src="/js/highlight.pack.js?1620060539"></script>
+    <script src="/js/clipboard.min.js?1625192637"></script>
+    <script src="/js/perfect-scrollbar.min.js?1625192637"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1625192637"></script>
+    <script src="/js/jquery.sticky.js?1625192637"></script>
+    <script src="/js/featherlight.min.js?1625192637"></script>
+    <script src="/js/highlight.pack.js?1625192637"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1620060539"></script>
-    <script src="/js/learn.js?1620060539"></script>
-    <script src="/js/hugo-learn.js?1620060539"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1625192637"></script>
+    <script src="/js/learn.js?1625192637"></script>
+    <script src="/js/hugo-learn.js?1625192637"></script>
 
-    <link href="/mermaid/mermaid.css?1620060539" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1620060539"></script>
+    <link href="/mermaid/mermaid.css?1625192637" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1625192637"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

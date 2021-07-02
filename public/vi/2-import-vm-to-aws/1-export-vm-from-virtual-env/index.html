@@ -9,24 +9,24 @@
 
     <link rel="icon" href="/images/favicon.png" type="image/png">
 
-    <title>Export máy ảo từ Onpremise :: AWS Import/Export</title>
+    <title>Export máy ảo từ On-premise :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1620060539" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1620060539" rel="stylesheet">
-    <link href="/css/hybrid.css?1620060539" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1620060539" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1620060539" rel="stylesheet">
-    <link href="/css/auto-complete.css?1620060539" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1620060539" rel="stylesheet">
-    <link href="/css/theme.css?1620060539" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1620060539" rel="stylesheet">
+    <link href="/css/nucleus.css?1625192637" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1625192637" rel="stylesheet">
+    <link href="/css/hybrid.css?1625192637" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1625192637" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1625192637" rel="stylesheet">
+    <link href="/css/auto-complete.css?1625192637" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1625192637" rel="stylesheet">
+    <link href="/css/theme.css?1625192637" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1625192637" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1620060539" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1625192637" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1620060539"></script>
+    <script src="/js/jquery-3.3.1.min.js?1625192637"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1620060539"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1620060539"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1625192637"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1625192637"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1620060539"></script>
+<script type="text/javascript" src="/js/search.js?1625192637"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ On-premise" class="dd-item 
         
         active
         
         ">
       <a href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ Onpremise
+          <b>2.1. </b>Export máy ảo từ On-premise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -398,6 +398,32 @@
  
 
           
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-clean-up/" title="Dọn dẹp tài nguyên" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-clean-up/">
+          <b>5. </b>Dọn dẹp tài nguyên
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
          
     </ul>
 
@@ -479,11 +505,11 @@
     <section id="footer">
       <left>
     
-    
-
-    
-
-    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7832978&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
 </left>
 
 <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -526,7 +552,7 @@
             
           
           
-            <a href='/vi/'>AWS Import/Export</a> > <a href='/vi/2-import-vm-to-aws/'>Import máy ảo lên AWS</a> > Export máy ảo từ Onpremise
+            <a href='/vi/'>AWS Import/Export</a> > <a href='/vi/2-import-vm-to-aws/'>Import máy ảo lên AWS</a> > Export máy ảo từ On-premise
           
         
           
@@ -563,7 +589,7 @@
           
             <h1>
               
-              Export máy ảo từ Onpremise
+              Export máy ảo từ On-premise
             </h1>
           
 
@@ -571,16 +597,19 @@
 
 
 
-	<p><strong>Nội dung:</strong></p>
+	<p>Ở bước này, chúng ta sẽ tiến hành export máy ảo để sử dụng cho việc chuyển đổi lên nền tảng AWS.</p>
+<p><strong>Nội dung:</strong></p>
 <ul>
 <li><a href="#export-m%C3%A1y-%E1%BA%A3o-t%E1%BB%AB-hyper-v">Export máy ảo từ Hyper-V</a></li>
 <li><a href="#export-m%C3%A1y-%E1%BA%A3o-t%E1%BB%AB-vmware-workstation">Export máy ảo từ VMWare Workstation</a></li>
 </ul>
-<p>Chúng ta sẽ tiến hành export máy ảo để sử dụng cho việc chuyển đổi lên nền tảng AWS.
-Lưu ý, trước khi tiến hành export máy ảo, hãy đảm bảo rằng các máy ảo này đều đã được Shutdown.</p>
+
+<div class="notices note" ><p>Lưu ý, trước khi tiến hành export máy ảo, hãy đảm bảo rằng các máy ảo này đều đã được Shutdown.</p>
+</div>
+
 <h4 id="export-máy-ảo-từ-hyper-v">Export máy ảo từ Hyper-V</h4>
 <ol>
-<li>Chuột phải vào máy ảo đang triển khai trên Hyper-V, chọn <strong>Export</strong>.
+<li>Chuột phải vào máy ảo đã được khởi tạo trên Hyper-V, chọn <strong>Export</strong>.
 <img src="../../../images/2/1.png?width=90pc" alt="Export"></li>
 <li>Lựa chọn vị trí để export máy ảo.
 <img src="../../../images/2/2.png?width=90pc" alt="Export"></li>
@@ -589,7 +618,7 @@ Lưu ý, trước khi tiến hành export máy ảo, hãy đảm bảo rằng c�
 </ol>
 <h4 id="export-máy-ảo-từ-vmware-workstation">Export máy ảo từ VMWare Workstation</h4>
 <ol>
-<li>Truy cập VMWare Workstation, chọn <strong>File</strong>, chọn <strong>Export to OVF&hellip;</strong>
+<li>Truy cập VMWare Workstation, chọn máy ảo vừa được khởi tạo, chọn <strong>File</strong>, và chọn <strong>Export to OVF&hellip;</strong>
 <img src="../../../images/2/4.png?width=90pc" alt="Export"></li>
 <li>Chọn vị trí lưu file export
 <img src="../../../images/2/5.png?width=90pc" alt="Export"></li>
@@ -819,6 +848,22 @@ Lưu ý, trước khi tiến hành export máy ảo, hãy đảm bảo rằng c�
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
         
@@ -841,19 +886,19 @@ Lưu ý, trước khi tiến hành export máy ảo, hãy đảm bảo rằng c�
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1620060539"></script>
-    <script src="/js/perfect-scrollbar.min.js?1620060539"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1620060539"></script>
-    <script src="/js/jquery.sticky.js?1620060539"></script>
-    <script src="/js/featherlight.min.js?1620060539"></script>
-    <script src="/js/highlight.pack.js?1620060539"></script>
+    <script src="/js/clipboard.min.js?1625192637"></script>
+    <script src="/js/perfect-scrollbar.min.js?1625192637"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1625192637"></script>
+    <script src="/js/jquery.sticky.js?1625192637"></script>
+    <script src="/js/featherlight.min.js?1625192637"></script>
+    <script src="/js/highlight.pack.js?1625192637"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1620060539"></script>
-    <script src="/js/learn.js?1620060539"></script>
-    <script src="/js/hugo-learn.js?1620060539"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1625192637"></script>
+    <script src="/js/learn.js?1625192637"></script>
+    <script src="/js/hugo-learn.js?1625192637"></script>
 
-    <link href="/mermaid/mermaid.css?1620060539" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1620060539"></script>
+    <link href="/mermaid/mermaid.css?1625192637" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1625192637"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

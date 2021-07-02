@@ -12,21 +12,21 @@
     <title>Tải máy ảo lên AWS :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1620060539" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1620060539" rel="stylesheet">
-    <link href="/css/hybrid.css?1620060539" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1620060539" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1620060539" rel="stylesheet">
-    <link href="/css/auto-complete.css?1620060539" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1620060539" rel="stylesheet">
-    <link href="/css/theme.css?1620060539" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1620060539" rel="stylesheet">
+    <link href="/css/nucleus.css?1625192637" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1625192637" rel="stylesheet">
+    <link href="/css/hybrid.css?1625192637" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1625192637" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1625192637" rel="stylesheet">
+    <link href="/css/auto-complete.css?1625192637" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1625192637" rel="stylesheet">
+    <link href="/css/theme.css?1625192637" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1625192637" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1620060539" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1625192637" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1620060539"></script>
+    <script src="/js/jquery-3.3.1.min.js?1625192637"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1620060539"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1620060539"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1625192637"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1625192637"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1620060539"></script>
+<script type="text/javascript" src="/js/search.js?1625192637"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ On-premise" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ Onpremise
+          <b>2.1. </b>Export máy ảo từ On-premise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -398,6 +398,32 @@
  
 
           
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-clean-up/" title="Dọn dẹp tài nguyên" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-clean-up/">
+          <b>5. </b>Dọn dẹp tài nguyên
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
          
     </ul>
 
@@ -479,11 +505,11 @@
     <section id="footer">
       <left>
     
-    
-
-    
-
-    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7832978&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
 </left>
 
 <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -572,6 +598,10 @@
 
 
 	<p>Ở bước này, chúng ta sẽ sử dụng Amazon S3 để lưu trữ tập tin máy ảo đã được export từ môi trường ảo hóa ra ngoài.</p>
+
+<div class="notices warning" ><p>Tên của S3 Bucket phải là đặt biệt và không được trùng với bất kỳ tên nào đã có sẵn.</p>
+</div>
+
 <p><strong>Nội dung:</strong></p>
 <ul>
 <li><a href="#t%E1%BA%A1o-s3-bucket-l%C6%B0u-tr%E1%BB%AF-m%C3%A1y-%E1%BA%A3o">Tạo S3 bucket lưu trữ máy ảo</a></li>
@@ -586,10 +616,11 @@
 <img src="../../../images/2/7.png?width=90pc" alt="S3 bucket"></li>
 <li>Ở trang <strong>Create bucket</strong>, thiết lập các thông số cho S3 bucket.
 <ul>
-<li>Bucket name: Nhập tên bucket. Tên này phải là duy nhất và không dược trùng. (VD: <strong>import-bucket-2021</strong>)</li>
-<li>Region: Chọn region lưu trữ của bucket.</li>
-<li>Bỏ lựa chọn <strong>Block all public access</strong>.
+<li><strong>Bucket name</strong>: Nhập tên bucket. Tên này phải là duy nhất và không dược trùng. (VD: <strong>import-bucket-2021</strong>)</li>
+<li><strong>Region</strong>: Chọn region lưu trữ của bucket. 
 <img src="../../../images/2/8.png?width=90pc" alt="S3 bucket"></li>
+<li>Bỏ lựa chọn <strong>Block all public access</strong> để cho phép truy cập công cộng. Sau đó, AWS sẽ đưa ra cảnh báo, và bạn chọn <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public.</strong>
+<img src="../../../images/2/2_BlockPublicAccess.png?width=90pc" alt="2_BlockPublicAccess"></li>
 </ul>
 </li>
 <li>Chọn <strong>Create bucket</strong>.</li>
@@ -597,18 +628,18 @@
 <h4 id="upload-máy-ảo-lên-s3-bucket">Upload máy ảo lên S3 Bucket</h4>
 <p>Sau khi tạo bucket, chúng ta sẽ tiến hành tải lên tập tin máy ảo mà chúng ta đã export ở phần trước.</p>
 <ol>
-<li>Truy cập vào S3 bucket mà bạn đã tạo ở trên. (VD: <strong>import-bucket-2021</strong>)
+<li>Truy cập vào S3 bucket mà bạn đã tạo ở trên. (VD: <strong>import-bucket-2021</strong>)</li>
+<li>Ở mục <strong>Objects</strong>, chọn <strong>Upload</strong>.
 <img src="../../../images/2/9.png?width=90pc" alt="S3 bucket"></li>
-<li>Ở mục <strong>Objects</strong>, chọn <strong>Upload</strong>.</li>
-<li>Kéo và thả tập tin <em>&lt;Tên Máy ảo&gt;.vhdx</em> (VD: <strong>Ubuntu.vhdx</strong>) vào cửa sổ hoặc chọn <strong>Add files</strong> để chọn tập tin máy ảo.
+<li>Kéo và thả tập tin máy ảo đã được export từ môi trường ảo hóa on-prem vào cửa sổ hoặc chọn <strong>Add files</strong> để chọn tập tin máy ảo. Sau đó, chọn <strong>Upload</strong>.
+<ul>
+<li>Nếu bạn tạo máy ảo bằng Hyper-V, file tập tin máy ảo trong ví dụ là <strong>Ubuntu.vhdx</strong>
 <img src="../../../images/2/10.png?width=90pc" alt="S3 bucket"></li>
-<li>Chọn <strong>Upload</strong>.</li>
-<li>Sẽ mất một khoảng thời gian để có thể tải lên tập tin VHDX lên S3 bucket.</li>
-<li>Quay trở lại với bucket của bạn, chọn tập tin VHDX chúng ta vừa upload.
-<img src="../../../images/2/11.png?width=90pc" alt="S3 bucket"></li>
-<li>Chọn menu <strong>Actions</strong>, sau đó chọn <strong>Make public</strong>.</li>
-<li>Ở trang <strong>Make public</strong>, chọn <strong>Make public</strong> để cho phép truy cập vào tập tin từ bên ngoài.
-<img src="../../../images/2/12.png?width=90pc" alt="S3 bucket"></li>
+<li>Nếu bạn tạo máy ảo bằng VMWare Workstation, file tập tin máy ảo trong ví dụ là <strong>Ubuntu-disk1.vmdk</strong>
+<img src="../../../images/2/2_Upload.png?width=90pc" alt="2_Upload"></li>
+</ul>
+</li>
+<li>Sẽ mất một khoảng thời gian để có thể tải tập tin lên S3 bucket.</li>
 </ol>
 
 
@@ -836,6 +867,22 @@
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
         
@@ -845,7 +892,7 @@
 	 
 	 
 		
-			<a class="nav nav-prev" href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ Onpremise"> <i class="fa fa-chevron-left"></i></a>
+			<a class="nav nav-prev" href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ On-premise"> <i class="fa fa-chevron-left"></i></a>
 		
 		
 			<a class="nav nav-next" href="/vi/2-import-vm-to-aws/3-import-vm-to-ami/" title="Import máy ảo vào AWS" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
@@ -858,19 +905,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1620060539"></script>
-    <script src="/js/perfect-scrollbar.min.js?1620060539"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1620060539"></script>
-    <script src="/js/jquery.sticky.js?1620060539"></script>
-    <script src="/js/featherlight.min.js?1620060539"></script>
-    <script src="/js/highlight.pack.js?1620060539"></script>
+    <script src="/js/clipboard.min.js?1625192637"></script>
+    <script src="/js/perfect-scrollbar.min.js?1625192637"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1625192637"></script>
+    <script src="/js/jquery.sticky.js?1625192637"></script>
+    <script src="/js/featherlight.min.js?1625192637"></script>
+    <script src="/js/highlight.pack.js?1625192637"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1620060539"></script>
-    <script src="/js/learn.js?1620060539"></script>
-    <script src="/js/hugo-learn.js?1620060539"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1625192637"></script>
+    <script src="/js/learn.js?1625192637"></script>
+    <script src="/js/hugo-learn.js?1625192637"></script>
 
-    <link href="/mermaid/mermaid.css?1620060539" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1620060539"></script>
+    <link href="/mermaid/mermaid.css?1625192637" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1625192637"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

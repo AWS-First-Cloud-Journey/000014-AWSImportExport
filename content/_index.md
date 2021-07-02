@@ -2,10 +2,20 @@
 title = "AWS Import/Export"
 date = 2020
 weight = 1
-chapter = true
+chapter = false
 +++
 
-VM Import/Export enables you to easily import virtual machine images from your existing environment to Amazon EC2 instances and vice versa. This offering allows you to leverage your existing investments in the virtual machines that you have built to meet your IT security, configuration management, and compliance requirements by bringing those virtual machines into Amazon EC2 as ready-to-use instances. You can also export imported instances back to your on-premises virtualization infrastructure, allowing you to deploy workloads across your IT infrastructure.
+# Virtual Machine (VM) Import/Export
 
-VM Import/Export is available at no additional charge beyond standard usage charges for Amazon EC2 and Amazon S3.
+#### Tổng quan
 
+Ở bài lab này, bạn sẽ được thực hành về VM Import/Export, một bài tập được xây dựng dựa trên kiến thức từ các bài lab trước. Để làm dược bài lab này, bạn cần cài đặt sẵn **AWS CLI** và một môi trường ảo hóa (**Hyper-V** hay **VMWare Workstation**) trên máy tính của bạn.
+
+#### VM Import/Export
+
+**VM Import/Export** là một dịch vụ cho phép bạn import các máy ảo (VM) từ môi trường ảo hóa của bạn sang Amazon EC2 và ngược lại. Tính năng này cho phép bạn chuyển dịch các ứng dụng cũng như tài nguyên hạ tầng từ môi trường ảo hóa on-prem sang Amazon EC2, sao lưu máy ảo của bạn sang EC2, tạo một kho lưu trữ các máy ảo để dự phòng và phục hồi sau sự cố.
+
+Bạn có thể sử dụng VM Import/Export mà không bị thu chi phí dịch vụ (trừ chi phí cho các máy ảo EC2 và lưu trữ trên **S3 Bucket**).
+
+#### AWS Simple Storage Service (S3) 
+**AWS S3** là một dịch vụ lưu trữ dữ liệu cỡ lớn, với một **S3 bucket** chứa đựng nhiều **Object**. Bạn có thể lưu trữ một object với kích cỡ lên tới 5TB và không bị giới hạn về số lượng object lưu trữ trong một bucket.

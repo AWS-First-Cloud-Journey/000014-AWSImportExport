@@ -12,21 +12,21 @@
     <title>Import máy ảo vào AWS :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1625192637" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1625192637" rel="stylesheet">
-    <link href="/css/hybrid.css?1625192637" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1625192637" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1625192637" rel="stylesheet">
-    <link href="/css/auto-complete.css?1625192637" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1625192637" rel="stylesheet">
-    <link href="/css/theme.css?1625192637" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1625192637" rel="stylesheet">
+    <link href="/css/nucleus.css?1630326945" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1630326945" rel="stylesheet">
+    <link href="/css/hybrid.css?1630326945" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1630326945" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1630326945" rel="stylesheet">
+    <link href="/css/auto-complete.css?1630326945" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1630326945" rel="stylesheet">
+    <link href="/css/theme.css?1630326945" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1630326945" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1625192637" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1630326945" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1625192637"></script>
+    <script src="/js/jquery-3.3.1.min.js?1630326945"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1625192637"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1625192637"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1630326945"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1630326945"></script>
 <script type="text/javascript">
     
         var baseurl = "";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1625192637"></script>
+<script type="text/javascript" src="/js/search.js?1630326945"></script>
 
     
   </div>
@@ -483,6 +483,12 @@
     <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
      
 </left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>30-08-2021</font></i>
+    </left>
 
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
@@ -578,18 +584,11 @@
 <h4 id="tạo-vmimport-role">Tạo vmimport role</h4>
 <p>Trước khi thực hiện việc Import máy ảo vào AWS. Bạn cần kiểm tra role cần thiết cho việc thực thi này.</p>
 <ol>
-<li>
-<p>Truy cập vào <strong>IAM Management console</strong>.</p>
-</li>
-<li>
-<p>Ở thanh điều hướng, chọn <strong>Roles</strong>.
-<img src="../../../images/2/13.png?width=90pc" alt="S3 bucket"></p>
-</li>
-<li>
-<p>Nếu chưa thấy role <strong>vmimport</strong>, tiến hành tạo role vmimport.</p>
-</li>
-<li>
-<p>Tạo một file tên <strong>trust-policy.json</strong> để cho phép dịch vụ <strong>VM Import/Export</strong> tiếp nhận role <strong>vmiport</strong> sắp được tạo của bạn.</p>
+<li>Truy cập vào <strong>IAM Management console</strong>.</li>
+<li>Ở thanh điều hướng, chọn <strong>Roles</strong>.
+<img src="../../../images/2/13.png?width=90pc" alt="S3 bucket"></li>
+<li>Nếu chưa thấy role <strong>vmimport</strong>, tiến hành tạo role vmimport.</li>
+<li>Tạo một file tên <strong>trust-policy.json</strong> để cho phép dịch vụ <strong>VM Import/Export</strong> tiếp nhận role <strong>vmimport</strong> sắp được tạo của bạn.
 <div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
    <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
    <span style="color:#f92672">&#34;Statement&#34;</span>: [
@@ -606,11 +605,24 @@
    ]
 }
 </code></pre></div></li>
-<li>
-<p>Sử dụng lệnh <code>create-role</code> để tạo một IAM role có tên là <strong>vmimport</strong> và gán <strong>trust-policy.json</strong> cho tham số <code>--assume-role-policy-document</code>.</p>
+<li>Sử dụng lệnh <code>create-role</code> để tạo một IAM role có tên là <strong>vmimport</strong> và gán <strong>trust-policy.json</strong> cho tham số <code>--assume-role-policy-document</code>.
 <div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#75715e"># thay thế &#34;E:\trust-policy.json&#34; bằng đường dẫn tới tập tin trust-policy.json trên môi trường của bạn</span>
 aws iam create-role --role-name vmimport --assume-role-policy-document <span style="color:#e6db74">&#34;file://E:\trust-policy.json&#34;</span>
 </code></pre></div></li>
+</ol>
+
+<div class="notices tip" ><p>Nếu bạn dùng đường dẫn tuyệt đối tới file <strong>trust-policy.json</strong> thì sẽ như sau:<br>
+<br>
+<strong>aws iam create-role &ndash;role-name vmimport &ndash;assume-role-policy-document &ldquo;file://E:\trust-policy.json&rdquo;</strong>
+<br>
+<br>
+<br>
+Nếu bạn tạo file trust-policy.json và chạy lệnh tạo role tại cùng đường dẫn thư mục chứa file trust-policy.json thì sẽ chạy lệnh như sau:<br>
+<br>
+<strong>aws iam create-role &ndash;role-name vmimport &ndash;assume-role-policy-document &ldquo;file:.\trust-policy.json&rdquo;</strong></p>
+</div>
+
+<ol start="6">
 <li>
 <p>Tạo một file <strong>role-policy.json</strong> chứa các policy sau để cho phép IAM role truy cập tới các bucket có chứa máy ảo để thực hiện các quyền trong phần <code>&quot;Action&quot;:</code>. Trong đó:</p>
 <ul>
@@ -965,19 +977,19 @@ aws iam create-role --role-name vmimport --assume-role-policy-document <span sty
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1625192637"></script>
-    <script src="/js/perfect-scrollbar.min.js?1625192637"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1625192637"></script>
-    <script src="/js/jquery.sticky.js?1625192637"></script>
-    <script src="/js/featherlight.min.js?1625192637"></script>
-    <script src="/js/highlight.pack.js?1625192637"></script>
+    <script src="/js/clipboard.min.js?1630326945"></script>
+    <script src="/js/perfect-scrollbar.min.js?1630326945"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1630326945"></script>
+    <script src="/js/jquery.sticky.js?1630326945"></script>
+    <script src="/js/featherlight.min.js?1630326945"></script>
+    <script src="/js/highlight.pack.js?1630326945"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1625192637"></script>
-    <script src="/js/learn.js?1625192637"></script>
-    <script src="/js/hugo-learn.js?1625192637"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1630326945"></script>
+    <script src="/js/learn.js?1630326945"></script>
+    <script src="/js/hugo-learn.js?1630326945"></script>
 
-    <link href="/mermaid/mermaid.css?1625192637" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1625192637"></script>
+    <link href="/mermaid/mermaid.css?1630326945" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1630326945"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

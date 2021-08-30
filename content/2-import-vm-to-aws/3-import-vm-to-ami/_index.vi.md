@@ -20,7 +20,7 @@ Trước khi thực hiện việc Import máy ảo vào AWS. Bạn cần kiểm 
 2. Ở thanh điều hướng, chọn **Roles**.
 ![S3 bucket](../../../images/2/13.png?width=90pc)
 3. Nếu chưa thấy role **vmimport**, tiến hành tạo role vmimport.
-4. Tạo một file tên **trust-policy.json** để cho phép dịch vụ **VM Import/Export** tiếp nhận role **vmiport** sắp được tạo của bạn.
+4. Tạo một file tên **trust-policy.json** để cho phép dịch vụ **VM Import/Export** tiếp nhận role **vmimport** sắp được tạo của bạn.
    ```json
    {
       "Version": "2012-10-17",
@@ -43,6 +43,17 @@ Trước khi thực hiện việc Import máy ảo vào AWS. Bạn cần kiểm 
    # thay thế "E:\trust-policy.json" bằng đường dẫn tới tập tin trust-policy.json trên môi trường của bạn
    aws iam create-role --role-name vmimport --assume-role-policy-document "file://E:\trust-policy.json"
    ```
+{{%notice tip%}}
+Nếu bạn dùng đường dẫn tuyệt đối tới file **trust-policy.json** thì sẽ như sau: \
+\
+**aws iam create-role --role-name vmimport --assume-role-policy-document "file://E:\trust-policy.json"**
+\
+\
+\
+Nếu bạn tạo file trust-policy.json và chạy lệnh tạo role tại cùng đường dẫn thư mục chứa file trust-policy.json thì sẽ chạy lệnh như sau: \
+\
+**aws iam create-role --role-name vmimport --assume-role-policy-document "file:.\trust-policy.json"**
+{{%/notice%}}
 
 6. Tạo một file **role-policy.json** chứa các policy sau để cho phép IAM role truy cập tới các bucket có chứa máy ảo để thực hiện các quyền trong phần ```"Action":```. Trong đó:
    - **disk-image-file-bucket** là tên của S3 bucket dùng để lưu các file đã export từ onpremise (trong ví dụ này là *import-bucket-2021*).

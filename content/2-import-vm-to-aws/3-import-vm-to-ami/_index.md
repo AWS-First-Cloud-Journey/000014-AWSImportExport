@@ -44,11 +44,17 @@ Trước khi thực hiện việc Import máy ảo vào AWS. Bạn cần kiểm 
    aws iam create-role --role-name vmimport --assume-role-policy-document "file://E:\trust-policy.json"
    ```
 {{%notice tip%}}
-Bạn nên dùng đường dẫn tuyệt đối tới vị trí file **trust-policy.json**: \
-\
+**Tip 1 :** \
+Bạn nên dùng đường dẫn tuyệt đối tới vị trí file **trust-policy.json** , như ví dụ dưới đây :
+{{%/notice%}}
+
+```
 aws iam create-role --role-name vmimport --assume-role-policy-document "file://E:\foldername\trust-policy.json"
-\
-Bạn có thể tải về file trust-policy.json bên dưới để sử dụng:
+```
+
+{{%notice tip%}}
+**Tip 2 :** \
+Bạn có thể tải về file trust-policy.json bên dưới để sử dụng, nếu việc tạo file json bị lỗi:
 {{%/notice%}}
 
 {{%attachments style="orange" title="trust-policy.json" pattern=".*(json)"/%}}

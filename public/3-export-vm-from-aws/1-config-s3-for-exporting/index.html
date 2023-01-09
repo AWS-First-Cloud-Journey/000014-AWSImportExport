@@ -3,30 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.69.0" />
+    <meta name="generator" content="Hugo 0.99.1" />
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
     <link rel="icon" href="/images/favicon.png" type="image/png">
 
-    <title>Thiết lập S3 bucket ACL :: AWS Import/Export</title>
+    <title>Setting up S3 bucket ACL :: AWS Import/Export</title>
 
     
-    <link href="/css/nucleus.css?1630334478" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1630334478" rel="stylesheet">
-    <link href="/css/hybrid.css?1630334478" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1630334478" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1630334478" rel="stylesheet">
-    <link href="/css/auto-complete.css?1630334478" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1630334478" rel="stylesheet">
-    <link href="/css/theme.css?1630334478" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1630334478" rel="stylesheet">
+    <link href="/css/nucleus.css?1673249317" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1673249317" rel="stylesheet">
+    <link href="/css/hybrid.css?1673249317" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1673249317" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1673249317" rel="stylesheet">
+    <link href="/css/auto-complete.css?1673249317" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1673249317" rel="stylesheet">
+    <link href="/css/theme.css?1673249317" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1673249317" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1630334478" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1673249317" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1630334478"></script>
+    <script src="/js/jquery-3.3.1.min.js?1673249317"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1630334478"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1630334478"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1673249317"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1673249317"></script>
 <script type="text/javascript">
     
         var baseurl = "";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1630334478"></script>
+<script type="text/javascript" src="/js/search.js?1673249317"></script>
 
     
   </div>
@@ -82,13 +82,13 @@
  
   
     
-    <li data-nav-id="/1-deploy-application-server/" title="Chuẩn bị máy ảo" class="dd-item 
+    <li data-nav-id="/1-deploy-application-server/" title="Preparing the virtual machine" class="dd-item 
         
         
         
         ">
       <a href="/1-deploy-application-server/">
-          <b>1. </b>Chuẩn bị máy ảo
+           <b> 1. </b> Preparing the virtual machine
           
             <i class="fas fa-check read-icon"></i>
           
@@ -108,13 +108,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/" title="Import máy ảo lên AWS" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/" title="Import virtual machine to AWS" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/">
-          <b>2. </b>Import máy ảo lên AWS
+           <b> 2. </b> Import virtual machine to AWS
           
             <i class="fas fa-check read-icon"></i>
           
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export máy ảo từ On-premise" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export virtual machine from On-premise" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-          <b>2.1. </b>Export máy ảo từ On-premise
+           <b> 2.1 </b> Export virtual machine from On-premise
           
             <i class="fas fa-check read-icon"></i>
           
@@ -167,13 +167,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/2-upload-vm-to-aws/" title="Tải máy ảo lên AWS" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/2-upload-vm-to-aws/" title="Upload virtual machine to AWS" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/2-upload-vm-to-aws/">
-          <b>2.2. </b>Tải máy ảo lên AWS
+           <b> 2.2 </b> Upload virtual machine to AWS
           
             <i class="fas fa-check read-icon"></i>
           
@@ -195,13 +195,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/3-import-vm-to-ami/" title="Import máy ảo vào AWS" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/3-import-vm-to-ami/" title="Import virtual machine to AWS" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/3-import-vm-to-ami/">
-          <b>2.3. </b>Import máy ảo vào AWS
+           <b> 2.3 </b> Import virtual machine to AWS
           
             <i class="fas fa-check read-icon"></i>
           
@@ -223,13 +223,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai Instance từ AMI" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/4-deploy-imported-vm/" title="Deploy Instance from AMI" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/4-deploy-imported-vm/">
-          <b>2.4. </b>Triển khai Instance từ AMI
+           <b> 2.4 </b> Deploy Instance from AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -258,13 +258,13 @@
  
   
     
-    <li data-nav-id="/3-export-vm-from-aws/" title="Export instance từ AWS" class="dd-item 
+    <li data-nav-id="/3-export-vm-from-aws/" title="Export instance from AWS" class="dd-item 
         parent
         
         
         ">
       <a href="/3-export-vm-from-aws/">
-          <b>3. </b>Export instance từ AWS
+           <b> 3. </b> Export instance from AWS
           
             <i class="fas fa-check read-icon"></i>
           
@@ -289,13 +289,13 @@
  
   
     
-    <li data-nav-id="/3-export-vm-from-aws/1-config-s3-for-exporting/" title="Thiết lập S3 bucket ACL" class="dd-item 
-        
+    <li data-nav-id="/3-export-vm-from-aws/1-config-s3-for-exporting/" title="Setting up S3 bucket ACL" class="dd-item 
+        parent
         active
         
         ">
       <a href="/3-export-vm-from-aws/1-config-s3-for-exporting/">
-          <b>3.1. </b>Thiết lập S3 bucket ACL
+           <b> 3.1 </b> Setting up S3 bucket ACL
           
             <i class="fas fa-check read-icon"></i>
           
@@ -317,13 +317,41 @@
  
   
     
-    <li data-nav-id="/3-export-vm-from-aws/2-export-from-instance/" title="Export máy ảo từ Instance" class="dd-item 
+    <li data-nav-id="/3-export-vm-from-aws/2-export-from-instance/" title="Export virtual machine from Instance" class="dd-item 
         
         
         
         ">
       <a href="/3-export-vm-from-aws/2-export-from-instance/">
-          <b>3.2. </b>Export máy ảo từ Instance
+           <b> 3.2 </b> Export virtual machine from Instance
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-export-vm-from-aws/3-export-from-ami/" title="Export virtual machine from AMI" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-export-vm-from-aws/3-export-from-ami/">
+           <b> 3.3 </b> Export virtual machine from AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -352,13 +380,13 @@
  
   
     
-    <li data-nav-id="/4-video/" title="Video tham khảo" class="dd-item 
+    <li data-nav-id="/4-video/" title="Reference video" class="dd-item 
         
         
         
         ">
       <a href="/4-video/">
-          <b>4. </b>Video tham khảo
+          <b>4. </b>Reference video
           
             <i class="fas fa-check read-icon"></i>
           
@@ -378,13 +406,13 @@
  
   
     
-    <li data-nav-id="/5-clean-up/" title="Dọn dẹp tài nguyên" class="dd-item 
+    <li data-nav-id="/5-clean-up/" title="Clean up resources" class="dd-item 
         
         
         
         ">
       <a href="/5-clean-up/">
-          <b>5. </b>Dọn dẹp tài nguyên
+          <b>5. </b>Clean up resources
           
             <i class="fas fa-check read-icon"></i>
           
@@ -478,7 +506,7 @@
       <left>
     
      <b> Workshop</b> <br>
-    <img src="https://hitwebcounter.com/counter/counter.php?page=7832978&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <img src="https://hitwebcounter.com/counter/counter.php?page=7832978&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
      <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
     <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
      
@@ -487,8 +515,17 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>30-08-2021</font></i>
+        <i><font color=orange>09-01-2023</font></i>
     </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i>  <br>
+                <a href="https://www.linkedin.com/in/jotaguy"  style="color:orange">Gia Hưng </a> <br>
+        </i>
+        </left>
 
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
@@ -530,7 +567,7 @@
             
           
           
-            <a href='/'>AWS Import/Export</a> > <a href='/3-export-vm-from-aws/'>Export instance từ AWS</a> > Thiết lập S3 bucket ACL
+            <a href='/'>AWS Import/Export</a> > <a href='/3-export-vm-from-aws/'>Export instance from AWS</a> > Setting up S3 bucket ACL
           
         
           
@@ -567,7 +604,7 @@
           
             <h1>
               
-              Thiết lập S3 bucket ACL
+              Setting up S3 bucket ACL
             </h1>
           
 
@@ -575,42 +612,53 @@
 
 
 
-	<p>Khi thực hiện thao tác export instance từ AWS sang các định dạng môi trường ảo hóa, chúng ta sẽ phải lưu trữ chúng trên S3 bucket.</p>
-<p>Tiến trình này sẽ được thực hiện bởi user mặc định của AWS là <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a>. Vì vậy, bạn cần phải gán quyền cho user này trên S3 bucket thông qua ACL.</p>
-<p><strong>Nội dung</strong></p>
-<ul>
-<li><a href="#c%E1%BA%A5u-h%C3%ACnh-acl-cho-s3-bucket">Cấu hình ACL cho S3 bucket</a></li>
-<li><a href="#danh-s%C3%A1ch-canonical-id-c%E1%BB%A7a-user-vm-import-exportamazoncom-theo-t%E1%BB%ABng-region">Danh sách Canonical ID của user vm-import-export@amazon.com theo từng Region:</a></li>
-</ul>
-<h4 id="cấu-hình-acl-cho-s3-bucket">Cấu hình ACL cho S3 bucket</h4>
+	<p>When we export instances from AWS to virtualized environment formats, we will have to store them on the S3 bucket.</p>
+<p>This process will be performed by the default AWS user <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a>. Therefore, you need to assign permissions to this user on the S3 bucket via the ACL.</p>
 <ol>
-<li>Truy cập <strong>Amazon S3 Management console</strong>.</li>
-<li>Ở thanh điều hướng, chọn <strong>Buckets</strong>.</li>
-<li>Tạo một bucket để lưu các file được export từ EC2 và AMI. (Ví dụ: <strong>export-bucket-2021</strong>). Sau đó, bỏ chọn <strong>Block all public access</strong>
-
-<div class="notices warning" ><p>Tên của S3 Bucket phải là đặt biệt và không được trùng với bất kỳ tên nào đã có sẵn.</p>
-</div>
-</li>
-<li>Trong trang thông tin bucket, chọn mục <strong>Permissions</strong>.
-<img src="../../../images/3/2.png?width=90pc" alt="ACL"></li>
-<li>Cuộn xuống dưới tới mục <strong>Access control list (ACL)</strong>, chọn <strong>Edit</strong>.</li>
-<li>Trong trang thay đổi <strong>Access control list (ACL)</strong>, chọn <strong>Add grantee</strong>.
-<img src="../../../images/3/3.png?width=90pc" alt="ACL"></li>
-<li>Nhập các thông tin của grantee được cho phép truy cập tới S3 bucket này:
+<li>
+<p>Create an s3 bucket to store <strong>export</strong>.</p>
 <ul>
-<li><strong>Grantee</strong>: Nhập Canonical ID của user cần thêm quyền (thường thì bạn sẽ nhập <strong>c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322</strong>)</li>
-<li><strong>Objects</strong>: Chọn <strong>Write</strong></li>
-<li><strong>Bucket ACL</strong>: Chọn <strong>Read</strong></li>
+<li>Access the Amazon S3 Management console.</li>
+<li>In the navigation bar, select Buckets.</li>
+<li>Select Create bucket to create a new S3 bucket.</li>
+<li>On the Create bucket page, set the parameters for the S3 bucket.</li>
+<li>Bucket name: Enter the bucket name. This name must be unique and not duplicate. (Ex: import-bucket-2021)</li>
+<li>Region: Select the storage region of the bucket.</li>
 </ul>
 </li>
-<li>Chọn <strong>Save changes</strong>.
-<img src="../../../images/3/4.png?width=90pc" alt="ACL"></li>
 </ol>
+<p><img src="/images/7/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="2">
+<li>Uncheck <strong>Block all public access</strong> to allow public access. AWS will then issue a warning, and you select <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public</strong>.</li>
+</ol>
+<p><img src="/images/7/0002.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="3">
+<li>Select <strong>Create bucket</strong>.</li>
+</ol>
+<p><img src="/images/7/0003.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="4">
+<li>Finish creating the bucket.</li>
+</ol>
+<p><img src="/images/7/0004.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p>5.Edit <strong>Access control list(ACL)</strong>. Select <strong>bucket owner enforced</strong></p>
+<p><img src="/images/7/0005.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="6">
+<li>Select <strong>ACLs enabled</strong>, select <strong>Save changes</strong>.</li>
+</ol>
+<p><img src="/images/7/0006.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="7">
+<li>Select <strong>Add grantee</strong></li>
+</ol>
+<p><img src="/images/7/0007.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="8">
+<li>Enter <strong>Canonical ID</strong> and select <strong>Write</strong> Objects and <strong>Read</strong> of the <strong>Bucket ACL</strong>. Then select <strong>Save changes</strong>.</li>
+</ol>
+<p><img src="/images/7/0008.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
 
-<div class="notices note" ><p>Ở nội dung Grantee, đối với mỗi Region khác nhau, chúng ta có các Canonical ID khác nhau tùy thuộc vào từng Region. Danh sách Canonical ID được liệt kê ở bên dưới.</p>
+<div class="notices note" ><p>In Grantee content, for each different Region, we have different Canonical IDs depending on each Region. The list of Canonical IDs is listed below.</p>
 </div>
 
-<h4 id="danh-sách-canonical-id-của-user-vm-import-exportamazoncom-theo-từng-region">Danh sách Canonical ID của user <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a> theo từng Region:</h4>
+<h4 id="canonical-id-list-of-user-vm-import-exportamazoncom-by-region">Canonical ID list of user <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a> by Region:</h4>
 <blockquote>
 <p><strong>Africa (Cape Town)</strong><br>
 <code>3f7744aeebaf91dd60ab135eb1cf908700c8d2bc9133e61261e6c582be6e33ee</code></p>
@@ -815,6 +863,22 @@
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
                     
@@ -859,10 +923,10 @@
 	 
 	 
 		
-			<a class="nav nav-prev" href="/3-export-vm-from-aws/" title="Export instance từ AWS"> <i class="fa fa-chevron-left"></i></a>
+			<a class="nav nav-prev" href="/3-export-vm-from-aws/" title="Export instance from AWS"> <i class="fa fa-chevron-left"></i></a>
 		
 		
-			<a class="nav nav-next" href="/3-export-vm-from-aws/2-export-from-instance/" title="Export máy ảo từ Instance" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+			<a class="nav nav-next" href="/3-export-vm-from-aws/2-export-from-instance/" title="Export virtual machine from Instance" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
 		
 	
     </div>
@@ -872,19 +936,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1630334478"></script>
-    <script src="/js/perfect-scrollbar.min.js?1630334478"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1630334478"></script>
-    <script src="/js/jquery.sticky.js?1630334478"></script>
-    <script src="/js/featherlight.min.js?1630334478"></script>
-    <script src="/js/highlight.pack.js?1630334478"></script>
+    <script src="/js/clipboard.min.js?1673249317"></script>
+    <script src="/js/perfect-scrollbar.min.js?1673249317"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1673249317"></script>
+    <script src="/js/jquery.sticky.js?1673249317"></script>
+    <script src="/js/featherlight.min.js?1673249317"></script>
+    <script src="/js/highlight.pack.js?1673249317"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1630334478"></script>
-    <script src="/js/learn.js?1630334478"></script>
-    <script src="/js/hugo-learn.js?1630334478"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1673249317"></script>
+    <script src="/js/learn.js?1673249317"></script>
+    <script src="/js/hugo-learn.js?1673249317"></script>
 
-    <link href="/mermaid/mermaid.css?1630334478" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1630334478"></script>
+    <link href="/mermaid/mermaid.css?1673249317" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1673249317"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

@@ -1,43 +1,42 @@
 +++
-title = "Dọn dẹp tài nguyên"
+title = "Clean up resources"
 date = 2021-06-22T09:29:03+07:00
 weight = 5
 chapter = false
 pre = "<b>5. </b>"
 +++
 
-Ở phần này, bạn sẽ dọn dẹp tài nguyên trên AWS Cloud để tránh phát sinh chi phí.
-1. Xóa EC2 Instance đã tạo trong bài lab
-    - Truy cập **EC2 Management Console** 
-    - Trên thanh điều hướng bên trái, chọn Intances
-    - Chọn tất cả EC2 Instance liên quan tới bài lab.
+In this section, you will clean up resources on AWS Cloud to avoid incurring costs.
+1. Delete the EC2 Instance created in the lab
+    - Access **EC2 Management Console**
+    - On the left navigation bar, select Intances
+    - Select all EC2 Instances related to the lab.
     - Click Actions.
     - Click Manage Instance State.
-    - Chọn Terminate.
+    - Select Terminate.
     - Click Change State.
-8. Xóa Security Group được tạo cùng với EC2 Instance
-    - Truy cập **EC2 Management Console** 
-    - Trên thanh điều hướng bên trái, chọn Security Groups
-    - Chọn tất cả Security Groups liên quan tới bài lab.
+8. Delete the Security Group created with EC2 Instance
+    - Access **EC2 Management Console**
+    - On the left navigation bar, select Security Groups
+    - Select all Security Groups related to the lab.
     - Click Actions.
     - Click Delete security groups
     - Click Delete
-2. Xóa AMI
-    - Truy cập **EC2 Management Console** 
-    - Trên thanh điều hướng bên trái, chọn AMIs
-    - Chọn AMI liên quan tới bài lab.
+2. Delete AMI
+    - Access **EC2 Management Console**
+    - On the left navigation bar, select AMIs
+    - Select the AMI related to the lab.
     - Click Actions.
     - Click Deregister.
     - Click Continue.
-3. Xóa S3 Bucket
-    - Truy cập **S3 Management Console** 
-    - Trên thanh điều hướng bên trái, chọn Buckets
-    - Chọn Bucket liên quan tới bài lab và xóa hết tất cả nội dung. Hoặc, tick vào Bucket liên quan tới bài và chọn Empty
-        ![5_EmptyBucket](../../../images/5/5_EmptyBucket.png?width=90pc)
-    - Khi gặp prompt Empty Bucket, gõ *permanently delete* vào ô trống.
-    - Chọn Exit.
-    - Tick vào Bucket vừa được xóa nội dụng và chọn Delete.
-    - Khi gặp prompt Delete bucket, gõ tên của Bucket muốn xóa vào ô trống.
-    - Chọn Delete Bucket.
-    - Lặp lại cho tới khi xóa hết các bucket liên quan tới bài.
-4. Với IAM Role **vmimport**, bạn có thể giữ lại để sử dụng trong tương lai.
+3. Delete S3 Bucket
+    - Access **S3 Management Console**
+    - On the left navigation bar, select Buckets
+    - Select the Bucket related to the lab and delete all the content. Or, tick the Bucket related to the card and select Empty.
+    - When you see the Empty Bucket prompt, type *permanently delete* in the empty box.
+    - Select Exit.
+    - Tick the Bucket that has just been deleted and select Delete.
+    - When you get the Delete bucket prompt, type the name of the bucket you want to delete in the empty box.
+    - Select Delete Bucket.
+    - Repeat until all buckets related to the post are deleted.
+4. With the IAM Role **vmimport**, you can keep it for future use.

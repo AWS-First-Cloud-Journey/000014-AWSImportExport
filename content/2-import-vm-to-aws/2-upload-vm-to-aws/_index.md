@@ -1,47 +1,60 @@
-+++
-title = "Tải máy ảo lên AWS"
-date = 2020
-weight = 2
-chapter = false
-pre = "<b>2.2. </b>"
-+++
+---
+title : "Upload virtual machine to AWS"
+date : "`r Sys.Date()`"
+weight : 2
+chapter : false
+pre : " <b> 2.2 </b> "
+---
 
-Ở bước này, chúng ta sẽ sử dụng Amazon S3 để lưu trữ tập tin máy ảo đã được export từ môi trường ảo hóa ra ngoài.
+In this step, we will use Amazon S3 to store the virtual machine file that has been exported from the virtualized environment.
 
 {{% notice warning %}}
-Tên của S3 Bucket phải là đặt biệt và không được trùng với bất kỳ tên nào đã có sẵn.
+The name of the S3 Bucket must be unique and cannot match any existing names.
 {{% /notice %}}
 
-**Nội dung:**
-- [Tạo S3 bucket lưu trữ máy ảo](#tạo-s3-bucket-lưu-trữ-máy-ảo)
-- [Upload máy ảo lên S3 Bucket](#upload-máy-ảo-lên-s3-bucket)
+#### Create S3 bucket to store virtual machines
 
-#### Tạo S3 bucket lưu trữ máy ảo
+To create an S3 bucket, we perform the following steps:
 
-Để tạo S3 bucket, chúng ta thực hiện các bước:
+1. Access the Amazon S3 Management console.
+- In the navigation bar, select Buckets.
+- Select **Create bucket** to create a new S3 bucket.
 
-1. Truy cập **Amazon S3 Management console**.
-2. Ở thanh điều hướng, chọn **Buckets**.
-3. Chọn **Create bucket** để tạo S3 bucket mới.
-![S3 bucket](../../../images/2/7.png?width=90pc)
-4. Ở trang **Create bucket**, thiết lập các thông số cho S3 bucket.
-   - **Bucket name**: Nhập tên bucket. Tên này phải là duy nhất và không dược trùng. (VD: **import-bucket-2021**)
-   - **Region**: Chọn region lưu trữ của bucket. 
-   ![S3 bucket](../../../images/2/8.png?width=90pc)
-   - Bỏ lựa chọn **Block all public access** để cho phép truy cập công cộng. Sau đó, AWS sẽ đưa ra cảnh báo, và bạn chọn **I acknowledge that the current settings might result in this bucket and the objects within becoming public.**
-   ![2_BlockPublicAccess](../../../images/2/2_BlockPublicAccess.png?width=90pc)
-5. Chọn **Create bucket**.
+![ VMWare Workstation](/images/4/0001.png?featherlight=false&width=90pc)
 
-#### Upload máy ảo lên S3 Bucket
+2. On the Create bucket page, set the parameters for the S3 bucket.
+- **Bucket name**: Enter the bucket name. This name must be unique and not duplicate. (Example: import-bucket-2023)
+- **Region**: Select the storage region of the bucket.
 
-Sau khi tạo bucket, chúng ta sẽ tiến hành tải lên tập tin máy ảo mà chúng ta đã export ở phần trước.
+![ VMWare Workstation](/images/4/0002.png?featherlight=false&width=90pc)
 
-1. Truy cập vào S3 bucket mà bạn đã tạo ở trên. (VD: **import-bucket-2021**)
-2. Ở mục **Objects**, chọn **Upload**.
-![S3 bucket](../../../images/2/9.png?width=90pc)
-3. Kéo và thả tập tin máy ảo đã được export từ môi trường ảo hóa on-prem vào cửa sổ hoặc chọn **Add files** để chọn tập tin máy ảo. Sau đó, chọn **Upload**.
-   - Nếu bạn tạo máy ảo bằng Hyper-V, file tập tin máy ảo trong ví dụ là **Ubuntu.vhdx**
-   ![S3 bucket](../../../images/2/10.png?width=90pc)
-   - Nếu bạn tạo máy ảo bằng VMWare Workstation, file tập tin máy ảo trong ví dụ là **Ubuntu-disk1.vmdk**
-   ![2_Upload](../../../images/2/2_Upload.png?width=90pc)
-4. Sẽ mất một khoảng thời gian để có thể tải tập tin lên S3 bucket.
+3. Uncheck **Block all public access** to allow public access. AWS will then issue a warning, and you select **I acknowledge that the current settings might result in this bucket and the objects within becoming public**.
+
+![ VMWare Workstation](/images/4/0003.png?featherlight=false&width=90pc)
+
+4. Select **Create bucket**.
+
+![ VMWare Workstation](/images/4/0004.png?featherlight=false&width=90pc)
+
+5. Successful bucket creation
+
+![ VMWare Workstation](/images/4/0005.png?featherlight=false&width=90pc)
+
+#### Upload virtual machine to S3 Bucket
+
+1. After creating the bucket, we will proceed to upload the virtual machine file that we exported in the previous section.
+
+- Access to the S3 bucket you created above. (Example: import-bucket-2023)
+- In the **OObjects** section, select **Upload**
+
+![ VMWare Workstation](/images/4/0006.png?featherlight=false&width=90pc)
+
+2. Drag and drop the exported virtual machine file from the on-prem virtualization environment into the window or select Add files to select the virtual machine file. Then select **Upload**.
+You create a virtual machine using VMWare Workstation, the virtual machine file in the example is Ubuntu-disk1.vmdk.
+
+
+![ VMWare Workstation](/images/4/0009.png?featherlight=false&width=90pc)
+
+3. It will take some time for the file to be uploaded to the S3 bucket.
+
+![ VMWare Workstation](/images/4/00010.png?featherlight=false&width=90pc)

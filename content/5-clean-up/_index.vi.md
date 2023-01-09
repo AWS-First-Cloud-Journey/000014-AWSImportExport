@@ -32,8 +32,7 @@ pre = "<b>5. </b>"
 3. Xóa S3 Bucket
     - Truy cập **S3 Management Console** 
     - Trên thanh điều hướng bên trái, chọn Buckets
-    - Chọn Bucket liên quan tới bài lab và xóa hết tất cả nội dung. Hoặc, tick vào Bucket liên quan tới bài và chọn Empty
-        ![5_EmptyBucket](../../../images/5/5_EmptyBucket.png?width=90pc)
+    - Chọn Bucket liên quan tới bài lab và xóa hết tất cả nội dung. Hoặc, tick vào Bucket liên quan tới bài và chọn Empty.
     - Khi gặp prompt Empty Bucket, gõ *permanently delete* vào ô trống.
     - Chọn Exit.
     - Tick vào Bucket vừa được xóa nội dụng và chọn Delete.

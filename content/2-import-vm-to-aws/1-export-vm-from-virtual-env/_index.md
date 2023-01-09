@@ -1,36 +1,27 @@
-+++
-title = "Export máy ảo từ On-premise"
-date = 2020
-weight = 1
-chapter = false
-pre = "<b>2.1. </b>"
-+++
-
-Ở bước này, chúng ta sẽ tiến hành export máy ảo để sử dụng cho việc chuyển đổi lên nền tảng AWS.
-
-**Nội dung:**
-- [Export máy ảo từ Hyper-V](#export-máy-ảo-từ-hyper-v)
-- [Export máy ảo từ VMWare Workstation](#export-máy-ảo-từ-vmware-workstation)
+---
+title : "Export virtual machine from On-premise"
+date : "`r Sys.Date()`"
+weight : 1
+chapter : false
+pre : " <b> 2.1 </b> "
+---
 
 
-{{% notice note %}}
-Lưu ý, trước khi tiến hành export máy ảo, hãy đảm bảo rằng các máy ảo này đều đã được Shutdown.
-{{% /notice %}}
+In this step, we will export the virtual machine to use for the migration to the AWS platform.
 
-#### Export máy ảo từ Hyper-V
 
-1. Chuột phải vào máy ảo đã được khởi tạo trên Hyper-V, chọn **Export**.
-![Export](../../../images/2/1.png?width=90pc)
-2. Lựa chọn vị trí để export máy ảo.
-![Export](../../../images/2/2.png?width=90pc)
-3. Truy xuất vào vị trí export máy ảo, tập tin chúng ta sử dụng sẽ là tập tin **VHDX** (<Tên Máy ảo>.vhdx) ở trong thư mục **Virtual Hard Disks**.
-![Export](../../../images/2/3.png?width=90pc)
+1. Go to **VMWare Workstation**, select the newly created virtual machine, select **File**, and select **Export to OVF…**
 
-#### Export máy ảo từ VMWare Workstation
+![ VMWare Workstation](/images/3/0003.png?featherlight=false&width=90pc)
 
-1. Truy cập VMWare Workstation, chọn máy ảo vừa được khởi tạo, chọn **File**, và chọn **Export to OVF...**
-![Export](../../../images/2/4.png?width=90pc)
-2. Chọn vị trí lưu file export
-![Export](../../../images/2/5.png?width=90pc)
-3. Truy xuất vào vị trí export máy ảo, tập tin chúng ta sử dụng sẽ là tập tin **.vmdk**
-![Export](../../../images/2/6.png?width=90pc)
+2. Choose the location to save the export file
+
+![ VMWare Workstation](/images/3/0004.png?featherlight=false&width=90pc)
+
+3. Wait about 5 minutes to export.
+
+![ VMWare Workstation](/images/3/0005.png?featherlight=false&width=90pc)
+
+4. Access to the virtual machine export location, the file we use will be the **.vmdk** file
+
+![ VMWare Workstation](/images/3/0006.png?featherlight=false&width=90pc)

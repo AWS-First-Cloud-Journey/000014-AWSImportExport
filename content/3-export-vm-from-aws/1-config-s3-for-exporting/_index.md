@@ -1,46 +1,60 @@
-+++
-title = "Thiết lập S3 bucket ACL"
-date = 2020
-weight = 1
-chapter = false
-pre = "<b>3.1. </b>"
-+++
+---
+title : "Setting up S3 bucket ACL"
+date : "`r Sys.Date()`"
+weight : 1
+chapter : false
+pre : " <b> 3.1 </b> "
+---
 
-Khi thực hiện thao tác export instance từ AWS sang các định dạng môi trường ảo hóa, chúng ta sẽ phải lưu trữ chúng trên S3 bucket.
+When we export instances from AWS to virtualized environment formats, we will have to store them on the S3 bucket.
 
-Tiến trình này sẽ được thực hiện bởi user mặc định của AWS là vm-import-export@amazon.com. Vì vậy, bạn cần phải gán quyền cho user này trên S3 bucket thông qua ACL.
+This process will be performed by the default AWS user vm-import-export@amazon.com. Therefore, you need to assign permissions to this user on the S3 bucket via the ACL.
 
-**Nội dung**
-- [Cấu hình ACL cho S3 bucket](#cấu-hình-acl-cho-s3-bucket)
-- [Danh sách Canonical ID của user vm-import-export@amazon.com theo từng Region:](#danh-sách-canonical-id-của-user-vm-import-exportamazoncom-theo-từng-region)
+1. Create an s3 bucket to store **export**.
 
-#### Cấu hình ACL cho S3 bucket
+   - Access the Amazon S3 Management console.
+   - In the navigation bar, select Buckets.
+   - Select Create bucket to create a new S3 bucket.
+   - On the Create bucket page, set the parameters for the S3 bucket.
+   - Bucket name: Enter the bucket name. This name must be unique and not duplicate. (Ex: import-bucket-2021)
+   - Region: Select the storage region of the bucket.
 
-1. Truy cập **Amazon S3 Management console**.
-2. Ở thanh điều hướng, chọn **Buckets**.
-3. Tạo một bucket để lưu các file được export từ EC2 và AMI. (Ví dụ: **export-bucket-2021**). Sau đó, bỏ chọn **Block all public access**
-{{% notice warning %}}
-Tên của S3 Bucket phải là đặt biệt và không được trùng với bất kỳ tên nào đã có sẵn.
-{{% /notice %}}
-4. Trong trang thông tin bucket, chọn mục **Permissions**.
-![ACL](../../../images/3/2.png?width=90pc)
-5. Cuộn xuống dưới tới mục **Access control list (ACL)**, chọn **Edit**.
-6. Trong trang thay đổi **Access control list (ACL)**, chọn **Add grantee**.
-![ACL](../../../images/3/3.png?width=90pc)
-7. Nhập các thông tin của grantee được cho phép truy cập tới S3 bucket này:
-   - **Grantee**: Nhập Canonical ID của user cần thêm quyền (thường thì bạn sẽ nhập **c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322**)
-   - **Objects**: Chọn **Write**
-   - **Bucket ACL**: Chọn **Read**
-8. Chọn **Save changes**.
-![ACL](../../../images/3/4.png?width=90pc)
+![ VMWare Workstation](/images/7/0001.png?featherlight=false&width=90pc)
+
+2. Uncheck **Block all public access** to allow public access. AWS will then issue a warning, and you select **I acknowledge that the current settings might result in this bucket and the objects within becoming public**.
+
+![ VMWare Workstation](/images/7/0002.png?featherlight=false&width=90pc)
+
+3. Select **Create bucket**.
+
+![ VMWare Workstation](/images/7/0003.png?featherlight=false&width=90pc)
+
+4. Finish creating the bucket.
+
+![ VMWare Workstation](/images/7/0004.png?featherlight=false&width=90pc)
+
+5.Edit **Access control list(ACL)**. Select **bucket owner enforced**
+
+![ VMWare Workstation](/images/7/0005.png?featherlight=false&width=90pc)
+
+6. Select **ACLs enabled**, select **Save changes**.
+
+![ VMWare Workstation](/images/7/0006.png?featherlight=false&width=90pc)
+
+7. Select **Add grantee**
+
+![ VMWare Workstation](/images/7/0007.png?featherlight=false&width=90pc)
+
+8. Enter **Canonical ID** and select **Write** Objects and **Read** of the **Bucket ACL**. Then select **Save changes**.
+
+![ VMWare Workstation](/images/7/0008.png?featherlight=false&width=90pc)
 
 {{% notice note %}}
-Ở nội dung Grantee, đối với mỗi Region khác nhau, chúng ta có các Canonical ID khác nhau tùy thuộc vào từng Region. Danh sách Canonical ID được liệt kê ở bên dưới.
+In Grantee content, for each different Region, we have different Canonical IDs depending on each Region. The list of Canonical IDs is listed below.
 {{% /notice %}}
 
 
-
-#### Danh sách Canonical ID của user vm-import-export@amazon.com theo từng Region:
+#### Canonical ID list of user vm-import-export@amazon.com by Region:
 
 > **Africa (Cape Town)**  
 > ```3f7744aeebaf91dd60ab135eb1cf908700c8d2bc9133e61261e6c582be6e33ee```

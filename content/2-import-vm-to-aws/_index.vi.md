@@ -1,10 +1,10 @@
-+++
-title = "Import máy ảo lên AWS"
-date = 2020
-weight = 2
-chapter = false
-pre = "<b>2. </b>"
-+++
+---
+title : "Import máy ảo lên AWS"
+date :  "`r Sys.Date()`" 
+weight : 2
+chapter : false
+pre : " <b> 2. </b> "
+---
 
 #### Tổng quan 
 

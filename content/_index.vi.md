@@ -1,15 +1,15 @@
-+++
-title = "AWS Import/Export"
-date = 2020
-weight = 1
-chapter = false
-+++
+---
+title : "AWS Import/Export"
+date :  "`r Sys.Date()`" 
+weight : 1 
+chapter : false
+---
 
 # Virtual Machine (VM) Import/Export
 
 #### Tổng quan
 
-Ở bài lab này, bạn sẽ được thực hành về VM Import/Export, một bài tập được xây dựng dựa trên kiến thức từ các bài lab trước. Để làm dược bài lab này, bạn cần cài đặt sẵn **AWS CLI** và một môi trường ảo hóa (**Hyper-V** hay **VMWare Workstation**) trên máy tính của bạn.
+Ở bài lab này, bạn sẽ được thực hành về VM Import/Export, một bài tập được xây dựng dựa trên kiến thức từ các bài lab trước. Để làm dược bài lab này, bạn cần cài đặt sẵn **AWS CLI** và một môi trường ảo hóa (**VMWare Workstation**) trên máy tính của bạn.
 
 #### VM Import/Export
 

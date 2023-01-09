@@ -1,41 +1,72 @@
-+++
-title = "Triển khai Instance từ AMI"
-date = 2020
-weight = 4
-chapter = false
-pre = "<b>2.4. </b>"
-+++
+---
+title : "Deploy Instance from AMI"
+date : "`r Sys.Date()`"
+weight : 4
+chapter : false
+pre : " <b> 2.4 </b> "
+---
 
-**Nội dung:**
-- [Khởi tạo máy EC2 từ AMI](#khởi-tạo-máy-ec2-từ-ami)
-- [Kiểm thử hoạt động máy ảo EC2](#kiểm-thử-hoạt-động-máy-ảo-ec2)
 
-#### Khởi tạo máy EC2 từ AMI
+#### Initialize EC2 machine from AMI
 
-Để tiến hành triển khai máy ảo từ AMI vừa import, chúng ta thực hiện các bước sau:
+To deploy the virtual machine from the imported AMI, we perform the following steps:
 
-1. Truy cập vào **EC2 Management console**.
-2. Ở thanh điều hướng, chọn **AMIs**.
-3. Chọn AMI vừa được bạn import từ máy ảo (VD: **import-ami-08a9efac866dfcb04**). Sau đó chọn **Launch**.
-![Deploy](../../../images/2/16b.png?width=90pc)
-4. Việc khởi tạo máy ảo sẽ được chuyển ngay đến **Step 2: Choose an Instance Type**.
-5. Ở trang **Step 2: Choose an Instance Type**, chọn loại EC2 mà bạn cần triển khai. Sau đó, chọn **Review and Launch** hoặc nếu bạn cần thiết lập các cấu hình khác cho EC2, hãy chọn **Next** từng mục.
-![Deploy](../../../images/2/17.png?width=90pc)
-6. Ở trang **Step 7: Review Instance Launch**, kiểm tra lại các thiết lập và chọn **Launch**.
-![Deploy](../../../images/2/18.png?width=90pc)
-7. Ở cửa sổ **Select an existing key pair or create a new key pair**, chọn key pair mà bạn sử dụng, sau đó chọn **Launch Instances**.
-![Deploy](../../../images/2/19.png?width=90pc)
-8. Hãy chờ một chút, máy ảo sẽ được triển khai và khởi động.
-![Deploy](../../../images/2/21.png?width=90pc)
+1. To deploy the virtual machine from the imported AMI, we perform the following steps:
 
-Vậy là chúng đã hoàn tất việc import máy ảo từ onpremise lên nền tảng AWS thông qua việc tạo ra AMI từ tập tin VHDX/VMDK của máy ảo.
+   - Access to EC2 Management console.
+   - In the navigation bar, select AMIs.
+   - Select the AMI you just imported from the virtual machine (eg import-ami-08a9efac866dfcb04). Then select Launch.
 
-#### Kiểm thử hoạt động máy ảo EC2
+![ VMWare Workstation](/images/6/0001.png?featherlight=false&width=90pc)
 
-Sau khi EC2 instance được tạo và khởi động, chúng ta sẽ thử truy cập vào instance này để kiểm tra khả năng hoạt động của máy chủ ứng dụng sau khi import.
+2. **Name**, enter **Import-Server**
 
-1. Sử dụng SSH Client kết nối đến EC2 Instance.
-2. Truy cập thử vào ứng dụng đã được khởi chạy trên EC2 Instance. Bạn sẽ thấy kết quả là máy ảo sau khi import vẫn hoạt động bình thường và khởi chạy ứng dụng.
-![Deploy](../../../images/2/22.png?width=90pc)
+![ VMWare Workstation](/images/6/0002.png?featherlight=false&width=90pc)
 
-Chúc mừng! Bạn đã hoàn tất quá trình Import máy chủ lên AWS.
+3. Keep the default AMI.
+
+![ VMWare Workstation](/images/6/0003.png?featherlight=false&width=90pc)
+
+4. Keep **Instance type** and select **Create new key pair**
+
+![ VMWare Workstation](/images/6/0004.png?featherlight=false&width=90pc)
+
+5. Fill in the key pair information and select **Create key pair**
+
+![ VMWare Workstation](/images/6/0005.png?featherlight=false&width=90pc)
+
+6. Leave the default **Network settings**
+
+![ VMWare Workstation](/images/6/0006.png?featherlight=false&width=90pc)
+
+7. Select **View all instances**
+
+![ VMWare Workstation](/images/6/0007.png?featherlight=false&width=90pc)
+
+8. Check the created instance.
+
+![ VMWare Workstation](/images/6/0008.png?featherlight=false&width=90pc)
+
+9. Do SSH into the instance.
+
+![ VMWare Workstation](/images/6/0009.png?featherlight=false&width=90pc)
+
+10. Select **SSH**
+
+![ VMWare Workstation](/images/6/00010.png?featherlight=false&width=90pc)
+
+11. Complete SSH credentials.
+
+![ VMWare Workstation](/images/6/00011.png?featherlight=false&width=90pc)
+
+12. Enter the password.
+
+![ VMWare Workstation](/images/6/00012.png?featherlight=false&width=90pc)
+
+13. Complete SSH.
+
+![ VMWare Workstation](/images/6/00013.png?featherlight=false&width=90pc)
+
+14. Test ping test.
+
+![ VMWare Workstation](/images/6/00014.png?featherlight=false&width=90pc)

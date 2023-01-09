@@ -1,21 +1,21 @@
-+++
-title = "AWS Import/Export"
-date = 2020
-weight = 1
-chapter = false
-+++
+---
+title : "AWS Import/Export"
+date : "`r Sys.Date()`"
+weight : 1
+chapter : false
+---
 
 # Virtual Machine (VM) Import/Export
 
-#### Tổng quan
+#### Overview
 
-Ở bài lab này, bạn sẽ được thực hành về VM Import/Export, một bài tập được xây dựng dựa trên kiến thức từ các bài lab trước. Để làm dược bài lab này, bạn cần cài đặt sẵn **AWS CLI** và một môi trường ảo hóa (**Hyper-V** hay **VMWare Workstation**) trên máy tính của bạn.
+In this lab, you will practice VM Import/Export, an exercise that builds on the knowledge from previous labs. To do this lab, you need to have **AWS CLI** and a virtualization environment (**VMWare Workstation**) installed on your computer.
 
 #### VM Import/Export
 
-**VM Import/Export** là một dịch vụ cho phép bạn import các máy ảo (VM) từ môi trường ảo hóa của bạn sang Amazon EC2 và ngược lại. Tính năng này cho phép bạn chuyển dịch các ứng dụng cũng như tài nguyên hạ tầng từ môi trường ảo hóa on-prem sang Amazon EC2, sao lưu máy ảo của bạn sang EC2, tạo một kho lưu trữ các máy ảo để dự phòng và phục hồi sau sự cố.
+**VM Import/Export** is a service that allows you to import virtual machines (VMs) from your virtualized environment to Amazon EC2 and vice versa. This feature allows you to migrate applications and infrastructure resources from an on-prem virtualized environment to Amazon EC2, back up your virtual machines to EC2, and create an archive of virtual machines for redundancy, and recovery after the crash.
 
-Bạn có thể sử dụng VM Import/Export mà không bị thu chi phí dịch vụ (trừ chi phí cho các máy ảo EC2 và lưu trữ trên **S3 Bucket**).
+You can use VM Import/Export with no service charges (except for EC2 VMs and **S3 Bucket**).
 
-#### AWS Simple Storage Service (S3) 
-**AWS S3** là một dịch vụ lưu trữ dữ liệu cỡ lớn, với một **S3 bucket** chứa đựng nhiều **Object**. Bạn có thể lưu trữ một object với kích cỡ lên tới 5TB và không bị giới hạn về số lượng object lưu trữ trong một bucket.
+#### AWS Simple Storage Service (S3)
+**AWS S3** is a large data storage service, with a **S3 bucket** containing many **Objects**. You can store an object up to 5TB in size and there is no limit to the number of objects stored in a bucket.

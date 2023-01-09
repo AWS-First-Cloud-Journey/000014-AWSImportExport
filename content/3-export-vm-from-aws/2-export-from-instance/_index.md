@@ -1,48 +1,51 @@
-+++
-title = "Export máy ảo từ Instance"
-date = 2020
-weight = 2
-chapter = false
-pre = "<b>3.2. </b>"
-+++
+---
+title : "Export virtual machine from Instance"
+date : "`r Sys.Date()`"
+weight : 2
+chapter : false
+pre : " <b> 3.2 </b> "
+---
 
-**Nội dung:**
-- [Export máy ảo từ EC2 Instance](#export-máy-ảo-từ-ec2-instance)
-- [Thử nghiệm triển khai máy ảo đã export](#thử-nghiệm-triển-khai-máy-ảo-đã-export)
+To export virtual machines for deployment to virtualized environments, AWS supports direct export from EC2 Instance using the AWS CLI.
+#### Export virtual machines from EC2 Instance.
 
-Để export máy ảo nhằm triển khai lên môi trường ảo hóa, AWS hỗ trợ việc export trực tiếp từ EC2 Instance thông qua việc sử dụng AWS CLI.
-#### Export máy ảo từ EC2 Instance
+1. Please access the EC2 Management console to get the Instance ID information to export.
 
-1. Bạn hãy access vào **EC2 Management console** để lấy thông tin **Instance ID** cần export. 
-![Export Instance](../../../images/3/5.png?width=90pc)
-2. Chạy lệnh ```aws ec2 create-instance-export-task``` để khởi chạy tiến trình export EC2 Instance ra định dạng mong muốn cho môi trường ảo hóa của bạn. Bạn cần nhập các tham số sau:
-   - ```--instance-id```: Instance ID đã lấy từ danh sách EC2 instance. 
-   - ```--target-environment```: Môi trường ảo hóa mục tiêu (VD: **microsoft**)
-   - ```--export-to-s3-task```\*\*\*: Xác định các thông số máy ảo được export ra:
-      - Định dạng (**vhd**)
-      - S3 bucket lưu trữ (**export-bucket-2021**)
-      - Đường dẫn lưu trữ trong bucket (**vms/**)
-   - \*\*\*Để giảm thiểu khả năng nhập sai, hãy tạo một tập tin tên **file.json** để lưu các thông số được truyền cho tham số ```--export-to-s3-task```:
-      ```json
-      {
-      "ContainerFormat": "ova",
-      "DiskImageFormat": "VMDK",
-      "S3Bucket": "export-bucket-2021",
-      "S3Prefix": "vms/"
-      }
-      ```
-3. Đây là màn hình kết quả sau khi làm theo bước 2.
-![Export Instance](../../../images/3/6a.png?width=90pc)
+![ VMWare Workstation](/images/8/0001.png?featherlight=false&width=90pc)
 
-4. Sẽ mất một khoảng thời gian để có thể export instance ra tập tin **VHD** sử dụng để triển khai trên môi trường ảo hóa Hyper-V (hoặc tập tin **VMDK** nếu bạn sử dụng VMWare Workstation). Bạn có thể sử dụng lệnh ```aws ec2 describe-export-tasks``` để kiểm tra tiến độ export
-   ```bash
-   aws ec2 describe-export-tasks --export-task-ids <YourExportTaskID>
-   ```
-   ![Export Instance](../../../images/3/6b.png?width=90pc)
-4. Sau khi hoàn thành, bạn sẽ có tập tin của máy ảo được lưu trữ trong S3 bucket.
-   ![Export Instance](../../../images/3/7.png?width=90pc)
+2. Run the command aws ec2 create-instance-export-task to launch the process of exporting EC2 Instance to the desired format for your virtualized environment. You need to enter the following parameters:
 
+   - **--instance-id**: The Instance ID retrieved from the list of EC2 instances.
+   - **--target-environment**: Target virtualization environment (eg microsoft)
+   - **--export-to-s3-task**: Specify the exported virtual machine parameters:
+- Format (vhd)
+- S3 bucket storage (export-bucket-2021)
+- Storage path in the bucket (vms/)
+- To minimize the possibility of incorrect input, create a file named file.json to store the parameters passed to the parameter **--export-to-s3-task**
 
-#### Thử nghiệm triển khai máy ảo đã export
+```
+{
+"ContainerFormat": "ova",
+"DiskImageFormat": "VMDK",
+"S3Bucket": "export-bucket-2021",
+"S3Prefix": "vms/"
+}
+```
 
-Sau khi tải tập tin đĩa cứng vhd về hệ thống on-premise, bạn có thể thử triển khai máy ảo sử dụng tập tin vhd này.
+![ VMWare Workstation](/images/8/0002.png?featherlight=false&width=90pc)
+
+3. It will take some time to be able to export the instance to a VHD file used for deployment on a Hyper-V virtualized environment (or a VMDK file if you use VMWare Workstation). You can use aws ec2 describe-export-tasks command to check export progress
+
+```
+aws ec2 describe-export-tasks --export-task-ids <YourExportTaskID>
+```
+
+![ VMWare Workstation](/images/8/0003.png?featherlight=false&width=90pc)
+
+4. Once done, you will have the virtual machine's files stored in the S3 bucket.
+
+![ VMWare Workstation](/images/8/0004.png?featherlight=false&width=90pc)
+
+#### Deployment of exported virtual machine
+
+After downloading the vhd hard disk file to the on-premise system, you can try to deploy the virtual machine using this vhd file.

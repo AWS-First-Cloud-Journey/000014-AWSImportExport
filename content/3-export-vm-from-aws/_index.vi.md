@@ -1,10 +1,10 @@
-+++
-title = "Export instance từ AWS"
-date = 2020
-weight = 3
-chapter = false
-pre = "<b>3. </b>"
-+++
+---
+title : "Export instance từ AWS"
+date :  "`r Sys.Date()`" 
+weight : 3 
+chapter : false
+pre : " <b> 3. </b> "
+---
 
 #### Tổng quan
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Export instance from AWS on AWS Import/Export</title>
+    <title>Export instance from AWS on IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
     <link>/3-export-vm-from-aws/</link>
-    <description>Recent content in Export instance from AWS on AWS Import/Export</description>
+    <description>Recent content in Export instance from AWS on IRTUAL MACHINE (VM) IMPORT/EXPORT</description>
     <generator>Hugo -- gohugo.io</generator><atom:link href="/3-export-vm-from-aws/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

@@ -12,21 +12,21 @@
     <title>Thiết lập S3 bucket ACL :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618583" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618583" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618583" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618583" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618583" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618583" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618583" rel="stylesheet">
+    <link href="/css/theme.css?1696618583" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618583" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618583" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618583"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618583"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618583"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618583"></script>
 
     
   </div>
@@ -223,13 +223,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai Instance từ AMI" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai máy EC2 từ AMI" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/4-deploy-imported-vm/">
-           <b> 2.4 </b> Triển khai Instance từ AMI
+           <b> 2.4 </b> Triển khai máy EC2 từ AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -612,67 +612,74 @@
 
 
 
-	<p>Khi thực hiện thao tác export instance từ AWS sang các định dạng môi trường ảo hóa, chúng ta sẽ phải lưu trữ chúng trên S3 bucket.</p>
-<p>Tiến trình này sẽ được thực hiện bởi user mặc định của AWS là <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a>. Vì vậy, bạn cần phải gán quyền cho user này trên S3 bucket thông qua ACL.</p>
+	<h4 id="hướng-dẫn-lưu-trữ-export-trên-amazon-s3-bucket">Hướng dẫn lưu trữ Export trên Amazon S3 Bucket</h4>
+<p>Khi thực hiện thao tác xuất instance từ môi trường AWS sang các môi trường ảo hóa, việc lưu trữ chúng trên S3 bucket là rất quan trọng.</p>
+<h4 id="bước-1-tạo-s3-bucket-để-lưu-trữ-export"><strong>Bước 1: Tạo S3 Bucket để lưu trữ Export</strong></h4>
+<ul>
+<li>
+<p>Truy cập <a href="https://console.aws.amazon.com/s3/">Amazon S3 Management console</a>.</p>
+</li>
+<li>
+<p>Trong thanh điều hướng, chọn <strong>Buckets</strong>.</p>
+</li>
+<li>
+<p>Chọn <strong>Create bucket</strong> để tạo một S3 bucket mới.</p>
+</li>
+<li>
+<p>Tại trang Create bucket, nhập các thông tin cần thiết cho S3 bucket:</p>
+<ul>
+<li><strong>Bucket name</strong>: Nhập tên cho bucket. Tên phải là duy nhất và không trùng lặp. Ví dụ: <code>import-bucket-2021</code></li>
+<li><strong>Region</strong>: Chọn khu vực lưu trữ của bucket.</li>
+</ul>
+<p><img src="/images/7/0001.png?featherlight=false&amp;width=90pc" alt="Hình ảnh minh họa"></p>
+</li>
+</ul>
+<h4 id="bước-2-cho-phép-truy-cập-công-cộng-và-cấu-hình-quyền-truy-cập"><strong>Bước 2: Cho phép truy cập công cộng và cấu hình quyền truy cập</strong></h4>
 <ol>
 <li>
-<p>Tạo s3 bucket để lưu trữ <strong>export</strong>.</p>
-<ul>
-<li>Truy cập Amazon S3 Management console.</li>
-<li>Ở thanh điều hướng, chọn Buckets.</li>
-<li>Chọn Create bucket để tạo S3 bucket mới.</li>
-<li>Ở trang Create bucket, thiết lập các thông số cho S3 bucket.</li>
-<li>Bucket name: Nhập tên bucket. Tên này phải là duy nhất và không dược trùng. (VD: import-bucket-2021)</li>
-<li>Region: Chọn region lưu trữ của bucket.</li>
-</ul>
+<p>Bỏ chọn <strong>Block all public access</strong> để cho phép truy cập công cộng. AWS sẽ hiển thị cảnh báo, bạn cần chọn <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public</strong>.</p>
+<p><img src="/images/7/0002.png?featherlight=false&amp;width=90pc" alt="Hình ảnh minh họa"></p>
+</li>
+<li>
+<p>Chọn <strong>Create bucket</strong>.</p>
+<p><img src="/images/7/0003.png?featherlight=false&amp;width=90pc" alt="Hình ảnh minh họa"></p>
 </li>
 </ol>
-<p><img src="/images/7/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="2">
-<li>Bỏ lựa chọn <strong>Block all public access</strong> để cho phép truy cập công cộng. Sau đó, AWS sẽ đưa ra cảnh báo, và bạn chọn <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public</strong>.</li>
+<h4 id="bước-3-cấu-hình-access-control-list-acl"><strong>Bước 3: Cấu hình Access Control List (ACL)</strong></h4>
+<ol>
+<li>
+<p>Chọn <strong>bucket owner enforced</strong> trong <strong>Access control list (ACL)</strong>.</p>
+<p><img src="/images/7/0005.png?featherlight=false&amp;width=90pc" alt="Hình ảnh minh họa"></p>
+</li>
+<li>
+<p>Bật chế độ <strong>ACLs enabled</strong>, sau đó nhấp <strong>Save changes</strong>.</p>
+<p><img src="/images/7/0006.png?featherlight=false&amp;width=90pc" alt="Hình ảnh minh họa"></p>
+</li>
+<li>
+<p>Chọn <strong>Add grantee</strong>.</p>
+<p><img src="/images/7/0007.png?featherlight=false&amp;width=90pc" alt="Hình ảnh minh họa"></p>
+</li>
+<li>
+<p>Nhập <strong>Canonical ID</strong> và chọn <strong>Write</strong> Objects và <strong>Read</strong> của <strong>Bucket ACL</strong>, sau đó nhấp <strong>Save changes</strong>.</p>
+<p><img src="/images/7/0008.png?featherlight=false&amp;width=90pc" alt="Hình ảnh minh họa"></p>
+</li>
 </ol>
-<p><img src="/images/7/0002.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="3">
-<li>Chọn <strong>Create bucket</strong>.</li>
-</ol>
-<p><img src="/images/7/0003.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="4">
-<li>Hoàn thành tạo bucket.</li>
-</ol>
-<p><img src="/images/7/0004.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<p>5.Edit <strong>Access control list(ACL)</strong>. Chọn <strong>bucket owner enforced</strong></p>
-<p><img src="/images/7/0005.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="6">
-<li>Chọn <strong>ACLs enabled</strong>, chọn <strong>Save changes</strong>.</li>
-</ol>
-<p><img src="/images/7/0006.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="7">
-<li>Chọn <strong>Add grantee</strong></li>
-</ol>
-<p><img src="/images/7/0007.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="8">
-<li>Nhập <strong>Canonical ID</strong> và chọn <strong>Write</strong> Objects và <strong>Read</strong> của <strong>Bucket ACL</strong>. Sau đó, chọn <strong>Save changes</strong>.</li>
-</ol>
-<p><img src="/images/7/0008.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-
-<div class="notices note" ><p>Ở nội dung Grantee, đối với mỗi Region khác nhau, chúng ta có các Canonical ID khác nhau tùy thuộc vào từng Region. Danh sách Canonical ID được liệt kê ở bên dưới.</p>
-</div>
-
-<h4 id="danh-sách-canonical-id-của-user-vm-import-exportamazoncom-theo-từng-region">Danh sách Canonical ID của user <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a> theo từng Region:</h4>
+<p><strong>Lưu ý</strong>: Đối với từng khu vực (Region) khác nhau, Canonical ID sẽ khác nhau. Dưới đây là danh sách Canonical ID cho user <code>vm-import-export@amazon.com</code> theo từng khu vực.</p>
+<h4 id="danh-sách-canonical-id-của-user-vm-import-exportamazoncom-theo-từng-khu-vực">Danh sách Canonical ID của user <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a> theo từng Khu vực:</h4>
 <blockquote>
-<p><strong>Africa (Cape Town)</strong><br>
+<p><strong>Châu Phi (Cape Town)</strong><br>
 <code>3f7744aeebaf91dd60ab135eb1cf908700c8d2bc9133e61261e6c582be6e33ee</code></p>
-<p><strong>Asia Pacific (Hong Kong)</strong><br>
+<p><strong>Châu Á Thái Bình Dương (Hong Kong)</strong><br>
 <code>97ee7ab57cc9b5034f31e107741a968e595c0d7a19ec23330eae8d045a46edfb</code></p>
-<p><strong>Europe (Milan)</strong><br>
+<p><strong>Châu Âu (Milan)</strong><br>
 <code>04636d9a349e458b0c1cbf1421858b9788b4ec28b066148d4907bb15c52b5b9c</code></p>
-<p><strong>Middle East (Bahrain)</strong><br>
+<p><strong>Trung Đông (Bahrain)</strong><br>
 <code>aa763f2cf70006650562c62a09433f04353db3cba6ba6aeb3550fdc8065d3d9f</code></p>
-<p><strong>China (Beijing)</strong><br>
+<p><strong>Trung Quốc (Bắc Kinh)</strong><br>
 <code>834bafd86b15b6ca71074df0fd1f93d234b9d5e848a2cb31f880c149003ce36f</code></p>
-<p><strong>AWS GovCloud (US)</strong><br>
+<p><strong>AWS GovCloud (Hoa Kỳ)</strong><br>
 <code>af913ca13efe7a94b88392711f6cfc8aa07c9d1454d4f190a624b126733a5602</code></p>
-<p><strong>All other Regions</strong><br>
+<p><strong>Các khu vực khác</strong><br>
 <code>c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322</code></p>
 </blockquote>
 
@@ -936,19 +943,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618583"></script>
+    <script src="/js/jquery.sticky.js?1696618583"></script>
+    <script src="/js/featherlight.min.js?1696618583"></script>
+    <script src="/js/highlight.pack.js?1696618583"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618583"></script>
+    <script src="/js/learn.js?1696618583"></script>
+    <script src="/js/hugo-learn.js?1696618583"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618583" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618583"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

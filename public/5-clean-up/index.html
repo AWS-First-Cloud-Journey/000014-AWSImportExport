@@ -9,24 +9,24 @@
 
     <link rel="icon" href="/images/favicon.png" type="image/png">
 
-    <title>Clean up resources :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
+    <title>Resource Cleanup on AWS Cloud :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618582" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618582" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618582" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618582" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618582" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618582" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618582" rel="stylesheet">
+    <link href="/css/theme.css?1696618582" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618582" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618582" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618582"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618582"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618582"></script>
 <script type="text/javascript">
     
         var baseurl = "";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618582"></script>
 
     
   </div>
@@ -82,13 +82,13 @@
  
   
     
-    <li data-nav-id="/1-deploy-application-server/" title="Preparing the virtual machine" class="dd-item 
+    <li data-nav-id="/1-deploy-application-server/" title="VMWare Workstation" class="dd-item 
         
         
         
         ">
       <a href="/1-deploy-application-server/">
-           <b> 1. </b> Preparing the virtual machine
+           <b> 1. </b> VMWare Workstation
           
             <i class="fas fa-check read-icon"></i>
           
@@ -406,13 +406,13 @@
  
   
     
-    <li data-nav-id="/5-clean-up/" title="Clean up resources" class="dd-item 
+    <li data-nav-id="/5-clean-up/" title="Resource Cleanup on AWS Cloud" class="dd-item 
         parent
         active
         
         ">
       <a href="/5-clean-up/">
-          <b>5. </b>Clean up resources
+          <b>5. </b>Resource Cleanup on AWS Cloud
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -563,7 +563,7 @@
             
           
           
-            <a href='/'>AWS Import/Export</a> > Clean up resources
+            <a href='/'>AWS Import/Export</a> > Resource Cleanup on AWS Cloud
           
         
           
@@ -574,7 +574,15 @@
                 
                     <div class="progress">
     <div class="wrapper">
-<nav id="TableOfContents"></nav>
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
     </div>
 </div>
 
@@ -590,7 +598,7 @@
           
             <h1>
               
-              Clean up resources
+              Resource Cleanup on AWS Cloud
             </h1>
           
 
@@ -598,54 +606,50 @@
 
 
 
-	<p>In this section, you will clean up resources on AWS Cloud to avoid incurring costs.</p>
-<ol>
-<li>Delete the EC2 Instance created in the lab
+	<h4 id="resource-cleanup-on-aws-cloud">Resource Cleanup on AWS Cloud</h4>
+<p>In this section, you will learn how to clean up resources on AWS Cloud to prevent incurring unnecessary costs.</p>
+<h4 id="1-delete-the-ec2-instance-created-in-the-lab">1. Delete the EC2 Instance Created in the Lab</h4>
 <ul>
-<li>Access <strong>EC2 Management Console</strong></li>
-<li>On the left navigation bar, select Intances</li>
-<li>Select all EC2 Instances related to the lab.</li>
-<li>Click Actions.</li>
-<li>Click Manage Instance State.</li>
-<li>Select Terminate.</li>
-<li>Click Change State.</li>
+<li>Access the <strong>EC2 Management Console</strong>.</li>
+<li>On the left navigation bar, select <em>Instances</em>.</li>
+<li>Select all EC2 instances related to the lab.</li>
+<li>Click on <em>Actions</em>.</li>
+<li>Choose <em>Manage Instance State</em>.</li>
+<li>Select <em>Terminate</em>.</li>
+<li>Confirm by clicking <em>Change State</em>.</li>
 </ul>
-</li>
-<li>Delete the Security Group created with EC2 Instance
+<h4 id="2-delete-the-security-group-created-with-ec2-instance">2. Delete the Security Group Created with EC2 Instance</h4>
 <ul>
-<li>Access <strong>EC2 Management Console</strong></li>
-<li>On the left navigation bar, select Security Groups</li>
-<li>Select all Security Groups related to the lab.</li>
-<li>Click Actions.</li>
-<li>Click Delete security groups</li>
-<li>Click Delete</li>
+<li>Access the <strong>EC2 Management Console</strong>.</li>
+<li>On the left navigation bar, go to <em>Security Groups</em>.</li>
+<li>Select all security groups related to the lab.</li>
+<li>Click on <em>Actions</em>.</li>
+<li>Choose <em>Delete security groups</em>.</li>
+<li>Confirm deletion by clicking <em>Delete</em>.</li>
 </ul>
-</li>
-<li>Delete AMI
+<h4 id="3-delete-ami">3. Delete AMI</h4>
 <ul>
-<li>Access <strong>EC2 Management Console</strong></li>
-<li>On the left navigation bar, select AMIs</li>
+<li>Access the <strong>EC2 Management Console</strong>.</li>
+<li>On the left navigation bar, navigate to <em>AMIs</em>.</li>
 <li>Select the AMI related to the lab.</li>
-<li>Click Actions.</li>
-<li>Click Deregister.</li>
-<li>Click Continue.</li>
+<li>Click on <em>Actions</em>.</li>
+<li>Choose <em>Deregister</em>.</li>
+<li>Confirm by clicking <em>Continue</em>.</li>
 </ul>
-</li>
-<li>Delete S3 Bucket
+<h4 id="4-delete-s3-bucket">4. Delete S3 Bucket</h4>
 <ul>
-<li>Access <strong>S3 Management Console</strong></li>
-<li>On the left navigation bar, select Buckets</li>
-<li>Select the Bucket related to the lab and delete all the content. Or, tick the Bucket related to the card and select Empty.</li>
-<li>When you see the Empty Bucket prompt, type <em>permanently delete</em> in the empty box.</li>
-<li>Select Exit.</li>
-<li>Tick the Bucket that has just been deleted and select Delete.</li>
-<li>When you get the Delete bucket prompt, type the name of the bucket you want to delete in the empty box.</li>
-<li>Select Delete Bucket.</li>
-<li>Repeat until all buckets related to the post are deleted.</li>
+<li>Access the <strong>S3 Management Console</strong>.</li>
+<li>On the left navigation bar, select <em>Buckets</em>.</li>
+<li>Choose the bucket related to the lab and either delete all its content or select <em>Empty</em> from the options.</li>
+<li>When prompted for emptying the bucket, type &ldquo;<em>permanently delete</em>&rdquo; in the provided box.</li>
+<li>Select <em>Exit</em>.</li>
+<li>Tick the just-deleted bucket and choose <em>Delete</em>.</li>
+<li>Confirm by typing the bucket name in the empty box when prompted.</li>
+<li>Select <em>Delete Bucket</em>.</li>
+<li>Repeat this process for all buckets related to the lab.</li>
 </ul>
-</li>
-<li>With the IAM Role <strong>vmimport</strong>, you can keep it for future use.</li>
-</ol>
+<h4 id="5-keep-iam-role-for-future-use">5. Keep IAM Role for Future Use</h4>
+<p>The IAM Role <strong>vmimport</strong> can be retained for future use.</p>
 
 
 
@@ -893,7 +897,7 @@
 			<a class="nav nav-prev" href="/4-video/" title="Reference video"> <i class="fa fa-chevron-left"></i></a>
 		
 		
-			<a class="nav nav-next" href="/1-deploy-application-server/" title="Preparing the virtual machine" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+			<a class="nav nav-next" href="/1-deploy-application-server/" title="VMWare Workstation" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
 		
 	
     </div>
@@ -903,19 +907,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618583"></script>
+    <script src="/js/jquery.sticky.js?1696618583"></script>
+    <script src="/js/featherlight.min.js?1696618583"></script>
+    <script src="/js/highlight.pack.js?1696618583"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618583"></script>
+    <script src="/js/learn.js?1696618583"></script>
+    <script src="/js/hugo-learn.js?1696618583"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618583" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618583"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

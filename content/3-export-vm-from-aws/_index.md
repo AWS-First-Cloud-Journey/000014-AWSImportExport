@@ -8,15 +8,14 @@ pre : " <b> 3. </b> "
 
 #### Overview
 
-In this section, you will practice exporting virtual machines from EC2 Instance and from AMI. We will use S3 bucket to store virtual machine files exported from AWS Instance or AMI.
+In this section, you will practice exporting virtual machines from an EC2 Instance and from an AMI. We will utilize an S3 bucket to store virtual machine files exported from AWS Instances or AMIs.
 
-Exporting is useful when you want to deploy a copy of your EC2 instance on a virtualized environment on your on-premise system. You can export most instances to environments such as Citrix Xen, Microsoft Hyper-V or VMware vSphere.
+Exporting is highly beneficial when you aim to deploy a duplicate of your EC2 instance within a virtualized environment on your on-premise system. You can export the majority of instances to various environments such as Citrix Xen, Microsoft Hyper-V, or VMware vSphere.
 
-{{% notice note %}}
-If you use VMWare vSphere, you can use another method, AWS Connector for vCenter, to export EC2 instances.
-{{% /notice %}}
+> ℹ️ **Note:** If you are utilizing VMWare vSphere, there's an alternative method available. You can use the AWS Connector for vCenter to export EC2 instances.
 
-**Content**:
+#### Content
+
 - [3.1 Setting up S3 bucket ACL](1-config-s3-for-exporting)
-- [3.2 Export virtual machine from Instance](2-export-from-instance)
-- [3.3 Export virtual machine from AMI](3-export-from-ami)
+- [3.2 Exporting a virtual machine from an Instance](2-export-from-instance)
+- [3.3 Exporting a virtual machine from an AMI](3-export-from-ami)

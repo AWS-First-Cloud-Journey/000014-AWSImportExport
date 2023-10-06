@@ -12,21 +12,21 @@
     <title>Export virtual machine from AMI :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618582" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618582" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618582" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618582" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618582" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618582" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618582" rel="stylesheet">
+    <link href="/css/theme.css?1696618582" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618582" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618582" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618582"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618582"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618582"></script>
 <script type="text/javascript">
     
         var baseurl = "";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618582"></script>
 
     
   </div>
@@ -82,13 +82,13 @@
  
   
     
-    <li data-nav-id="/1-deploy-application-server/" title="Preparing the virtual machine" class="dd-item 
+    <li data-nav-id="/1-deploy-application-server/" title="VMWare Workstation" class="dd-item 
         
         
         
         ">
       <a href="/1-deploy-application-server/">
-           <b> 1. </b> Preparing the virtual machine
+           <b> 1. </b> VMWare Workstation
           
             <i class="fas fa-check read-icon"></i>
           
@@ -406,13 +406,13 @@
  
   
     
-    <li data-nav-id="/5-clean-up/" title="Clean up resources" class="dd-item 
+    <li data-nav-id="/5-clean-up/" title="Resource Cleanup on AWS Cloud" class="dd-item 
         
         
         
         ">
       <a href="/5-clean-up/">
-          <b>5. </b>Clean up resources
+          <b>5. </b>Resource Cleanup on AWS Cloud
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -582,11 +582,8 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li>
-      <ul>
-        <li></li>
-      </ul>
-    </li>
+    <li><a href="#exporting-a-virtual-machine-from-ec2-ami">Exporting a Virtual Machine from EC2 AMI</a></li>
+    <li><a href="#deploying-the-exported-virtual-machine">Deploying the Exported Virtual Machine</a></li>
   </ul>
 </nav>
     </div>
@@ -612,34 +609,39 @@
 
 
 
-	<h4 id="export-virtual-machine-from-ec2-ami">Export virtual machine from EC2 AMI</h4>
-<p>To export virtual machines for deployment to virtualized environments, AWS supports exporting from AMI through the use of the AWS CLI.</p>
+	<h2 id="exporting-a-virtual-machine-from-ec2-ami">Exporting a Virtual Machine from EC2 AMI</h2>
+<p>To export virtual machines for deployment to virtualized environments, AWS supports exporting from an Amazon Machine Image (AMI) using the AWS CLI.</p>
 <ol>
-<li>Please access the EC2 Management console to get the AMI ID information to export.</li>
-</ol>
-<p><img src="/images/8/0006.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="2">
-<li>Run the command aws ec2 export-image to launch the process of exporting the AMI to the desired format for your virtualized environment.</li>
-</ol>
+<li>
+<p>Access the EC2 Management Console to retrieve the AMI ID for exporting.</p>
+<p><img src="/images/8/0006.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>Use the following command <code>aws ec2 export-image</code> to initiate the AMI export process to the desired format for your virtualized environment.</p>
 <ul>
-<li>&ndash;image-id: The AMI ID retrieved from the list of EC2 instances.</li>
-<li>&ndash;disk-image-format: Virtual machine hard disk/virtual machine file format (e.g. vmdk or vhdx)</li>
-<li>&ndash;s3-export-location: Specify the location of the exported file:</li>
-<li>S3 bucket storage (eg import-bucket-2021)</li>
-<li>Storage path in the bucket (eg export/)</li>
+<li><code>--image-id</code>: The AMI ID obtained from the list of EC2 instances.</li>
+<li><code>--disk-image-format</code>: Format for the virtual machine hard disk or file (e.g., vmdk or vhdx).</li>
+<li><code>--s3-export-location</code>: Specify the export file&rsquo;s location:
+<ul>
+<li>S3 bucket storage (e.g., <code>import-bucket-2021</code>)</li>
+<li>Storage path within the bucket (e.g., <code>export/</code>)</li>
 </ul>
-<p><img src="/images/9/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="3">
-<li>It will take some time to be able to export the AMI to a VHD file used for deployment on a Hyper-V virtualized environment (or a VMDK file if you use VMWare Workstation). You can use the aws ec2 describe-export-image-tasks command to check the export progress.</li>
+</li>
+</ul>
+<p><img src="/images/9/0001.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>The export process may take some time, depending on the selected format, such as VHD for Hyper-V virtualized environments or VMDK for VMWare Workstation. You can monitor the export progress using the command:</p>
+</li>
 </ol>
 <pre tabindex="0"><code>aws ec2 describe-export-image-tasks --export-image-task-ids &lt;YourExportImageTaskID&gt;
-</code></pre><p><img src="/images/9/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+</code></pre><p><img src="/images/9/0001.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 <ol start="4">
-<li>Once done, you will have the virtual machine&rsquo;s disk file stored in the S3 bucket.</li>
+<li>Once the export is complete, the virtual machine&rsquo;s disk file will be stored in the specified S3 bucket.</li>
 </ol>
-<p><img src="/images/8/0005.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<h4 id="deployment-of-exported-virtual-machine">Deployment of exported virtual machine</h4>
-<p>After downloading the vhd hard disk file to the on-premise system, you can try to deploy the virtual machine using this vhd file.</p>
+<p><img src="/images/8/0005.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+<h2 id="deploying-the-exported-virtual-machine">Deploying the Exported Virtual Machine</h2>
+<p>After downloading the VHD hard disk file to your on-premises system, you can proceed to deploy the virtual machine using the VHD file.</p>
 
 
 
@@ -904,19 +906,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618583"></script>
+    <script src="/js/jquery.sticky.js?1696618583"></script>
+    <script src="/js/featherlight.min.js?1696618583"></script>
+    <script src="/js/highlight.pack.js?1696618583"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618583"></script>
+    <script src="/js/learn.js?1696618583"></script>
+    <script src="/js/hugo-learn.js?1696618583"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618583" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618583"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

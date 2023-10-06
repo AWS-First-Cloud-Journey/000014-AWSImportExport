@@ -7,22 +7,23 @@ pre : " <b> 2.1 </b> "
 ---
 
 
-Ở bước này, chúng ta sẽ tiến hành export máy ảo để sử dụng cho việc chuyển đổi lên nền tảng AWS.
+#### Chuyển đổi Máy ảo từ VMWare Workstation lên nền tảng AWS
 
+Bước này sẽ hướng dẫn cách xuất máy ảo từ VMWare Workstation để chuẩn bị cho việc chuyển đổi lên nền tảng AWS.
 
-1. Truy cập **VMWare Workstation**, chọn máy ảo vừa được khởi tạo, chọn **File**, và chọn **Export to OVF…**
+1. Mở ứng dụng **VMWare Workstation**, chọn máy ảo bạn muốn xuất, sau đó nhấn vào **File** và chọn **Export to OVF…**
 
-![ VMWare Workstation](/images/3/0003.png?featherlight=false&width=90pc)
+   ![VMWare Workstation](/images/3/0003.png?featherlight=false&width=90pc)
 
-2. Chọn vị trí lưu file export
+2. Chọn vị trí để lưu tệp xuất máy ảo.
 
-![ VMWare Workstation](/images/3/0004.png?featherlight=false&width=90pc)
+   ![VMWare Workstation](/images/3/0004.png?featherlight=false&width=90pc)
 
-3. Đợi khoảng 5 phút để export.
+3. Đợi khoảng 5 phút cho quá trình xuất máy ảo hoàn tất.
 
-![ VMWare Workstation](/images/3/0005.png?featherlight=false&width=90pc)
+   ![VMWare Workstation](/images/3/0005.png?featherlight=false&width=90pc)
 
-4. Truy xuất vào vị trí export máy ảo, tập tin chúng ta sử dụng sẽ là tập tin **.vmdk**
+4. Truy cập vào vị trí bạn đã chọn để lưu tệp máy ảo sau khi xuất. Tập tin quan trọng mà chúng ta sẽ sử dụng là tệp **.vmdk**.
 
-![ VMWare Workstation](/images/3/0006.png?featherlight=false&width=90pc)
+   ![VMWare Workstation](/images/3/0006.png?featherlight=false&width=90pc)
 

@@ -7,21 +7,24 @@ pre : " <b> 2.1 </b> "
 ---
 
 
-In this step, we will export the virtual machine to use for the migration to the AWS platform.
+## Exporting Virtual Machine for AWS Migration
 
+Follow these steps to export the virtual machine for migration to the AWS platform:
 
-1. Go to **VMWare Workstation**, select the newly created virtual machine, select **File**, and select **Export to OVF…**
+1. Open **VMWare Workstation** and select the newly created virtual machine.
 
-![ VMWare Workstation](/images/3/0003.png?featherlight=false&width=90pc)
+2. Click on the **File** menu, and then choose **Export to OVF…**
 
-2. Choose the location to save the export file
+   ![VMWare Workstation](/images/3/0003.png?featherlight=false&width=90pc)
 
-![ VMWare Workstation](/images/3/0004.png?featherlight=false&width=90pc)
+3. Select the location where you want to save the export file.
 
-3. Wait about 5 minutes to export.
+   ![VMWare Workstation](/images/3/0004.png?featherlight=false&width=90pc)
 
-![ VMWare Workstation](/images/3/0005.png?featherlight=false&width=90pc)
+4. Wait for approximately 5 minutes while the export process completes.
 
-4. Access to the virtual machine export location, the file we use will be the **.vmdk** file
+   ![VMWare Workstation](/images/3/0005.png?featherlight=false&width=90pc)
 
-![ VMWare Workstation](/images/3/0006.png?featherlight=false&width=90pc)
+5. Once the export is done, access the location where the virtual machine was exported. Look for the **.vmdk** file, which will be used in the migration process.
+
+   ![VMWare Workstation](/images/3/0006.png?featherlight=false&width=90pc)

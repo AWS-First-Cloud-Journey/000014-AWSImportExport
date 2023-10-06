@@ -9,24 +9,24 @@
 
     <link rel="icon" href="/images/favicon.png" type="image/png">
 
-    <title>Triển khai Instance từ AMI :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
+    <title>Triển khai máy EC2 từ AMI :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618583" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618583" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618583" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618583" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618583" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618583" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618583" rel="stylesheet">
+    <link href="/css/theme.css?1696618583" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618583" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618583" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618583"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618583"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618583"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618583"></script>
 
     
   </div>
@@ -223,13 +223,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai Instance từ AMI" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai máy EC2 từ AMI" class="dd-item 
         parent
         active
         
         ">
       <a href="/vi/2-import-vm-to-aws/4-deploy-imported-vm/">
-           <b> 2.4 </b> Triển khai Instance từ AMI
+           <b> 2.4 </b> Triển khai máy EC2 từ AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -567,7 +567,7 @@
             
           
           
-            <a href='/vi/'>AWS Import/Export</a> > <a href='/vi/2-import-vm-to-aws/'>Import máy ảo lên AWS</a> > Triển khai Instance từ AMI
+            <a href='/vi/'>AWS Import/Export</a> > <a href='/vi/2-import-vm-to-aws/'>Import máy ảo lên AWS</a> > Triển khai máy EC2 từ AMI
           
         
           
@@ -604,7 +604,7 @@
           
             <h1>
               
-              Triển khai Instance từ AMI
+              Triển khai máy EC2 từ AMI
             </h1>
           
 
@@ -612,71 +612,68 @@
 
 
 
-	<h4 id="khởi-tạo-máy-ec2-từ-ami">Khởi tạo máy EC2 từ AMI</h4>
-<p>Để tiến hành triển khai máy ảo từ AMI vừa import, chúng ta thực hiện các bước sau:</p>
+	<h4 id="triển-khai-máy-ec2-từ-ami">Triển khai máy EC2 từ AMI</h4>
+<p>Dưới đây là hướng dẫn chi tiết để triển khai máy ảo từ AMI vừa được import:</p>
 <ol>
 <li>
-<p>Để tiến hành triển khai máy ảo từ AMI vừa import, chúng ta thực hiện các bước sau:</p>
-<ul>
-<li>Truy cập vào EC2 Management console.</li>
-<li>Ở thanh điều hướng, chọn AMIs.</li>
-<li>Chọn AMI vừa được bạn import từ máy ảo (VD: import-ami-08a9efac866dfcb04). Sau đó chọn Launch.</li>
-</ul>
+<p>Truy cập vào <strong>EC2 Management Console</strong>.</p>
+</li>
+<li>
+<p>Trong thanh điều hướng, chọn mục <strong>AMIs</strong>.</p>
+</li>
+<li>
+<p>Tìm và chọn AMI mà bạn vừa import từ máy ảo (ví dụ: <code>import-ami-08a9efac866dfcb04</code>) và sau đó bấm vào nút <strong>Launch</strong>.</p>
+<p><img src="/images/6/0001.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p><strong>Tên (Name)</strong>: Nhập tên cho máy ảo, ví dụ: <strong>Import-Server</strong>.</p>
+<p><img src="/images/6/0002.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p><strong>AMI</strong>: Giữ nguyên tùy chọn mặc định cho AMI.</p>
+<p><img src="/images/6/0003.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p><strong>Loại instance (Instance Type)</strong>: Giữ nguyên loại instance mà bạn đã chọn và chọn <strong>Tạo cặp khóa mới (Create new key pair)</strong>.</p>
+<p><img src="/images/6/0004.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p><strong>Tên cặp khóa (Key Pair Name)</strong>: Nhập thông tin cho cặp khóa và chọn <strong>Tạo cặp khóa (Create key pair)</strong>.</p>
+<p><img src="/images/6/0005.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p><strong>Thiết lập mạng (Network Settings)</strong>: Giữ nguyên thiết lập mạng mặc định.</p>
+<p><img src="/images/6/0006.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>Chọn <strong>Xem tất cả các instance (View all instances)</strong>.</p>
+<p><img src="/images/6/0007.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>Kiểm tra và xác nhận thông tin về instance bạn vừa tạo.</p>
 </li>
 </ol>
-<p><img src="/images/6/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="2">
-<li><strong>Name</strong>, nhập <strong>Import-Server</strong></li>
-</ol>
-<p><img src="/images/6/0002.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="3">
-<li>Giữ mặc định AMI.</li>
-</ol>
-<p><img src="/images/6/0003.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="4">
-<li>Giữ nguyên <strong>Instance type</strong> và chọn <strong>Create new key pair</strong></li>
-</ol>
-<p><img src="/images/6/0004.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="5">
-<li>Đièn thông tin key pair và chọn <strong>Create key pair</strong></li>
-</ol>
-<p><img src="/images/6/0005.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="6">
-<li>Để mặc định <strong>Network settings</strong></li>
-</ol>
-<p><img src="/images/6/0006.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="7">
-<li>Chọn <strong>View all instances</strong></li>
-</ol>
-<p><img src="/images/6/0007.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="8">
-<li>Kiểm tra instance đã tạo.</li>
-</ol>
-<p><img src="/images/6/0008.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="9">
-<li>Thực hiện SSH vào instance.</li>
-</ol>
-<p><img src="/images/6/0009.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="10">
-<li>Chọn <strong>SSH</strong></li>
-</ol>
-<p><img src="/images/6/00010.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/6/0008.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 <ol start="11">
-<li>Hoàn thành thông tin SSH.</li>
+<li>Thực hiện kết nối SSH vào instance.</li>
 </ol>
-<p><img src="/images/6/00011.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/6/0009.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 <ol start="12">
-<li>Nhập password.</li>
+<li>Chọn <strong>SSH</strong> để lấy thông tin cần thiết.</li>
 </ol>
-<p><img src="/images/6/00012.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/6/00010.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 <ol start="13">
-<li>Hoàn thành SSH.</li>
+<li>Hoàn tất việc cung cấp thông tin SSH.</li>
 </ol>
-<p><img src="/images/6/00013.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/6/00011.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 <ol start="14">
-<li>Kiểm tra ping thử.</li>
+<li>Nhập mật khẩu để hoàn tất quá trình kết nối SSH.</li>
 </ol>
-<p><img src="/images/6/00014.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/6/00012.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+<ol start="15">
+<li>Sau khi kết nối SSH thành công, bạn đã hoàn tất việc triển khai máy ảo từ AMI và có thể kiểm tra tính khả dụng bằng cách thực hiện lệnh ping.</li>
+</ol>
+<p><img src="/images/6/00014.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 
 
 
@@ -941,19 +938,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618583"></script>
+    <script src="/js/jquery.sticky.js?1696618583"></script>
+    <script src="/js/featherlight.min.js?1696618583"></script>
+    <script src="/js/highlight.pack.js?1696618583"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618583"></script>
+    <script src="/js/learn.js?1696618583"></script>
+    <script src="/js/hugo-learn.js?1696618583"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618583" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618583"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

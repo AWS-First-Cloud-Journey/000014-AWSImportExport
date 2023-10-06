@@ -12,21 +12,21 @@
     <title>Upload virtual machine to AWS :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618582" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618582" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618582" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618582" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618582" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618582" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618582" rel="stylesheet">
+    <link href="/css/theme.css?1696618582" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618582" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618582" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618582"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618582"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618582"></script>
 <script type="text/javascript">
     
         var baseurl = "";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618582"></script>
 
     
   </div>
@@ -82,13 +82,13 @@
  
   
     
-    <li data-nav-id="/1-deploy-application-server/" title="Preparing the virtual machine" class="dd-item 
+    <li data-nav-id="/1-deploy-application-server/" title="VMWare Workstation" class="dd-item 
         
         
         
         ">
       <a href="/1-deploy-application-server/">
-           <b> 1. </b> Preparing the virtual machine
+           <b> 1. </b> VMWare Workstation
           
             <i class="fas fa-check read-icon"></i>
           
@@ -406,13 +406,13 @@
  
   
     
-    <li data-nav-id="/5-clean-up/" title="Clean up resources" class="dd-item 
+    <li data-nav-id="/5-clean-up/" title="Resource Cleanup on AWS Cloud" class="dd-item 
         
         
         
         ">
       <a href="/5-clean-up/">
-          <b>5. </b>Clean up resources
+          <b>5. </b>Resource Cleanup on AWS Cloud
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -612,59 +612,62 @@
 
 
 
-	<p>In this step, we will use Amazon S3 to store the virtual machine file that has been exported from the virtualized environment.</p>
-
-<div class="notices warning" ><p>The name of the S3 Bucket must be unique and cannot match any existing names.</p>
-</div>
-
-<h4 id="create-s3-bucket-to-store-virtual-machines">Create S3 bucket to store virtual machines</h4>
-<p>To create an S3 bucket, we perform the following steps:</p>
+	<h4 id="storing-virtual-machine-files-in-amazon-s3">Storing Virtual Machine Files in Amazon S3</h4>
+<p>In this step, we will use Amazon S3 to store the virtual machine file that has been exported from the virtualized environment.</p>
+<blockquote>
+<p><strong>Note:</strong> The name of the S3 Bucket must be unique and cannot match any existing names.</p>
+</blockquote>
+<h4 id="create-s3-bucket-to-store-virtual-machines">Create S3 Bucket to Store Virtual Machines</h4>
+<p>To create an S3 bucket, follow these steps:</p>
 <ol>
-<li>Access the Amazon S3 Management console.</li>
-</ol>
+<li>
+<p>Access the Amazon S3 Management console:</p>
 <ul>
-<li>In the navigation bar, select Buckets.</li>
-<li>Select <strong>Create bucket</strong> to create a new S3 bucket.</li>
+<li>In the navigation bar, select <strong>Buckets</strong>.</li>
+<li>Click on <strong>Create bucket</strong> to create a new S3 bucket.</li>
 </ul>
-<p><img src="/images/4/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="2">
-<li>On the Create bucket page, set the parameters for the S3 bucket.</li>
-</ol>
+<p><img src="/images/4/0001.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>On the Create bucket page, set the parameters for the S3 bucket:</p>
 <ul>
-<li><strong>Bucket name</strong>: Enter the bucket name. This name must be unique and not duplicate. (Example: import-bucket-2023)</li>
+<li><strong>Bucket name</strong>: Enter a unique bucket name (e.g., import-bucket-2023).</li>
 <li><strong>Region</strong>: Select the storage region of the bucket.</li>
 </ul>
-<p><img src="/images/4/0002.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="3">
-<li>Uncheck <strong>Block all public access</strong> to allow public access. AWS will then issue a warning, and you select <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public</strong>.</li>
+<p><img src="/images/4/0002.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>Uncheck <strong>Block all public access</strong> to allow public access. AWS will issue a warning; acknowledge it by selecting <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public</strong>.</p>
+<p><img src="/images/4/0003.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>Select <strong>Create bucket</strong>.</p>
+<p><img src="/images/4/0004.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>You will see a confirmation message indicating successful bucket creation.</p>
+<p><img src="/images/4/0005.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
 </ol>
-<p><img src="/images/4/0003.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="4">
-<li>Select <strong>Create bucket</strong>.</li>
-</ol>
-<p><img src="/images/4/0004.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="5">
-<li>Successful bucket creation</li>
-</ol>
-<p><img src="/images/4/0005.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<h4 id="upload-virtual-machine-to-s3-bucket">Upload virtual machine to S3 Bucket</h4>
+<h4 id="upload-virtual-machine-to-s3-bucket">Upload Virtual Machine to S3 Bucket</h4>
 <ol>
-<li>After creating the bucket, we will proceed to upload the virtual machine file that we exported in the previous section.</li>
-</ol>
+<li>
+<p>After creating the bucket, proceed to upload the virtual machine file exported in the previous section:</p>
 <ul>
-<li>Access to the S3 bucket you created above. (Example: import-bucket-2023)</li>
-<li>In the <strong>OObjects</strong> section, select <strong>Upload</strong></li>
+<li>Access the S3 bucket you created (e.g., import-bucket-2023).</li>
+<li>In the <strong>Objects</strong> section, click on <strong>Upload</strong>.</li>
 </ul>
-<p><img src="/images/4/0006.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="2">
-<li>Drag and drop the exported virtual machine file from the on-prem virtualization environment into the window or select Add files to select the virtual machine file. Then select <strong>Upload</strong>.
-You create a virtual machine using VMWare Workstation, the virtual machine file in the example is Ubuntu-disk1.vmdk.</li>
+<p><img src="/images/4/0006.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>Drag and drop the exported virtual machine file from the on-prem virtualization environment into the window, or select <strong>Add files</strong> to choose the virtual machine file. Then click on <strong>Upload</strong>. For example, if you created a virtual machine using VMWare Workstation, the virtual machine file might be named <code>Ubuntu-disk1.vmdk</code>.</p>
+<p><img src="/images/4/0009.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
+<li>
+<p>It may take some time for the file to be uploaded to the S3 bucket.</p>
+<p><img src="/images/4/00010.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
+</li>
 </ol>
-<p><img src="/images/4/0009.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="3">
-<li>It will take some time for the file to be uploaded to the S3 bucket.</li>
-</ol>
-<p><img src="/images/4/00010.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
 
 
 
@@ -929,19 +932,19 @@ You create a virtual machine using VMWare Workstation, the virtual machine file 
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618582"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618582"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618582"></script>
+    <script src="/js/jquery.sticky.js?1696618582"></script>
+    <script src="/js/featherlight.min.js?1696618582"></script>
+    <script src="/js/highlight.pack.js?1696618582"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618582"></script>
+    <script src="/js/learn.js?1696618582"></script>
+    <script src="/js/hugo-learn.js?1696618582"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618582" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618582"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

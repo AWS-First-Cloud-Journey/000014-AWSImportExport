@@ -12,21 +12,21 @@
     <title>Tải máy ảo lên AWS :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618583" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618583" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618583" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618583" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618583" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618583" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618583" rel="stylesheet">
+    <link href="/css/theme.css?1696618583" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618583" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618583" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618583"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618583"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618583"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618583"></script>
 
     
   </div>
@@ -223,13 +223,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai Instance từ AMI" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai máy EC2 từ AMI" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/4-deploy-imported-vm/">
-           <b> 2.4 </b> Triển khai Instance từ AMI
+           <b> 2.4 </b> Triển khai máy EC2 từ AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -585,6 +585,7 @@
     <li>
       <ul>
         <li></li>
+        <li><a href="#tải-lên-máy-ảo-lên-s3-bucket">Tải lên máy ảo lên S3 Bucket</a></li>
       </ul>
     </li>
   </ul>
@@ -612,59 +613,63 @@
 
 
 
-	<p>Ở bước này, chúng ta sẽ sử dụng Amazon S3 để lưu trữ tập tin máy ảo đã được export từ môi trường ảo hóa ra ngoài.</p>
-
-<div class="notices warning" ><p>Tên của S3 Bucket phải là đặt biệt và không được trùng với bất kỳ tên nào đã có sẵn.</p>
-</div>
-
-<h4 id="tạo-s3-bucket-lưu-trữ-máy-ảo">Tạo S3 bucket lưu trữ máy ảo</h4>
-<p>Để tạo S3 bucket, chúng ta thực hiện các bước:</p>
+	<h4 id="lưu-trữ-tập-tin-máy-ảo-bằng-amazon-s3">Lưu trữ tập tin máy ảo bằng Amazon S3</h4>
+<p>Trong bước này, chúng ta sẽ sử dụng dịch vụ Amazon S3 để lưu trữ các tập tin máy ảo đã được xuất từ môi trường ảo hóa ra ngoài.</p>
+<blockquote>
+<p><strong>Lưu ý:</strong> Tên của S3 Bucket cần được đặt biệt và không trùng khớp với bất kỳ tên nào đã tồn tại.</p>
+</blockquote>
+<h4 id="tạo-s3-bucket-để-lưu-trữ-máy-ảo">Tạo S3 Bucket để lưu trữ máy ảo</h4>
+<p>Để tạo S3 Bucket, chúng ta thực hiện các bước sau:</p>
 <ol>
-<li>Truy cập Amazon S3 Management console.</li>
-</ol>
+<li>
+<p>Truy cập vào giao diện quản lý Amazon S3.</p>
 <ul>
-<li>Ở thanh điều hướng, chọn Buckets.</li>
-<li>Chọn <strong>Create bucket</strong> để tạo S3 bucket mới.</li>
+<li>Trong thanh điều hướng, chọn mục &ldquo;Buckets&rdquo;.</li>
+<li>Chọn <strong>Tạo bucket</strong> để tạo một S3 Bucket mới.</li>
 </ul>
 <p><img src="/images/4/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="2">
-<li>Ở trang Create bucket, thiết lập các thông số cho S3 bucket.</li>
-</ol>
+</li>
+<li>
+<p>Trong trang Tạo bucket, thiết lập các thông số cho S3 Bucket.</p>
 <ul>
-<li><strong>Bucket name</strong>: Nhập tên bucket. Tên này phải là duy nhất và không dược trùng. (VD: import-bucket-2023)</li>
-<li><strong>Region</strong>: Chọn region lưu trữ của bucket.</li>
+<li><strong>Tên Bucket:</strong> Nhập tên cho Bucket. Tên này phải là duy nhất và không được trùng khớp. (Ví dụ: import-bucket-2023)</li>
+<li><strong>Khu vực:</strong> Chọn khu vực lưu trữ cho Bucket.</li>
 </ul>
 <p><img src="/images/4/0002.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="3">
-<li>Bỏ lựa chọn <strong>Block all public aaccess</strong> để cho phép truy cập công cộng. Sau đó, AWS sẽ đưa ra cảnh báo, và bạn chọn <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public</strong>.</li>
-</ol>
+</li>
+<li>
+<p>Bỏ chọn tùy chọn <strong>Chặn mọi truy cập công khai</strong> để cho phép truy cập từ công cộng. Sau đó, AWS sẽ cảnh báo, bạn cần chọn <strong>Tôi xác nhận rằng các thiết lập hiện tại có thể khiến Bucket và các đối tượng bên trong trở thành công khai</strong>.</p>
 <p><img src="/images/4/0003.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="4">
-<li>Chọn <strong>Create bucket</strong>.</li>
-</ol>
+</li>
+<li>
+<p>Chọn <strong>Tạo bucket</strong>.</p>
 <p><img src="/images/4/0004.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="5">
-<li>Tạo bucket thành công</li>
-</ol>
+</li>
+<li>
+<p>Bucket được tạo thành công.</p>
 <p><img src="/images/4/0005.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<h4 id="upload-máy-ảo-lên-s3-bucket">Upload máy ảo lên S3 Bucket</h4>
-<ol>
-<li>Sau khi tạo bucket, chúng ta sẽ tiến hành tải lên tập tin máy ảo mà chúng ta đã export ở phần trước.</li>
+</li>
 </ol>
+<h3 id="tải-lên-máy-ảo-lên-s3-bucket">Tải lên máy ảo lên S3 Bucket</h3>
+<ol>
+<li>
+<p>Sau khi tạo Bucket, tiếp theo chúng ta sẽ tải lên các tập tin máy ảo mà đã được xuất từ môi trường ảo hóa ở phần trước.</p>
 <ul>
-<li>Truy cập vào S3 bucket mà bạn đã tạo ở trên. (VD: import-bucket-2023)</li>
-<li>Ở mục <strong>OObjects</strong>, chọn <strong>Upload</strong></li>
+<li>Truy cập vào S3 Bucket bạn đã tạo. (Ví dụ: import-bucket-2023)</li>
+<li>Tại phần <strong>Đối tượng</strong>, chọn <strong>Tải lên</strong>.</li>
 </ul>
 <p><img src="/images/4/0006.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="2">
-<li>Kéo và thả tập tin máy ảo đã được export từ môi trường ảo hóa on-prem vào cửa sổ hoặc chọn Add files để chọn tập tin máy ảo. Sau đó, chọn <strong>Upload</strong>.
-Bạn tạo máy ảo bằng VMWare Workstation, file tập tin máy ảo trong ví dụ là Ubuntu-disk1.vmdk.</li>
-</ol>
+</li>
+<li>
+<p>Kéo và thả các tập tin máy ảo đã xuất từ môi trường ảo hóa on-premises vào cửa sổ này hoặc chọn <strong>Thêm tập tin</strong> để chọn các tập tin máy ảo. Sau đó, nhấn <strong>Tải lên</strong>.
+Trong ví dụ này, chúng ta tạo máy ảo bằng VMWare Workstation, tập tin máy ảo là Ubuntu-disk1.vmdk.</p>
 <p><img src="/images/4/0009.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<ol start="3">
-<li>Sẽ mất một khoảng thời gian để có thể tải tập tin lên S3 bucket.</li>
-</ol>
+</li>
+<li>
+<p>Việc tải lên tập tin lên S3 Bucket sẽ mất một thời gian nhất định.</p>
 <p><img src="/images/4/00010.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+</li>
+</ol>
 
 
 
@@ -929,19 +934,19 @@ Bạn tạo máy ảo bằng VMWare Workstation, file tập tin máy ảo trong 
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618583"></script>
+    <script src="/js/jquery.sticky.js?1696618583"></script>
+    <script src="/js/featherlight.min.js?1696618583"></script>
+    <script src="/js/highlight.pack.js?1696618583"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618583"></script>
+    <script src="/js/learn.js?1696618583"></script>
+    <script src="/js/hugo-learn.js?1696618583"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618583" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618583"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

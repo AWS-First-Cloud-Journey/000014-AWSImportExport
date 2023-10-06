@@ -12,21 +12,21 @@
     <title>Export instance từ AWS :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618583" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618583" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618583" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618583" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618583" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618583" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618583" rel="stylesheet">
+    <link href="/css/theme.css?1696618583" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618583" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618583" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618583"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618583"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618583"></script>
 <script type="text/javascript">
     
         var baseurl = "\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618583"></script>
 
     
   </div>
@@ -223,13 +223,13 @@
  
   
     
-    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai Instance từ AMI" class="dd-item 
+    <li data-nav-id="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai máy EC2 từ AMI" class="dd-item 
         
         
         
         ">
       <a href="/vi/2-import-vm-to-aws/4-deploy-imported-vm/">
-           <b> 2.4 </b> Triển khai Instance từ AMI
+           <b> 2.4 </b> Triển khai máy EC2 từ AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -607,17 +607,16 @@
 
 
 	<h4 id="tổng-quan">Tổng quan</h4>
-<p>Ở phần này, bạn sẽ thực hành export máy ảo từ EC2 Instance và từ AMI. Chúng ta sẽ sử dụng S3 bucket để lưu trữ tập tin máy ảo được export ra từ AWS Instance hoặc AMI.</p>
-<p>Việc export rất hữu ích khi bạn muốn triển khai một bản sao của EC2 instance trên môi trường ảo hóa ở hệ thống on-premise của mình. Bạn có thể export hầu hết các instance cho các môi trường như Citrix Xen, Microsoft Hyper-V hay VMware vSphere.</p>
-
-<div class="notices note" ><p>Nếu bạn sử dụng VMWare vSphere, bạn có thể sử dụng một phương thức khác là AWS Connector cho vCenter để export EC2 instance.</p>
-</div>
-
+<p>Trong phần này, chúng ta sẽ thực hiện việc xuất máy ảo từ EC2 Instance và từ AMI, với việc sử dụng định dạng Markdown để trình bày. Quá trình này cũng bao gồm việc sử dụng S3 bucket để lưu trữ các tệp máy ảo sau khi đã xuất từ AWS Instance hoặc AMI.</p>
+<p>Việc xuất này mang lại rất nhiều lợi ích, đặc biệt khi bạn cần triển khai một bản sao của EC2 instance trên môi trường ảo hóa tại hệ thống on-premise của bạn. Bạn có thể thực hiện việc xuất này cho hầu hết các instance và áp dụng cho các môi trường như Citrix Xen, Microsoft Hyper-V hoặc VMware vSphere.</p>
+<blockquote>
+<p>Nếu bạn đang sử dụng VMWare vSphere, có một phương pháp khác mà bạn có thể áp dụng, đó là sử dụng AWS Connector cho vCenter để xuất EC2 instance.</p>
+</blockquote>
 <p><strong>Nội dung</strong>:</p>
 <ul>
-<li><a href="1-config-s3-for-exporting">3.1 Thiết lập S3 bucket ACL</a></li>
-<li><a href="2-export-from-instance">3.2 Export máy ảo từ Instance</a></li>
-<li><a href="3-export-from-ami">3.3 Export máy ảo từ AMI</a></li>
+<li><a href="1-config-s3-for-exporting">3.1 Thiết lập ACL cho S3 bucket</a></li>
+<li><a href="2-export-from-instance">3.2 Xuất máy ảo từ Instance</a></li>
+<li><a href="3-export-from-ami">3.3 Xuất máy ảo từ AMI</a></li>
 </ul>
 
 
@@ -866,7 +865,7 @@
 	 
 	 
 		
-			<a class="nav nav-prev" href="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai Instance từ AMI"> <i class="fa fa-chevron-left"></i></a>
+			<a class="nav nav-prev" href="/vi/2-import-vm-to-aws/4-deploy-imported-vm/" title="Triển khai máy EC2 từ AMI"> <i class="fa fa-chevron-left"></i></a>
 		
 		
 			<a class="nav nav-next" href="/vi/3-export-vm-from-aws/1-config-s3-for-exporting/" title="Thiết lập S3 bucket ACL" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
@@ -879,19 +878,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618583"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618583"></script>
+    <script src="/js/jquery.sticky.js?1696618583"></script>
+    <script src="/js/featherlight.min.js?1696618583"></script>
+    <script src="/js/highlight.pack.js?1696618583"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618583"></script>
+    <script src="/js/learn.js?1696618583"></script>
+    <script src="/js/hugo-learn.js?1696618583"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618583" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618583"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

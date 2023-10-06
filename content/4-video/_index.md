@@ -6,39 +6,32 @@ chapter = false
 pre = "<b>4. </b>"
 +++
 
-Reference video link:
+#### Reference video link:
 [Import/Export Lab](https://www.youtube.com/playlist?list=PL1_LRceP1u5iQ32zwbFtEE8oZFVeXfX07 "Import/Export Lab")
 
-#### Considerations for instance export
+#### Considerations for Instance Export
 
-Exporting instances and volumes is subject to the following limitations:
+When exporting instances and volumes, there are certain limitations and considerations you need to be aware of:
 
-- You must export your instances and volumes to one of the following image formats that your virtualization environment supports:
+- **Supported Image Formats:** You are required to export your instances and volumes in a format that is supported by your virtualization environment. The following formats are supported:
+  - Open Virtual Appliance (OVA): This format is compatible with VMware vSphere versions 4, 5, and 6.
+  - Virtual Hard Disk (VHD): This format is compatible with Citrix Xen and Microsoft Hyper-V virtualization products.
+  - Stream-optimized ESX Virtual Machine Disk (VMDK): This format is compatible with VMware ESX and VMware vSphere versions 4, 5, and 6.
 
-  - Open Virtual Appliance (OVA), which is compatible with VMware vSphere versions 4, 5, and 6.
+- **Limitations on Third-Party Software:** Instances containing third-party software provided by AWS cannot be exported. This includes instances like Windows or SQL Server instances, as well as instances created from images in the AWS Marketplace.
 
-  - Virtual Hard Disk (VHD), which is compatible with Citrix Xen and Microsoft Hyper-V virtualization products.
+- **Encrypted Snapshots and Instance Store Volumes:** Instances with encrypted EBS snapshots in the block device mapping or instance store volumes in the block device mapping cannot be exported.
 
-  - Stream-optimized ESX Virtual Machine Disk (VMDK), which is compatible with VMware ESX and VMware vSphere versions 4, 5, and 6.
+- **EBS Volume Export:** You can only export EBS volumes that are specified in the block device mapping. EBS volumes attached after instance launch cannot be exported.
 
-- You can't export an instance if it contains third-party software provided by AWS. For example, VM Export cannot export Windows or SQL Server instances, or any instance created from an image in the AWS Marketplace.
+- **AMI Deletion and Export:** If you've deleted the AMI or the EBS snapshot associated with the AMI, you cannot export an instance launched from an imported image. To resolve this, create a new AMI from the instance and then export the AMI.
 
-- You can't export an instance with encrypted EBS snapshots in the block device mapping.
+- **Multiple Virtual Disks and Network Interfaces:** Instances with multiple virtual disks or more than one network interface cannot be exported.
 
-- You can't export an instance with instance store volumes in the block device mapping.
+- **Shared Instances:** You cannot export an instance from Amazon EC2 if it has been shared from another AWS account.
 
-- You can only export EBS volumes that are specified in the block device mapping, not EBS volumes attached after instance launch.
+- **Conversion Task Limit:** By default, you cannot have more than 5 conversion tasks per Region in progress simultaneously. However, this limit can be adjusted to a maximum of 20.
 
-- You can't export an instance launched from an imported image if you deleted the AMI or the EBS snapshot for the AMI. To work around the issue, create an AMI from the instance and export the AMI.
+- **Volume Size Limit:** Exporting VMs with volumes larger than 1 TiB is not supported.
 
-- You can't export an instance that has more than one virtual disk.
-
-- You can't export an instance that has more than one network interface.
-
-- You can't export an instance from Amazon EC2 if you've shared it from another AWS account.
-
-- By default, you can't have more than 5 conversion tasks per Region in progress at the same time. This limit is adjustable up to 20.
-
-- VMs with volumes larger than 1 TiB are not supported.
-
-- You can export a volume to either an unencrypted S3 bucket or to a bucket encrypted using SSE-S3. You cannot export to an S3 bucket encrypted using SSE-KMS.
+- **Exporting to Encrypted S3 Buckets:** You can export a volume to either an unencrypted S3 bucket or to a bucket encrypted using SSE-S3. Exporting to an S3 bucket encrypted using SSE-KMS is not supported.

@@ -8,15 +8,13 @@ pre : " <b> 3. </b> "
 
 #### Tổng quan
 
-Ở phần này, bạn sẽ thực hành export máy ảo từ EC2 Instance và từ AMI. Chúng ta sẽ sử dụng S3 bucket để lưu trữ tập tin máy ảo được export ra từ AWS Instance hoặc AMI.
+Trong phần này, chúng ta sẽ thực hiện việc xuất máy ảo từ EC2 Instance và từ AMI, với việc sử dụng định dạng Markdown để trình bày. Quá trình này cũng bao gồm việc sử dụng S3 bucket để lưu trữ các tệp máy ảo sau khi đã xuất từ AWS Instance hoặc AMI.
 
-Việc export rất hữu ích khi bạn muốn triển khai một bản sao của EC2 instance trên môi trường ảo hóa ở hệ thống on-premise của mình. Bạn có thể export hầu hết các instance cho các môi trường như Citrix Xen, Microsoft Hyper-V hay VMware vSphere.
+Việc xuất này mang lại rất nhiều lợi ích, đặc biệt khi bạn cần triển khai một bản sao của EC2 instance trên môi trường ảo hóa tại hệ thống on-premise của bạn. Bạn có thể thực hiện việc xuất này cho hầu hết các instance và áp dụng cho các môi trường như Citrix Xen, Microsoft Hyper-V hoặc VMware vSphere.
 
-{{% notice note %}}
-Nếu bạn sử dụng VMWare vSphere, bạn có thể sử dụng một phương thức khác là AWS Connector cho vCenter để export EC2 instance.
-{{% /notice %}}
+> Nếu bạn đang sử dụng VMWare vSphere, có một phương pháp khác mà bạn có thể áp dụng, đó là sử dụng AWS Connector cho vCenter để xuất EC2 instance.
 
 **Nội dung**:
-- [3.1 Thiết lập S3 bucket ACL](1-config-s3-for-exporting)
-- [3.2 Export máy ảo từ Instance](2-export-from-instance)
-- [3.3 Export máy ảo từ AMI](3-export-from-ami)
+- [3.1 Thiết lập ACL cho S3 bucket](1-config-s3-for-exporting)
+- [3.2 Xuất máy ảo từ Instance](2-export-from-instance)
+- [3.3 Xuất máy ảo từ AMI](3-export-from-ami)

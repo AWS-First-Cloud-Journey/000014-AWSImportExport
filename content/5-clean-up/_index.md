@@ -1,42 +1,56 @@
 +++
-title = "Clean up resources"
+title = "Resource Cleanup on AWS Cloud"
 date = 2021-06-22T09:29:03+07:00
 weight = 5
 chapter = false
 pre = "<b>5. </b>"
 +++
 
-In this section, you will clean up resources on AWS Cloud to avoid incurring costs.
-1. Delete the EC2 Instance created in the lab
-    - Access **EC2 Management Console**
-    - On the left navigation bar, select Intances
-    - Select all EC2 Instances related to the lab.
-    - Click Actions.
-    - Click Manage Instance State.
-    - Select Terminate.
-    - Click Change State.
-8. Delete the Security Group created with EC2 Instance
-    - Access **EC2 Management Console**
-    - On the left navigation bar, select Security Groups
-    - Select all Security Groups related to the lab.
-    - Click Actions.
-    - Click Delete security groups
-    - Click Delete
-2. Delete AMI
-    - Access **EC2 Management Console**
-    - On the left navigation bar, select AMIs
-    - Select the AMI related to the lab.
-    - Click Actions.
-    - Click Deregister.
-    - Click Continue.
-3. Delete S3 Bucket
-    - Access **S3 Management Console**
-    - On the left navigation bar, select Buckets
-    - Select the Bucket related to the lab and delete all the content. Or, tick the Bucket related to the card and select Empty.
-    - When you see the Empty Bucket prompt, type *permanently delete* in the empty box.
-    - Select Exit.
-    - Tick the Bucket that has just been deleted and select Delete.
-    - When you get the Delete bucket prompt, type the name of the bucket you want to delete in the empty box.
-    - Select Delete Bucket.
-    - Repeat until all buckets related to the post are deleted.
-4. With the IAM Role **vmimport**, you can keep it for future use.
+
+#### Resource Cleanup on AWS Cloud
+
+In this section, you will learn how to clean up resources on AWS Cloud to prevent incurring unnecessary costs.
+
+#### 1. Delete the EC2 Instance Created in the Lab
+
+- Access the **EC2 Management Console**.
+- On the left navigation bar, select *Instances*.
+- Select all EC2 instances related to the lab.
+- Click on *Actions*.
+- Choose *Manage Instance State*.
+- Select *Terminate*.
+- Confirm by clicking *Change State*.
+
+#### 2. Delete the Security Group Created with EC2 Instance
+
+- Access the **EC2 Management Console**.
+- On the left navigation bar, go to *Security Groups*.
+- Select all security groups related to the lab.
+- Click on *Actions*.
+- Choose *Delete security groups*.
+- Confirm deletion by clicking *Delete*.
+
+#### 3. Delete AMI
+
+- Access the **EC2 Management Console**.
+- On the left navigation bar, navigate to *AMIs*.
+- Select the AMI related to the lab.
+- Click on *Actions*.
+- Choose *Deregister*.
+- Confirm by clicking *Continue*.
+
+#### 4. Delete S3 Bucket
+
+- Access the **S3 Management Console**.
+- On the left navigation bar, select *Buckets*.
+- Choose the bucket related to the lab and either delete all its content or select *Empty* from the options.
+- When prompted for emptying the bucket, type "*permanently delete*" in the provided box.
+- Select *Exit*.
+- Tick the just-deleted bucket and choose *Delete*.
+- Confirm by typing the bucket name in the empty box when prompted.
+- Select *Delete Bucket*.
+- Repeat this process for all buckets related to the lab.
+
+#### 5. Keep IAM Role for Future Use
+
+The IAM Role **vmimport** can be retained for future use.

@@ -6,19 +6,15 @@ chapter = false
 pre = "<b>4. </b>"
 +++
 
-Link video tham khảo :
 [Import/Export Lab](https://www.youtube.com/playlist?list=PL1_LRceP1u5iQ32zwbFtEE8oZFVeXfX07 "Import/Export Lab")
 
-#### Giới hạn 
+#### Giới hạn
 
 Việc xuất các phiên bản và khối lượng phải tuân theo các giới hạn sau:
 
 - Bạn phải xuất các phiên bản và ổ đĩa của mình sang một trong các định dạng hình ảnh sau mà môi trường ảo hóa của bạn hỗ trợ:
-
   - Open Virtual Appliance (OVA), tương thích với VMware vSphere phiên bản 4, 5 và 6.
-
   - Đĩa cứng ảo (VHD), tương thích với các sản phẩm ảo hóa Citrix Xen và Microsoft Hyper-V.
-
   - Đĩa máy ảo ESX (VMDK) được tối ưu hóa theo luồng, tương thích với VMware ESX và VMware vSphere phiên bản 4, 5 và 6.
 
 - Bạn không thể xuất phiên bản nếu phiên bản đó chứa phần mềm của bên thứ ba do AWS cung cấp. Ví dụ: VM Export không thể xuất các phiên bản Windows hoặc SQL Server hoặc bất kỳ phiên bản nào được tạo từ một hình ảnh trong AWS Marketplace.

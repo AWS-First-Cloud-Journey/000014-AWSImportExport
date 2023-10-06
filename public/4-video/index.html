@@ -12,21 +12,21 @@
     <title>Reference video :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618582" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618582" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618582" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618582" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618582" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618582" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618582" rel="stylesheet">
+    <link href="/css/theme.css?1696618582" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618582" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618582" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618582"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618582"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618582"></script>
 <script type="text/javascript">
     
         var baseurl = "";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618582"></script>
 
     
   </div>
@@ -82,13 +82,13 @@
  
   
     
-    <li data-nav-id="/1-deploy-application-server/" title="Preparing the virtual machine" class="dd-item 
+    <li data-nav-id="/1-deploy-application-server/" title="VMWare Workstation" class="dd-item 
         
         
         
         ">
       <a href="/1-deploy-application-server/">
-           <b> 1. </b> Preparing the virtual machine
+           <b> 1. </b> VMWare Workstation
           
             <i class="fas fa-check read-icon"></i>
           
@@ -406,13 +406,13 @@
  
   
     
-    <li data-nav-id="/5-clean-up/" title="Clean up resources" class="dd-item 
+    <li data-nav-id="/5-clean-up/" title="Resource Cleanup on AWS Cloud" class="dd-item 
         
         
         
         ">
       <a href="/5-clean-up/">
-          <b>5. </b>Clean up resources
+          <b>5. </b>Resource Cleanup on AWS Cloud
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -606,57 +606,45 @@
 
 
 
-	<p>Reference video link:
-<a href="https://www.youtube.com/playlist?list=PL1_LRceP1u5iQ32zwbFtEE8oZFVeXfX07" title="Import/Export Lab">Import/Export Lab</a></p>
-<h4 id="considerations-for-instance-export">Considerations for instance export</h4>
-<p>Exporting instances and volumes is subject to the following limitations:</p>
+	<h4 id="reference-video-link">Reference video link:</h4>
+<p><a href="https://www.youtube.com/playlist?list=PL1_LRceP1u5iQ32zwbFtEE8oZFVeXfX07" title="Import/Export Lab">Import/Export Lab</a></p>
+<h4 id="considerations-for-instance-export">Considerations for Instance Export</h4>
+<p>When exporting instances and volumes, there are certain limitations and considerations you need to be aware of:</p>
 <ul>
 <li>
-<p>You must export your instances and volumes to one of the following image formats that your virtualization environment supports:</p>
+<p><strong>Supported Image Formats:</strong> You are required to export your instances and volumes in a format that is supported by your virtualization environment. The following formats are supported:</p>
 <ul>
-<li>
-<p>Open Virtual Appliance (OVA), which is compatible with VMware vSphere versions 4, 5, and 6.</p>
-</li>
-<li>
-<p>Virtual Hard Disk (VHD), which is compatible with Citrix Xen and Microsoft Hyper-V virtualization products.</p>
-</li>
-<li>
-<p>Stream-optimized ESX Virtual Machine Disk (VMDK), which is compatible with VMware ESX and VMware vSphere versions 4, 5, and 6.</p>
-</li>
+<li>Open Virtual Appliance (OVA): This format is compatible with VMware vSphere versions 4, 5, and 6.</li>
+<li>Virtual Hard Disk (VHD): This format is compatible with Citrix Xen and Microsoft Hyper-V virtualization products.</li>
+<li>Stream-optimized ESX Virtual Machine Disk (VMDK): This format is compatible with VMware ESX and VMware vSphere versions 4, 5, and 6.</li>
 </ul>
 </li>
 <li>
-<p>You can&rsquo;t export an instance if it contains third-party software provided by AWS. For example, VM Export cannot export Windows or SQL Server instances, or any instance created from an image in the AWS Marketplace.</p>
+<p><strong>Limitations on Third-Party Software:</strong> Instances containing third-party software provided by AWS cannot be exported. This includes instances like Windows or SQL Server instances, as well as instances created from images in the AWS Marketplace.</p>
 </li>
 <li>
-<p>You can&rsquo;t export an instance with encrypted EBS snapshots in the block device mapping.</p>
+<p><strong>Encrypted Snapshots and Instance Store Volumes:</strong> Instances with encrypted EBS snapshots in the block device mapping or instance store volumes in the block device mapping cannot be exported.</p>
 </li>
 <li>
-<p>You can&rsquo;t export an instance with instance store volumes in the block device mapping.</p>
+<p><strong>EBS Volume Export:</strong> You can only export EBS volumes that are specified in the block device mapping. EBS volumes attached after instance launch cannot be exported.</p>
 </li>
 <li>
-<p>You can only export EBS volumes that are specified in the block device mapping, not EBS volumes attached after instance launch.</p>
+<p><strong>AMI Deletion and Export:</strong> If you&rsquo;ve deleted the AMI or the EBS snapshot associated with the AMI, you cannot export an instance launched from an imported image. To resolve this, create a new AMI from the instance and then export the AMI.</p>
 </li>
 <li>
-<p>You can&rsquo;t export an instance launched from an imported image if you deleted the AMI or the EBS snapshot for the AMI. To work around the issue, create an AMI from the instance and export the AMI.</p>
+<p><strong>Multiple Virtual Disks and Network Interfaces:</strong> Instances with multiple virtual disks or more than one network interface cannot be exported.</p>
 </li>
 <li>
-<p>You can&rsquo;t export an instance that has more than one virtual disk.</p>
+<p><strong>Shared Instances:</strong> You cannot export an instance from Amazon EC2 if it has been shared from another AWS account.</p>
 </li>
 <li>
-<p>You can&rsquo;t export an instance that has more than one network interface.</p>
+<p><strong>Conversion Task Limit:</strong> By default, you cannot have more than 5 conversion tasks per Region in progress simultaneously. However, this limit can be adjusted to a maximum of 20.</p>
 </li>
 <li>
-<p>You can&rsquo;t export an instance from Amazon EC2 if you&rsquo;ve shared it from another AWS account.</p>
+<p><strong>Volume Size Limit:</strong> Exporting VMs with volumes larger than 1 TiB is not supported.</p>
 </li>
 <li>
-<p>By default, you can&rsquo;t have more than 5 conversion tasks per Region in progress at the same time. This limit is adjustable up to 20.</p>
-</li>
-<li>
-<p>VMs with volumes larger than 1 TiB are not supported.</p>
-</li>
-<li>
-<p>You can export a volume to either an unencrypted S3 bucket or to a bucket encrypted using SSE-S3. You cannot export to an S3 bucket encrypted using SSE-KMS.</p>
+<p><strong>Exporting to Encrypted S3 Buckets:</strong> You can export a volume to either an unencrypted S3 bucket or to a bucket encrypted using SSE-S3. Exporting to an S3 bucket encrypted using SSE-KMS is not supported.</p>
 </li>
 </ul>
 
@@ -909,7 +897,7 @@
 			<a class="nav nav-prev" href="/3-export-vm-from-aws/3-export-from-ami/" title="Export virtual machine from AMI"> <i class="fa fa-chevron-left"></i></a>
 		
 		
-			<a class="nav nav-next" href="/5-clean-up/" title="Clean up resources" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+			<a class="nav nav-next" href="/5-clean-up/" title="Resource Cleanup on AWS Cloud" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
 		
 	
     </div>
@@ -919,19 +907,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618582"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618582"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618582"></script>
+    <script src="/js/jquery.sticky.js?1696618582"></script>
+    <script src="/js/featherlight.min.js?1696618582"></script>
+    <script src="/js/highlight.pack.js?1696618582"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618582"></script>
+    <script src="/js/learn.js?1696618582"></script>
+    <script src="/js/hugo-learn.js?1696618583"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618583" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618583"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

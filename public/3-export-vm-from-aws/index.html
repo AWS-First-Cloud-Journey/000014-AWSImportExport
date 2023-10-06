@@ -12,21 +12,21 @@
     <title>Export instance from AWS :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1680279279" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1680279279" rel="stylesheet">
-    <link href="/css/hybrid.css?1680279279" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1680279279" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1680279279" rel="stylesheet">
-    <link href="/css/auto-complete.css?1680279279" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1680279279" rel="stylesheet">
-    <link href="/css/theme.css?1680279279" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1680279279" rel="stylesheet">
+    <link href="/css/nucleus.css?1696618582" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1696618582" rel="stylesheet">
+    <link href="/css/hybrid.css?1696618582" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1696618582" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1696618582" rel="stylesheet">
+    <link href="/css/auto-complete.css?1696618582" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1696618582" rel="stylesheet">
+    <link href="/css/theme.css?1696618582" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1696618582" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1680279279" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1696618582" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1680279279"></script>
+    <script src="/js/jquery-3.3.1.min.js?1696618582"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1680279279"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1680279279"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1696618582"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1696618582"></script>
 <script type="text/javascript">
     
         var baseurl = "";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1680279279"></script>
+<script type="text/javascript" src="/js/search.js?1696618582"></script>
 
     
   </div>
@@ -82,13 +82,13 @@
  
   
     
-    <li data-nav-id="/1-deploy-application-server/" title="Preparing the virtual machine" class="dd-item 
+    <li data-nav-id="/1-deploy-application-server/" title="VMWare Workstation" class="dd-item 
         
         
         
         ">
       <a href="/1-deploy-application-server/">
-           <b> 1. </b> Preparing the virtual machine
+           <b> 1. </b> VMWare Workstation
           
             <i class="fas fa-check read-icon"></i>
           
@@ -406,13 +406,13 @@
  
   
     
-    <li data-nav-id="/5-clean-up/" title="Clean up resources" class="dd-item 
+    <li data-nav-id="/5-clean-up/" title="Resource Cleanup on AWS Cloud" class="dd-item 
         
         
         
         ">
       <a href="/5-clean-up/">
-          <b>5. </b>Clean up resources
+          <b>5. </b>Resource Cleanup on AWS Cloud
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>31-03-2023</font></i>
+        <i><font color=orange>06-10-2023</font></i>
     </left>
     <left>
         <br>
@@ -607,17 +607,16 @@
 
 
 	<h4 id="overview">Overview</h4>
-<p>In this section, you will practice exporting virtual machines from EC2 Instance and from AMI. We will use S3 bucket to store virtual machine files exported from AWS Instance or AMI.</p>
-<p>Exporting is useful when you want to deploy a copy of your EC2 instance on a virtualized environment on your on-premise system. You can export most instances to environments such as Citrix Xen, Microsoft Hyper-V or VMware vSphere.</p>
-
-<div class="notices note" ><p>If you use VMWare vSphere, you can use another method, AWS Connector for vCenter, to export EC2 instances.</p>
-</div>
-
-<p><strong>Content</strong>:</p>
+<p>In this section, you will practice exporting virtual machines from an EC2 Instance and from an AMI. We will utilize an S3 bucket to store virtual machine files exported from AWS Instances or AMIs.</p>
+<p>Exporting is highly beneficial when you aim to deploy a duplicate of your EC2 instance within a virtualized environment on your on-premise system. You can export the majority of instances to various environments such as Citrix Xen, Microsoft Hyper-V, or VMware vSphere.</p>
+<blockquote>
+<p>ℹ️ <strong>Note:</strong> If you are utilizing VMWare vSphere, there&rsquo;s an alternative method available. You can use the AWS Connector for vCenter to export EC2 instances.</p>
+</blockquote>
+<h4 id="content">Content</h4>
 <ul>
 <li><a href="1-config-s3-for-exporting">3.1 Setting up S3 bucket ACL</a></li>
-<li><a href="2-export-from-instance">3.2 Export virtual machine from Instance</a></li>
-<li><a href="3-export-from-ami">3.3 Export virtual machine from AMI</a></li>
+<li><a href="2-export-from-instance">3.2 Exporting a virtual machine from an Instance</a></li>
+<li><a href="3-export-from-ami">3.3 Exporting a virtual machine from an AMI</a></li>
 </ul>
 
 
@@ -879,19 +878,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.min.js?1680279279"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1680279279"></script>
-    <script src="/js/jquery.sticky.js?1680279279"></script>
-    <script src="/js/featherlight.min.js?1680279279"></script>
-    <script src="/js/highlight.pack.js?1680279279"></script>
+    <script src="/js/clipboard.min.js?1696618582"></script>
+    <script src="/js/perfect-scrollbar.min.js?1696618582"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1696618582"></script>
+    <script src="/js/jquery.sticky.js?1696618582"></script>
+    <script src="/js/featherlight.min.js?1696618582"></script>
+    <script src="/js/highlight.pack.js?1696618582"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1680279279"></script>
-    <script src="/js/learn.js?1680279279"></script>
-    <script src="/js/hugo-learn.js?1680279279"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1696618582"></script>
+    <script src="/js/learn.js?1696618582"></script>
+    <script src="/js/hugo-learn.js?1696618582"></script>
 
-    <link href="/mermaid/mermaid.css?1680279279" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1680279279"></script>
+    <link href="/mermaid/mermaid.css?1696618582" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1696618582"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

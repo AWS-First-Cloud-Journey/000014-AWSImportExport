@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.99.1" />
+    <meta name="generator" content="Hugo 0.133.0">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>Setting up S3 bucket ACL :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1704871717" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1704871717" rel="stylesheet">
-    <link href="/css/hybrid.css?1704871717" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1704871717" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1704871717" rel="stylesheet">
-    <link href="/css/auto-complete.css?1704871717" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1704871717" rel="stylesheet">
-    <link href="/css/theme.css?1704871717" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1704871717" rel="stylesheet">
+    <link href="/css/nucleus.css?1728033127" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1728033127" rel="stylesheet">
+    <link href="/css/hybrid.css?1728033127" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1728033127" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1728033127" rel="stylesheet">
+    <link href="/css/auto-complete.css?1728033127" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1728033127" rel="stylesheet">
+    <link href="/css/theme.css?1728033127" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1728033127" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1704871717" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1728033127" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1704871717"></script>
+    <script src="/js/jquery-3.3.1.min.js?1728033127"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1704871717"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1704871717"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1728033127"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1728033127"></script>
 <script type="text/javascript">
     
-        var baseurl = "";
+        var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1704871717"></script>
+<script type="text/javascript" src="/js/search.js?1728033127"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export virtual machine from On-premise" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export Virtual Machine from On-premises" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-           <b> 2.1 </b> Export virtual machine from On-premise
+           <b> 2.1 </b> Export Virtual Machine from On-premises
           
             <i class="fas fa-check read-icon"></i>
           
@@ -290,7 +290,7 @@
   
     
     <li data-nav-id="/3-export-vm-from-aws/1-config-s3-for-exporting/" title="Setting up S3 bucket ACL" class="dd-item 
-        parent
+        
         active
         
         ">
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-01-2024</font></i>
+        <i><font color=orange>04-10-2024</font></i>
     </left>
     <left>
         <br>
@@ -567,7 +567,7 @@
             
           
           
-            <a href='/'>AWS Import/Export</a> > <a href='/3-export-vm-from-aws/'>Export instance from AWS</a> > Setting up S3 bucket ACL
+            <a href='/'>AWS VM Import/Export</a> > <a href='/3-export-vm-from-aws/'>Export instance from AWS</a> > Setting up S3 bucket ACL
           
         
           
@@ -626,19 +626,19 @@
 </ul>
 </li>
 </ul>
-<p><img src="/images/7/0001.png?featherlight=false&amp;width=90pc" alt="S3 Bucket Creation"></p>
+<p><img alt="S3 Bucket Creation" src="/images/7/0001.png?featherlight=false&width=90pc"></p>
 <h4 id="2-allowing-public-access">2. Allowing Public Access</h4>
 <p>Uncheck the &ldquo;Block all public access&rdquo; option to enable public access. AWS will issue a warning; acknowledge it by selecting &ldquo;I acknowledge that the current settings might result in this bucket and the objects within becoming public.&rdquo;</p>
-<p><img src="/images/7/0002.png?featherlight=false&amp;width=90pc" alt="Public Access Warning"></p>
+<p><img alt="Public Access Warning" src="/images/7/0002.png?featherlight=false&width=90pc"></p>
 <h4 id="3-finalize-bucket-creation">3. Finalize Bucket Creation</h4>
 <p>Select &ldquo;Create bucket&rdquo; to complete the creation process.</p>
-<p><img src="/images/7/0003.png?featherlight=false&amp;width=90pc" alt="Bucket Creation Completion"></p>
+<p><img alt="Bucket Creation Completion" src="/images/7/0003.png?featherlight=false&width=90pc"></p>
 <h4 id="4-edit-access-control-list-acl">4. Edit Access Control List (ACL)</h4>
 <p>Edit the Access Control List (ACL) by choosing &ldquo;bucket owner enforced.&rdquo;</p>
-<p><img src="/images/7/0005.png?featherlight=false&amp;width=90pc" alt="Edit ACL"></p>
+<p><img alt="Edit ACL" src="/images/7/0005.png?featherlight=false&width=90pc"></p>
 <h4 id="5-enable-acls-and-save-changes">5. Enable ACLs and Save Changes</h4>
 <p>Enable &ldquo;ACLs enabled&rdquo; and save the changes.</p>
-<p><img src="/images/7/0006.png?featherlight=false&amp;width=90pc" alt="Enable ACLs"></p>
+<p><img alt="Enable ACLs" src="/images/7/0006.png?featherlight=false&width=90pc"></p>
 <h4 id="6-grant-permissions">6. Grant Permissions</h4>
 <ul>
 <li>Select &ldquo;Add grantee.&rdquo;</li>
@@ -650,7 +650,7 @@
 </li>
 <li>Save the changes.</li>
 </ul>
-<p><img src="/images/7/0007.png?featherlight=false&amp;width=90pc" alt="Grant Permissions"></p>
+<p><img alt="Grant Permissions" src="/images/7/0007.png?featherlight=false&width=90pc"></p>
 <blockquote>
 <p><strong>Note:</strong> The <strong>Canonical ID</strong> varies for different regions. Refer to the Canonical ID list below for the appropriate ID for each region.</p>
 </blockquote>
@@ -932,19 +932,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1704871717"></script>
-    <script src="/js/perfect-scrollbar.min.js?1704871717"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1704871717"></script>
-    <script src="/js/jquery.sticky.js?1704871717"></script>
-    <script src="/js/featherlight.min.js?1704871717"></script>
-    <script src="/js/highlight.pack.js?1704871717"></script>
+    <script src="/js/clipboard.min.js?1728033127"></script>
+    <script src="/js/perfect-scrollbar.min.js?1728033127"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1728033127"></script>
+    <script src="/js/jquery.sticky.js?1728033127"></script>
+    <script src="/js/featherlight.min.js?1728033127"></script>
+    <script src="/js/highlight.pack.js?1728033127"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1704871717"></script>
-    <script src="/js/learn.js?1704871717"></script>
-    <script src="/js/hugo-learn.js?1704871717"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1728033127"></script>
+    <script src="/js/learn.js?1728033127"></script>
+    <script src="/js/hugo-learn.js?1728033127"></script>
 
-    <link href="/mermaid/mermaid.css?1704871717" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1704871717"></script>
+    <link href="/mermaid/mermaid.css?1728033127" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1728033127"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

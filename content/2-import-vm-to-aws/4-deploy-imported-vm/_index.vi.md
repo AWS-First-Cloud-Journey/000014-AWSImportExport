@@ -1,70 +1,67 @@
 ---
-title : "Triển khai máy EC2 từ AMI"
-date :  "`r Sys.Date()`" 
-weight : 4
-chapter : false
-pre : " <b> 2.4 </b> "
+title: "Triển khai EC2 Instance từ AMI"
+date: "`r Sys.Date()`"
+weight: 4
+chapter: false
+pre: "<b> 2.4 </b>"
 ---
 
+#### Triển khai EC2 Instance từ AMI
 
-#### Triển khai máy EC2 từ AMI
+Dưới đây là hướng dẫn chi tiết để triển khai EC2 instance từ AMI vừa được import:
 
-Dưới đây là hướng dẫn chi tiết để triển khai máy ảo từ AMI vừa được import:
+1. Truy cập vào **Amazon EC2 console**.
 
-1. Truy cập vào **EC2 Management Console**.
+2. Trong navigation pane, chọn mục **AMIs**.
 
-2. Trong thanh điều hướng, chọn mục **AMIs**.
+3. Tìm và chọn AMI bạn vừa import (ví dụ: `import-ami-08a9efac866dfcb04`) và click nút **Launch instance from AMI**.
 
-3. Tìm và chọn AMI mà bạn vừa import từ máy ảo (ví dụ: `import-ami-08a9efac866dfcb04`) và sau đó bấm vào nút **Launch**.
+   ![EC2 Console](/images/6/0001.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0001.png?featherlight=false&width=90pc)
+4. **Name**: Nhập tên cho EC2 instance, ví dụ: **Import-Server**.
 
-4. **Tên (Name)**: Nhập tên cho máy ảo, ví dụ: **Import-Server**.
+   ![Instance Name](/images/6/0002.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0002.png?featherlight=false&width=90pc)
+5. **AMI**: Giữ nguyên AMI mặc định đã chọn.
 
-5. **AMI**: Giữ nguyên tùy chọn mặc định cho AMI.
+   ![AMI Selection](/images/6/0003.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0003.png?featherlight=false&width=90pc)
+6. **Instance type**: Giữ nguyên instance type đã chọn và click **Create new key pair**.
 
-6. **Loại instance (Instance Type)**: Giữ nguyên loại instance mà bạn đã chọn và chọn **Tạo cặp khóa mới (Create new key pair)**.
+   ![Instance Type](/images/6/0004.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0004.png?featherlight=false&width=90pc)
+7. **Key pair name**: Nhập tên cho key pair và click **Create key pair**.
 
-7. **Tên cặp khóa (Key Pair Name)**: Nhập thông tin cho cặp khóa và chọn **Tạo cặp khóa (Create key pair)**.
+   ![Key Pair](/images/6/0005.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0005.png?featherlight=false&width=90pc)
+8. **Network settings**: Giữ nguyên cấu hình mạng mặc định.
 
-8. **Thiết lập mạng (Network Settings)**: Giữ nguyên thiết lập mạng mặc định.
+   ![Network Settings](/images/6/0006.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0006.png?featherlight=false&width=90pc)
+9. Click **View all instances**.
 
-9. Chọn **Xem tất cả các instance (View all instances)**.
+   ![View Instances](/images/6/0007.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0007.png?featherlight=false&width=90pc)
+10. Xác nhận thông tin instance vừa tạo.
 
-10. Kiểm tra và xác nhận thông tin về instance bạn vừa tạo.
+    ![Instance Details](/images/6/0008.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0008.png?featherlight=false&width=90pc)
+11. Thực hiện SSH connection tới instance.
 
-11. Thực hiện kết nối SSH vào instance.
+    ![SSH Connection](/images/6/0009.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/0009.png?featherlight=false&width=90pc)
+12. Chọn **SSH client** để lấy thông tin kết nối.
 
-12. Chọn **SSH** để lấy thông tin cần thiết.
+    ![SSH Client](/images/6/00010.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/00010.png?featherlight=false&width=90pc)
+13. Hoàn tất nhập thông tin SSH connection.
 
-13. Hoàn tất việc cung cấp thông tin SSH.
+    ![SSH Info](/images/6/00011.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/00011.png?featherlight=false&width=90pc)
+14. Nhập password để hoàn tất SSH authentication.
 
-14. Nhập mật khẩu để hoàn tất quá trình kết nối SSH.
+    ![SSH Authentication](/images/6/00012.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/6/00012.png?featherlight=false&width=90pc)
+15. Sau khi SSH connection thành công, bạn đã triển khai xong EC2 instance từ AMI và có thể kiểm tra connectivity bằng lệnh ping.
 
-15. Sau khi kết nối SSH thành công, bạn đã hoàn tất việc triển khai máy ảo từ AMI và có thể kiểm tra tính khả dụng bằng cách thực hiện lệnh ping.
-
-   ![VMWare Workstation](/images/6/00014.png?featherlight=false&width=90pc)
-
-
+    ![Connectivity Check](/images/6/00014.png?featherlight=false&width=90pc)

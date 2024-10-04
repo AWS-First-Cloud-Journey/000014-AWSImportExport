@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.99.1" />
+    <meta name="generator" content="Hugo 0.133.0">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>Import virtual machine to AWS :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1704871717" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1704871717" rel="stylesheet">
-    <link href="/css/hybrid.css?1704871717" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1704871717" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1704871717" rel="stylesheet">
-    <link href="/css/auto-complete.css?1704871717" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1704871717" rel="stylesheet">
-    <link href="/css/theme.css?1704871717" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1704871717" rel="stylesheet">
+    <link href="/css/nucleus.css?1728033127" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1728033127" rel="stylesheet">
+    <link href="/css/hybrid.css?1728033127" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1728033127" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1728033127" rel="stylesheet">
+    <link href="/css/auto-complete.css?1728033127" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1728033127" rel="stylesheet">
+    <link href="/css/theme.css?1728033127" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1728033127" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1704871717" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1728033127" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1704871717"></script>
+    <script src="/js/jquery-3.3.1.min.js?1728033127"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1704871717"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1704871717"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1728033127"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1728033127"></script>
 <script type="text/javascript">
     
-        var baseurl = "";
+        var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1704871717"></script>
+<script type="text/javascript" src="/js/search.js?1728033127"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export virtual machine from On-premise" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export Virtual Machine from On-premises" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-           <b> 2.1 </b> Export virtual machine from On-premise
+           <b> 2.1 </b> Export Virtual Machine from On-premises
           
             <i class="fas fa-check read-icon"></i>
           
@@ -196,7 +196,7 @@
   
     
     <li data-nav-id="/2-import-vm-to-aws/3-import-vm-to-ami/" title="Import virtual machine to AWS" class="dd-item 
-        parent
+        
         active
         
         ">
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-01-2024</font></i>
+        <i><font color=orange>04-10-2024</font></i>
     </left>
     <left>
         <br>
@@ -567,7 +567,7 @@
             
           
           
-            <a href='/'>AWS Import/Export</a> > <a href='/2-import-vm-to-aws/'>Import virtual machine to AWS</a> > Import virtual machine to AWS
+            <a href='/'>AWS VM Import/Export</a> > <a href='/2-import-vm-to-aws/'>Import virtual machine to AWS</a> > Import virtual machine to AWS
           
         
           
@@ -619,7 +619,7 @@
 <li>Access the IAM Management console.</li>
 <li>In the navigation bar, select Roles</li>
 </ol>
-<p><img src="/images/5/0001.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/0001.png?featherlight=false&width=90pc"></p>
 <ol start="3">
 <li>If you do not see the vmimport role, proceed to create the vmimport role.</li>
 <li>Create a file named trust-policy.json to allow the VM Import/Export service to accept your upcoming vmimport role.</li>
@@ -644,15 +644,15 @@
 </ol>
 <pre tabindex="0"><code># replace &#34;E:\trust-policy.json&#34; with the path to the trust-policy.json file on your environment
 aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file://E:\trust-policy.json&#34;
-</code></pre><p><img src="/images/5/0007.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+</code></pre><p><img alt=" VMWare Workstation" src="/images/5/0007.png?featherlight=false&width=90pc"></p>
 <ol start="6">
 <li>Check the created role.</li>
 </ol>
-<p><img src="/images/5/0008.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/0008.png?featherlight=false&width=90pc"></p>
 <ol start="7">
 <li>See <strong>Trust relationships</strong></li>
 </ol>
-<p><img src="/images/5/0009.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/0009.png?featherlight=false&width=90pc"></p>
 <ol start="8">
 <li>Create a file role-policy.json containing the following policies to allow the IAM role to access buckets containing virtual machines to exercise the permissions in the &ldquo;Action&rdquo; section:. Inside:</li>
 </ol>
@@ -705,11 +705,11 @@ aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file
 <li>Use the following command to assign the roles described in the role-policy.json file to the created vmimport role</li>
 </ul>
 <pre tabindex="0"><code>aws iam put-role-policy --role-name vmimport --policy-name vmimport --policy-document &#34;file://E:\role-policy.json&#34;
-</code></pre><p><img src="/images/5/00010.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+</code></pre><p><img alt=" VMWare Workstation" src="/images/5/00010.png?featherlight=false&width=90pc"></p>
 <ol start="9">
 <li>Check permissions. You can also check to see if the vmimport role has been successfully created by going to the IAM Management Console and selecting the role. You can also edit the role policy directly by selecting Edit policy.</li>
 </ol>
-<p><img src="/images/5/00011.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/00011.png?featherlight=false&width=90pc"></p>
 <h4 id="import-virtual-machine-to-ami">Import virtual machine to AMI</h4>
 <p>We will use the AWS CLI to launch the Import virtual machine to AMI process.</p>
 
@@ -731,7 +731,7 @@ aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file
 <li>File path (e.g. Ubuntu.vhdx or Ubuntu-disk1.vmdk)</li>
 </ul>
 <pre tabindex="0"><code>aws ec2 import-image --description &#34;VM Image&#34; --disk-containers Format=vhdx,UserBucket=&#34;{S3Bucket=import-bucket-2021,S3Key=Ubuntu.vhdx}&#34;
-</code></pre><p><img src="/images/5/00012.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+</code></pre><p><img alt=" VMWare Workstation" src="/images/5/00012.png?featherlight=false&width=90pc"></p>
 
 <div class="notices warning" ><p>If when running the command you get the error An error occurred (InvalidParameter) when calling the ImportImage operation: The service role vmimport provided does not exist or does not have sufficient permissions, check the step of creating the vmimport role and make sure the role has been created and set up enough permissions.</p>
 </div>
@@ -739,16 +739,16 @@ aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file
 <ol start="2">
 <li>It will take 5-10 minutes depending on the size of the virtual machine for AWS to convert the virtual machine into an AMI.</li>
 </ol>
-<p><img src="/images/5/00013.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
-<p><img src="/images/5/00014.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/00013.png?featherlight=false&width=90pc"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/00014.png?featherlight=false&width=90pc"></p>
 <ol start="3">
 <li>Once completed, we will see in the AMI list there will be one more AMI with the AMI name being the task id we created above.</li>
 </ol>
-<p><img src="/images/5/00015.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/00015.png?featherlight=false&width=90pc"></p>
 <ol start="4">
 <li>You must check that EBS is not <strong>Encrypted</strong></li>
 </ol>
-<p><img src="/images/5/00016.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img alt=" VMWare Workstation" src="/images/5/00016.png?featherlight=false&width=90pc"></p>
 
 
 
@@ -1013,19 +1013,19 @@ aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1704871718"></script>
-    <script src="/js/perfect-scrollbar.min.js?1704871718"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1704871718"></script>
-    <script src="/js/jquery.sticky.js?1704871718"></script>
-    <script src="/js/featherlight.min.js?1704871718"></script>
-    <script src="/js/highlight.pack.js?1704871718"></script>
+    <script src="/js/clipboard.min.js?1728033127"></script>
+    <script src="/js/perfect-scrollbar.min.js?1728033127"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1728033127"></script>
+    <script src="/js/jquery.sticky.js?1728033127"></script>
+    <script src="/js/featherlight.min.js?1728033127"></script>
+    <script src="/js/highlight.pack.js?1728033127"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1704871718"></script>
-    <script src="/js/learn.js?1704871718"></script>
-    <script src="/js/hugo-learn.js?1704871718"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1728033127"></script>
+    <script src="/js/learn.js?1728033127"></script>
+    <script src="/js/hugo-learn.js?1728033127"></script>
 
-    <link href="/mermaid/mermaid.css?1704871718" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1704871718"></script>
+    <link href="/mermaid/mermaid.css?1728033127" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1728033127"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

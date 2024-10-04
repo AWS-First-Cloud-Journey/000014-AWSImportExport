@@ -1,51 +1,53 @@
 ---
-title : "Export máy ảo từ Instance"
-date :  "`r Sys.Date()`" 
-weight : 2
-chapter : false
-pre : " <b> 3.2 </b> "
+title: "Export máy ảo từ EC2 Instance"
+date: "`r Sys.Date()`"
+weight: 2
+chapter: false
+pre: " <b> 3.2 </b> "
 ---
 
-Để export máy ảo nhằm triển khai lên môi trường ảo hóa, AWS hỗ trợ việc export trực tiếp từ EC2 Instance thông qua việc sử dụng AWS CLI.
-#### Export máy ảo từ EC2 Instance.
+Để export máy ảo nhằm triển khai lên môi trường ảo hóa on-premises, AWS hỗ trợ việc export trực tiếp từ EC2 Instance thông qua AWS CLI.
 
-1. Bạn hãy access vào EC2 Management console để lấy thông tin Instance ID cần export.
+#### Export máy ảo từ EC2 Instance
 
-![ VMWare Workstation](/images/8/0001.png?featherlight=false&width=90pc)
+1. Truy cập vào Amazon EC2 console để lấy thông tin Instance ID cần export.
 
-2. Chạy lệnh aws ec2 create-instance-export-task để khởi chạy tiến trình export EC2 Instance ra định dạng mong muốn cho môi trường ảo hóa của bạn. Bạn cần nhập các tham số sau:
+![EC2 Console](/images/8/0001.png?featherlight=false&width=90pc)
 
-   - **--instance-id**: Instance ID đã lấy từ danh sách EC2 instance.
-   - **--target-environment**: Môi trường ảo hóa mục tiêu (VD: microsoft)
-   - **--export-to-s3-task**: Xác định các thông số máy ảo được export ra:
-- Định dạng (vhd)
-- S3 bucket lưu trữ (export-bucket-2021)
-- Đường dẫn lưu trữ trong bucket (vms/)
-- Để giảm thiểu khả năng nhập sai, hãy tạo một tập tin tên file.json để lưu các thông số được truyền cho tham số **--export-to-s3-task**
+2. Chạy lệnh `aws ec2 create-instance-export-task` để khởi tạo task export EC2 Instance ra định dạng phù hợp với môi trường ảo hóa đích. Cần nhập các tham số sau:
 
-```
-{
-"ContainerFormat": "ova",
-"DiskImageFormat": "VMDK",
-"S3Bucket": "export-bucket-2021",
-"S3Prefix": "vms/"
-}
-```
+   - `--instance-id`: Instance ID đã lấy từ danh sách EC2 instances.
+   - `--target-environment`: Môi trường ảo hóa đích (VD: vmware)
+   - `--export-to-s3-task`: Xác định các thông số của máy ảo được export:
+     - Định dạng (vmdk)
+     - S3 bucket lưu trữ (export-bucket-2021)
+     - Prefix trong bucket (vms/)
 
-![ VMWare Workstation](/images/8/0002.png?featherlight=false&width=90pc)
+   Để tránh lỗi nhập liệu, tạo file JSON `export-task.json` chứa các thông số cho `--export-to-s3-task`:
 
-3. Sẽ mất một khoảng thời gian để có thể export instance ra tập tin VHD sử dụng để triển khai trên môi trường ảo hóa Hyper-V (hoặc tập tin VMDK nếu bạn sử dụng VMWare Workstation). Bạn có thể sử dụng lệnh aws ec2 describe-export-tasks để kiểm tra tiến độ export
+   ```json
+   {
+     "ContainerFormat": "ova",
+     "DiskImageFormat": "VMDK", 
+     "S3Bucket": "export-bucket-2021",
+     "S3Prefix": "vms/"
+   }
+   ```
 
-```
-aws ec2 describe-export-tasks --export-task-ids <YourExportTaskID>
-```
+![AWS CLI Export Task](/images/8/0002.png?featherlight=false&width=90pc)
 
-![ VMWare Workstation](/images/8/0003.png?featherlight=false&width=90pc)
+3. Quá trình export có thể mất một khoảng thời gian. Sử dụng lệnh sau để kiểm tra tiến độ:
 
-4. Sau khi hoàn thành, bạn sẽ có tập tin của máy ảo được lưu trữ trong S3 bucket.
+   ```
+   aws ec2 describe-export-tasks --export-task-ids <ExportTaskID>
+   ```
 
-![ VMWare Workstation](/images/8/0004.png?featherlight=false&width=90pc)
+![Check Export Task Status](/images/8/0003.png?featherlight=false&width=90pc)
+
+4. Sau khi hoàn thành, file máy ảo sẽ được lưu trong S3 bucket đã chỉ định.
+
+![S3 Bucket](/images/8/0004.png?featherlight=false&width=90pc)
 
 #### Thử nghiệm triển khai máy ảo đã export
 
-Sau khi tải tập tin đĩa cứng vhd về hệ thống on-premise, bạn có thể thử triển khai máy ảo sử dụng tập tin vhd này.
+Sau khi download file disk image (VMDK hoặc VHD) về hệ thống on-premises, bạn có thể triển khai máy ảo sử dụng file này trên nền tảng ảo hóa tương ứng (VMware hoặc Hyper-V).

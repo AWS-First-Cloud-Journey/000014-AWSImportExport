@@ -1,22 +1,26 @@
 ---
-title : "AWS Import/Export"
-date : "`r Sys.Date()`"
-weight : 1
-chapter : false
+title: "AWS VM Import/Export"
+date: "`r Sys.Date()`"
+weight: 1
+chapter: false
 ---
 
-# Virtual Machine (VM) Import/Export
+# VM Import/Export
 
-#### Overview
+## Overview
 
-In this lab, you will practice VM Import/Export, an exercise that builds on the knowledge from previous labs. To do this lab, you need to have **AWS CLI** and a virtualization environment (**VMWare Workstation**) installed on your computer.
+In this lab, you will practice VM Import/Export, an exercise that builds on the knowledge from previous labs. To complete this lab, you need to have the **AWS CLI** and a virtualization environment (such as **VMware Workstation**) installed on your computer.
 
-#### VM Import/Export
+## VM Import/Export
 
-**VM Import/Export** is a service that allows you to import virtual machines (VMs) from your virtualized environment to Amazon EC2 and vice versa. This feature allows you to migrate applications and infrastructure resources from an on-prem virtualized environment to Amazon EC2, back up your virtual machines to EC2, and create an archive of virtual machines for redundancy and recovery after a crash.
+**VM Import/Export** is a feature that allows you to import virtual machine (VM) images from your on-premises environment to Amazon EC2 and export them back to your on-premises environment. This capability enables you to:
 
-You can use VM Import/Export with no service charges (except for EC2 VMs and **S3 Bucket**).
+- Migrate existing applications and workloads to Amazon EC2
+- Create a backup of your on-premises VMs in Amazon EC2
+- Enable disaster recovery scenarios
 
-#### AWS Simple Storage Service (S3)
+You can use VM Import/Export with no additional service charges (you only pay for the EC2 instances and Amazon S3 storage you use).
 
-**AWS S3** is a large data storage service, with an **S3 bucket** containing many **Objects**. You can store an object up to 5TB in size, and there is no limit to the number of objects stored in a bucket.
+## Amazon Simple Storage Service (Amazon S3)
+
+**Amazon S3** is an object storage service designed to store and retrieve any amount of data from anywhere. An **S3 bucket** is a container for objects stored in Amazon S3. You can store an object up to 5 TB in size, and there is no limit to the number of objects you can store in a bucket.

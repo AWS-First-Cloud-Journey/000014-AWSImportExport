@@ -3,30 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.99.1" />
+    <meta name="generator" content="Hugo 0.133.0">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
     <link rel="icon" href="/images/favicon.png" type="image/png">
 
-    <title>AWS Import/Export :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
+    <title>AWS VM Import/Export :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1704871717" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1704871717" rel="stylesheet">
-    <link href="/css/hybrid.css?1704871717" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1704871717" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1704871717" rel="stylesheet">
-    <link href="/css/auto-complete.css?1704871717" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1704871717" rel="stylesheet">
-    <link href="/css/theme.css?1704871717" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1704871717" rel="stylesheet">
+    <link href="/css/nucleus.css?1728033127" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1728033127" rel="stylesheet">
+    <link href="/css/hybrid.css?1728033127" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1728033127" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1728033127" rel="stylesheet">
+    <link href="/css/auto-complete.css?1728033127" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1728033127" rel="stylesheet">
+    <link href="/css/theme.css?1728033127" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1728033127" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1704871717" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1728033127" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1704871717"></script>
+    <script src="/js/jquery-3.3.1.min.js?1728033127"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1704871717"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1704871717"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1728033127"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1728033127"></script>
 <script type="text/javascript">
     
-        var baseurl = "";
+        var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1704871717"></script>
+<script type="text/javascript" src="/js/search.js?1728033127"></script>
 
     
   </div>
@@ -139,13 +139,13 @@
  
   
     
-    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export virtual machine from On-premise" class="dd-item 
+    <li data-nav-id="/2-import-vm-to-aws/1-export-vm-from-virtual-env/" title="Export Virtual Machine from On-premises" class="dd-item 
         
         
         
         ">
       <a href="/2-import-vm-to-aws/1-export-vm-from-virtual-env/">
-           <b> 2.1 </b> Export virtual machine from On-premise
+           <b> 2.1 </b> Export Virtual Machine from On-premises
           
             <i class="fas fa-check read-icon"></i>
           
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-01-2024</font></i>
+        <i><font color=orange>04-10-2024</font></i>
     </left>
     <left>
         <br>
@@ -554,14 +554,19 @@
 </span>
 
  
-<h1 id="virtual-machine-vm-importexport">Virtual Machine (VM) Import/Export</h1>
-<h4 id="overview">Overview</h4>
-<p>In this lab, you will practice VM Import/Export, an exercise that builds on the knowledge from previous labs. To do this lab, you need to have <strong>AWS CLI</strong> and a virtualization environment (<strong>VMWare Workstation</strong>) installed on your computer.</p>
-<h4 id="vm-importexport">VM Import/Export</h4>
-<p><strong>VM Import/Export</strong> is a service that allows you to import virtual machines (VMs) from your virtualized environment to Amazon EC2 and vice versa. This feature allows you to migrate applications and infrastructure resources from an on-prem virtualized environment to Amazon EC2, back up your virtual machines to EC2, and create an archive of virtual machines for redundancy and recovery after a crash.</p>
-<p>You can use VM Import/Export with no service charges (except for EC2 VMs and <strong>S3 Bucket</strong>).</p>
-<h4 id="aws-simple-storage-service-s3">AWS Simple Storage Service (S3)</h4>
-<p><strong>AWS S3</strong> is a large data storage service, with an <strong>S3 bucket</strong> containing many <strong>Objects</strong>. You can store an object up to 5TB in size, and there is no limit to the number of objects stored in a bucket.</p>
+<h1 id="vm-importexport">VM Import/Export</h1>
+<h2 id="overview">Overview</h2>
+<p>In this lab, you will practice VM Import/Export, an exercise that builds on the knowledge from previous labs. To complete this lab, you need to have the <strong>AWS CLI</strong> and a virtualization environment (such as <strong>VMware Workstation</strong>) installed on your computer.</p>
+<h2 id="vm-importexport-1">VM Import/Export</h2>
+<p><strong>VM Import/Export</strong> is a feature that allows you to import virtual machine (VM) images from your on-premises environment to Amazon EC2 and export them back to your on-premises environment. This capability enables you to:</p>
+<ul>
+<li>Migrate existing applications and workloads to Amazon EC2</li>
+<li>Create a backup of your on-premises VMs in Amazon EC2</li>
+<li>Enable disaster recovery scenarios</li>
+</ul>
+<p>You can use VM Import/Export with no additional service charges (you only pay for the EC2 instances and Amazon S3 storage you use).</p>
+<h2 id="amazon-simple-storage-service-amazon-s3">Amazon Simple Storage Service (Amazon S3)</h2>
+<p><strong>Amazon S3</strong> is an object storage service designed to store and retrieve any amount of data from anywhere. An <strong>S3 bucket</strong> is a container for objects stored in Amazon S3. You can store an object up to 5 TB in size, and there is no limit to the number of objects you can store in a bucket.</p>
 	
   
         
@@ -809,19 +814,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1704871717"></script>
-    <script src="/js/perfect-scrollbar.min.js?1704871717"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1704871717"></script>
-    <script src="/js/jquery.sticky.js?1704871717"></script>
-    <script src="/js/featherlight.min.js?1704871717"></script>
-    <script src="/js/highlight.pack.js?1704871717"></script>
+    <script src="/js/clipboard.min.js?1728033127"></script>
+    <script src="/js/perfect-scrollbar.min.js?1728033127"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1728033127"></script>
+    <script src="/js/jquery.sticky.js?1728033127"></script>
+    <script src="/js/featherlight.min.js?1728033127"></script>
+    <script src="/js/highlight.pack.js?1728033127"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1704871717"></script>
-    <script src="/js/learn.js?1704871717"></script>
-    <script src="/js/hugo-learn.js?1704871717"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1728033127"></script>
+    <script src="/js/learn.js?1728033127"></script>
+    <script src="/js/hugo-learn.js?1728033127"></script>
 
-    <link href="/mermaid/mermaid.css?1704871717" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1704871717"></script>
+    <link href="/mermaid/mermaid.css?1728033127" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1728033127"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

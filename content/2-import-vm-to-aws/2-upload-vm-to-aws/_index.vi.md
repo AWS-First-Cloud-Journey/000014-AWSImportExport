@@ -1,59 +1,59 @@
 ---
-title : "Tải máy ảo lên AWS"
-date :  "`r Sys.Date()`" 
-weight : 2
-chapter : false
-pre : " <b> 2.2 </b> "
+title: "Tải máy ảo lên AWS"
+date: "`r Sys.Date()`"
+weight: 2
+chapter: false
+pre: " <b> 2.2 </b> "
 ---
 
 #### Lưu trữ tập tin máy ảo bằng Amazon S3
 
-Trong bước này, chúng ta sẽ sử dụng dịch vụ Amazon S3 để lưu trữ các tập tin máy ảo đã được xuất từ môi trường ảo hóa ra ngoài.
+Trong bước này, chúng ta sẽ sử dụng Amazon S3 để lưu trữ các tập tin máy ảo đã được xuất từ môi trường ảo hóa on-premises.
 
-> **Lưu ý:** Tên của S3 Bucket cần được đặt biệt và không trùng khớp với bất kỳ tên nào đã tồn tại.
+> **Lưu ý:** Tên của S3 bucket cần phải là duy nhất trên toàn cầu và không trùng lặp với bất kỳ bucket nào đã tồn tại.
 
-#### Tạo S3 Bucket để lưu trữ máy ảo
+#### Tạo S3 bucket để lưu trữ máy ảo
 
-Để tạo S3 Bucket, chúng ta thực hiện các bước sau:
+Để tạo S3 bucket, thực hiện các bước sau:
 
-1. Truy cập vào giao diện quản lý Amazon S3.
-   - Trong thanh điều hướng, chọn mục "Buckets".
-   - Chọn **Tạo bucket** để tạo một S3 Bucket mới.
+1. Truy cập vào Amazon S3 console.
+   - Trong thanh điều hướng, chọn **Buckets**.
+   - Chọn **Create bucket** để tạo một S3 bucket mới.
 
-   ![ VMWare Workstation](/images/4/0001.png?featherlight=false&width=90pc)
+   ![Amazon S3 Console](/images/4/0001.png?featherlight=false&width=90pc)
 
-2. Trong trang Tạo bucket, thiết lập các thông số cho S3 Bucket.
-   - **Tên Bucket:** Nhập tên cho Bucket. Tên này phải là duy nhất và không được trùng khớp. (Ví dụ: import-bucket-2023)
-   - **Khu vực:** Chọn khu vực lưu trữ cho Bucket.
+2. Trong trang Create bucket, cấu hình các thông số cho S3 bucket:
+   - **Bucket name:** Nhập tên cho bucket. Tên này phải là duy nhất trên toàn cầu. (Ví dụ: import-bucket-2023)
+   - **AWS Region:** Chọn Region cho bucket.
 
-   ![ VMWare Workstation](/images/4/0002.png?featherlight=false&width=90pc)
+   ![Create Bucket](/images/4/0002.png?featherlight=false&width=90pc)
 
-3. Bỏ chọn tùy chọn **Chặn mọi truy cập công khai** để cho phép truy cập từ công cộng. Sau đó, AWS sẽ cảnh báo, bạn cần chọn **Tôi xác nhận rằng các thiết lập hiện tại có thể khiến Bucket và các đối tượng bên trong trở thành công khai**.
+3. Bỏ chọn tùy chọn **Block all public access** để cho phép truy cập công khai. AWS sẽ hiển thị cảnh báo, chọn **I acknowledge that the current settings might result in this bucket and the objects within becoming public**.
 
-   ![ VMWare Workstation](/images/4/0003.png?featherlight=false&width=90pc)
+   ![Public Access Settings](/images/4/0003.png?featherlight=false&width=90pc)
 
-4. Chọn **Tạo bucket**.
+4. Chọn **Create bucket**.
 
-   ![ VMWare Workstation](/images/4/0004.png?featherlight=false&width=90pc)
+   ![Create Bucket Button](/images/4/0004.png?featherlight=false&width=90pc)
 
 5. Bucket được tạo thành công.
 
-   ![ VMWare Workstation](/images/4/0005.png?featherlight=false&width=90pc)
+   ![Bucket Created](/images/4/0005.png?featherlight=false&width=90pc)
 
-### Tải lên máy ảo lên S3 Bucket
+### Tải máy ảo lên S3 bucket
 
-1. Sau khi tạo Bucket, tiếp theo chúng ta sẽ tải lên các tập tin máy ảo mà đã được xuất từ môi trường ảo hóa ở phần trước.
+1. Sau khi tạo bucket, tiếp theo chúng ta sẽ tải lên các tập tin máy ảo đã được xuất từ môi trường ảo hóa on-premises.
 
-   - Truy cập vào S3 Bucket bạn đã tạo. (Ví dụ: import-bucket-2023)
-   - Tại phần **Đối tượng**, chọn **Tải lên**.
+   - Truy cập vào S3 bucket vừa tạo. (Ví dụ: import-bucket-2023)
+   - Tại phần **Objects**, chọn **Upload**.
 
-   ![ VMWare Workstation](/images/4/0006.png?featherlight=false&width=90pc)
+   ![Upload to S3](/images/4/0006.png?featherlight=false&width=90pc)
 
-2. Kéo và thả các tập tin máy ảo đã xuất từ môi trường ảo hóa on-premises vào cửa sổ này hoặc chọn **Thêm tập tin** để chọn các tập tin máy ảo. Sau đó, nhấn **Tải lên**.
-   Trong ví dụ này, chúng ta tạo máy ảo bằng VMWare Workstation, tập tin máy ảo là Ubuntu-disk1.vmdk.
+2. Kéo và thả các tập tin máy ảo vào cửa sổ này hoặc chọn **Add files** để chọn các tập tin máy ảo. Sau đó, nhấn **Upload**.
+   Trong ví dụ này, chúng ta đã tạo máy ảo bằng VMware Workstation, tập tin máy ảo là Ubuntu-disk1.vmdk.
 
-   ![ VMWare Workstation](/images/4/0009.png?featherlight=false&width=90pc)
+   ![Select Files](/images/4/0009.png?featherlight=false&width=90pc)
 
-3. Việc tải lên tập tin lên S3 Bucket sẽ mất một thời gian nhất định.
+3. Quá trình tải lên tập tin vào S3 bucket sẽ mất một khoảng thời gian nhất định.
 
-   ![ VMWare Workstation](/images/4/00010.png?featherlight=false&width=90pc)
+   ![Upload Progress](/images/4/00010.png?featherlight=false&width=90pc)

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi" class="js csstransforms3d">
-  <head>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.133.0">
+    <meta name="generator" content="Hugo 0.148.1">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>Export máy ảo từ AMI :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1733747562" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1733747562" rel="stylesheet">
-    <link href="/css/hybrid.css?1733747562" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1733747562" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1733747562" rel="stylesheet">
-    <link href="/css/auto-complete.css?1733747562" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1733747562" rel="stylesheet">
-    <link href="/css/theme.css?1733747562" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1733747562" rel="stylesheet">
+    <link href="/css/nucleus.css?1761386832" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1761386832" rel="stylesheet">
+    <link href="/css/hybrid.css?1761386832" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1761386832" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1761386832" rel="stylesheet">
+    <link href="/css/auto-complete.css?1761386832" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1761386832" rel="stylesheet">
+    <link href="/css/theme.css?1761386832" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1761386832" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1733747562" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1761386832" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1733747562"></script>
+    <script src="/js/jquery-3.3.1.min.js?1761386832"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1733747562"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1733747562"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1761386832"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1761386832"></script>
 <script type="text/javascript">
     
-        var baseurl = "\/\/vi";
+        var baseurl = "\/\/localhost:1313\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1733747562"></script>
+<script type="text/javascript" src="/js/search.js?1761386832"></script>
 
     
   </div>
@@ -463,7 +463,7 @@
                   
                     
                     
-                      <option id="en" value="/3-export-vm-from-aws/3-export-from-ami/">English</option>
+                      <option id="en" value="//localhost:1313/3-export-vm-from-aws/3-export-from-ami/">English</option>
                     
                   
               
@@ -477,7 +477,7 @@
                   
                     
                     
-                      <option id="vi" value="/vi/3-export-vm-from-aws/3-export-from-ami/" selected>Tiếng Việt</option>
+                      <option id="vi" value="//localhost:1313/vi/3-export-vm-from-aws/3-export-from-ami/" selected>Tiếng Việt</option>
                     
                   
               
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-12-2024</font></i>
+        <i><font color=orange>25-10-2025</font></i>
     </left>
     <left>
         <br>
@@ -617,7 +617,7 @@
 <ol>
 <li>Truy cập vào EC2 Management Console để lấy thông tin AMI ID cần export.</li>
 </ol>
-<p><img alt="EC2 Management Console" src="/images/8/0006.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/9/1.png?featherlight=false&amp;width=90pc" alt="EC2 Management Console"></p>
 <ol start="2">
 <li>Chạy lệnh <code>aws ec2 export-image</code> để khởi chạy tiến trình export AMI ra định dạng mong muốn cho môi trường ảo hóa của bạn.</li>
 </ol>
@@ -626,21 +626,40 @@
 <li><code>--disk-image-format</code>: Định dạng tập tin máy ảo/đĩa ảo (ví dụ: vmdk hoặc vhdx)</li>
 <li><code>--s3-export-location</code>: Xác định vị trí tập tin được export ra:
 <ul>
-<li>S3 bucket lưu trữ (ví dụ: import-bucket-2021)</li>
+<li>S3 bucket lưu trữ (ví dụ: import-bucket-2025-1a)</li>
 <li>Đường dẫn lưu trữ trong bucket (ví dụ: export/)</li>
 </ul>
 </li>
+<li>Chạy lệnh <code>aws ec2 export-image</code> để khởi chạy tiến trình export AMI ra định dạng mong muốn cho môi trường ảo hóa của bạn.</li>
 </ul>
-<p><img alt="AWS CLI Export Image" src="/images/9/0001.png?featherlight=false&width=90pc"></p>
+<pre tabindex="0"><code>aws ec2 export-image --image-id ami-00c080525267e8b49 --disk-image-format VMDK --s3-export-location S3Bucket=export-bucket-2025-1a,S3Prefix=exports/
+</code></pre>
+<div class="notices tip" ><p>Bạn có thể chỉnh sửa thông số lại cho phù hợp như (<strong>ami-00c080525267e8b49</strong> và <strong>export-bucket-2025-1a</strong> của bạn. )</p>
+</div>
+
+<p><img src="/images/9/2.png?featherlight=false&amp;width=90pc" alt="AWS CLI Export Image">
+<img src="/images/9/3.png?featherlight=false&amp;width=90pc" alt="AWS CLI Export Image">
+<img src="/images/9/4.png?featherlight=false&amp;width=90pc" alt="AWS CLI Export Image"></p>
 <ol start="3">
-<li>Quá trình export AMI ra tập tin VHD (để triển khai trên Hyper-V) hoặc VMDK (cho VMware) sẽ mất một khoảng thời gian. Bạn có thể sử dụng lệnh <code>aws ec2 describe-export-image-tasks</code> để kiểm tra tiến độ export:</li>
+<li>Quá trình export AMI ra tập tin VHD (để triển khai trên Hyper-V) hoặc VMDK (cho VMware) sẽ mất một khoảng thời gian (<strong>Khoảng 1 giờ 40 phút - 2 giờ</strong>). Bạn có thể sử dụng lệnh <code>aws ec2 describe-export-image-tasks</code> để kiểm tra tiến độ export:</li>
 </ol>
 <pre tabindex="0"><code>aws ec2 describe-export-image-tasks --export-image-task-ids &lt;YourExportImageTaskID&gt;
-</code></pre><p><img alt="Check Export Progress" src="/images/9/0001.png?featherlight=false&width=90pc"></p>
+</code></pre><pre tabindex="0"><code>aws ec2 describe-export-image-tasks --export-image-task-ids export-ami-2a8aa02b0667d023t
+</code></pre><p><img src="/images/9/5.png?featherlight=false&amp;width=90pc" alt="Check Export Progress">
+<img src="/images/9/6.png?featherlight=false&amp;width=90pc" alt="Check Export Progress"></p>
+<h4 id="sử-dụng-lệnh-sau-để-kiểm-tra-tiến-độ-theo-dạng-bảng">Sử dụng lệnh sau để kiểm tra tiến độ theo dạng bảng</h4>
+<pre tabindex="0"><code>while ($true) { aws ec2 describe-export-image-tasks --region ap-southeast-1 --export-image-task-ids export-ami-2a8aa02b0667d023t --query &#34;ExportImageTasks[0].[Status,Progress,StatusMessage]&#34; --output table; Start-Sleep -Seconds 20 }
+</code></pre>
+<div class="notices tip" ><p>Bạn có thể chỉnh sửa thông số lại cho phù hợp như (<strong>export-ami-2a8aa02b0667d023t</strong>  của bạn. )</p>
+</div>
+
+<p><img src="/images/9/7.png?featherlight=false&amp;width=90pc" alt="Check Export Progress">
+<img src="/images/9/8.png?featherlight=false&amp;width=90pc" alt="Check Export Progress"></p>
 <ol start="4">
-<li>Sau khi hoàn thành, bạn sẽ có tập tin đĩa ảo của máy ảo được lưu trữ trong S3 bucket.</li>
+<li>Sau khi hoàn thành, bạn sẽ có tập tin đĩa ảo của máy ảo được lưu trữ trong S3 bucket thời gian chờ (<strong>Khoảng 1 giờ 40 phút - 2 giờ</strong>).</li>
 </ol>
-<p><img alt="S3 Bucket" src="/images/8/0005.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/9/9.png?featherlight=false&amp;width=90pc" alt="Check Export Progress">
+<img src="/images/9/10.png?featherlight=false&amp;width=90pc" alt="Check Export Progress"></p>
 <h4 id="thử-nghiệm-triển-khai-máy-ảo-đã-export">Thử nghiệm triển khai máy ảo đã export</h4>
 <p>Sau khi tải tập tin đĩa ảo VHD về hệ thống on-premises, bạn có thể thử triển khai máy ảo sử dụng tập tin VHD này trên nền tảng ảo hóa tương ứng.</p>
 
@@ -907,19 +926,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1733747562"></script>
-    <script src="/js/jquery.sticky.js?1733747562"></script>
-    <script src="/js/featherlight.min.js?1733747562"></script>
-    <script src="/js/highlight.pack.js?1733747562"></script>
+    <script src="/js/clipboard.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1761386832"></script>
+    <script src="/js/jquery.sticky.js?1761386832"></script>
+    <script src="/js/featherlight.min.js?1761386832"></script>
+    <script src="/js/highlight.pack.js?1761386832"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1733747562"></script>
-    <script src="/js/learn.js?1733747562"></script>
-    <script src="/js/hugo-learn.js?1733747562"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1761386832"></script>
+    <script src="/js/learn.js?1761386832"></script>
+    <script src="/js/hugo-learn.js?1761386832"></script>
 
-    <link href="/mermaid/mermaid.css?1733747562" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1733747562"></script>
+    <link href="/mermaid/mermaid.css?1761386832" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1761386832"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

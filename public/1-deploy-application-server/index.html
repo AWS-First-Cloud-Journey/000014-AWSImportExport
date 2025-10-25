@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="js csstransforms3d">
-  <head>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.133.0">
+    <meta name="generator" content="Hugo 0.148.1">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>VMWare Workstation :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1733747562" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1733747562" rel="stylesheet">
-    <link href="/css/hybrid.css?1733747562" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1733747562" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1733747562" rel="stylesheet">
-    <link href="/css/auto-complete.css?1733747562" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1733747562" rel="stylesheet">
-    <link href="/css/theme.css?1733747562" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1733747562" rel="stylesheet">
+    <link href="/css/nucleus.css?1761386832" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1761386832" rel="stylesheet">
+    <link href="/css/hybrid.css?1761386832" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1761386832" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1761386832" rel="stylesheet">
+    <link href="/css/auto-complete.css?1761386832" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1761386832" rel="stylesheet">
+    <link href="/css/theme.css?1761386832" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1761386832" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1733747562" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1761386832" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1733747562"></script>
+    <script src="/js/jquery-3.3.1.min.js?1761386832"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1733747562"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1733747562"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1761386832"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1761386832"></script>
 <script type="text/javascript">
     
-        var baseurl = "\/";
+        var baseurl = "\/\/localhost:1313\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1733747562"></script>
+<script type="text/javascript" src="/js/search.js?1761386832"></script>
 
     
   </div>
@@ -229,7 +229,7 @@
         
         ">
       <a href="/2-import-vm-to-aws/4-deploy-imported-vm/">
-           <b> 2.4 </b> Deploy Instance from AMI
+          <b> 2.4 </b>Deploy Instance from AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -295,7 +295,7 @@
         
         ">
       <a href="/3-export-vm-from-aws/1-config-s3-for-exporting/">
-           <b> 3.1 </b> Setting up S3 bucket ACL
+          <b> 3.1 </b>Setting up S3 bucket ACL
           
             <i class="fas fa-check read-icon"></i>
           
@@ -463,7 +463,7 @@
                   
                     
                     
-                      <option id="en" value="/1-deploy-application-server/" selected>English</option>
+                      <option id="en" value="//localhost:1313/1-deploy-application-server/" selected>English</option>
                     
                   
               
@@ -477,7 +477,7 @@
                   
                     
                     
-                      <option id="vi" value="/vi/1-deploy-application-server/">Tiếng Việt</option>
+                      <option id="vi" value="//localhost:1313/vi/1-deploy-application-server/">Tiếng Việt</option>
                     
                   
               
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-12-2024</font></i>
+        <i><font color=orange>25-10-2025</font></i>
     </left>
     <left>
         <br>
@@ -611,8 +611,7 @@
 <p>As part of the exercise, you will deploy virtual machines in a virtualized environment <strong>VMWare Workstation</strong> on-premise.</p>
 <h4 id="prepare-virtual-machine-in-virtualized-environment---vmware-workstation">Prepare Virtual Machine in Virtualized Environment - VMWare Workstation</h4>
 <blockquote>
-<p><strong>Note:</strong> To complete this step, you need to install <strong>VMWare Workstation Pro</strong>. Although the app is paid, you will be allowed to use it for free for the first 30 days.</p>
-</blockquote>
+<p><strong>Note:</strong> To complete this step, you need to install <strong>VMWare Workstation Pro</strong>. Although the app is paid, you will be allowed to use it for free for the first 30 days.</p></blockquote>
 <ol>
 <li>
 <p>Install VMWare Workstation Pro from <a href="https://www.vmware.com/products/workstation-pro/workstation-pro-evaluation.html">here</a>.</p>
@@ -622,39 +621,39 @@
 </li>
 <li>
 <p>Access VMWare Workstation and select <strong>Create a New Virtual Machine</strong>:
-<img alt="VMWare Workstation" src="/images/2/0001.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0001.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>At the <strong>Welcome to the New Virtual Machine Wizard</strong>, select <strong>Typical (recommended)</strong>:
-<img alt="VMWare Workstation" src="/images/2/0002.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0002.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>In the <strong>Guest Operating System Installation</strong> section, select the <strong>Image file (.iso)</strong> of the latest Ubuntu desktop version. You can download this file from the <a href="https://ubuntu.com/download/desktop">Ubuntu Release page</a>:
-<img alt="VMWare Workstation" src="/images/2/0003.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0003.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>In the <strong>Easy Install Information</strong> section, enter <strong>Username</strong> as <strong>awsstudent</strong> and set a <strong>password</strong>:
-<img alt="VMWare Workstation" src="/images/2/0004.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0004.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>Name the virtual machine <strong>Ubuntu</strong> in the <strong>Name the Virtual Machine</strong> section:
-<img alt="VMWare Workstation" src="/images/2/0005.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0005.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>Specify the disk capacity as <strong>20GB</strong> in the <strong>Specify Disk Capacity</strong> section:
-<img alt="VMWare Workstation" src="/images/2/0006.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0006.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>Review the parameters and select <strong>Finish</strong> to proceed with the installation:
-<img alt="VMWare Workstation" src="/images/2/0007.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0007.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>Complete the <strong>Ubuntu</strong> installation in VMware:
-<img alt="VMWare Workstation" src="/images/2/0008.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0008.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>Configure the user settings:
-<img alt="VMWare Workstation" src="/images/2/0009.png?featherlight=false&width=90pc"></p>
+<img src="/images/2/0009.png?featherlight=false&amp;width=90pc" alt="VMWare Workstation"></p>
 </li>
 <li>
 <p>After the installation and configuration process is complete, install the <strong>OpenSSH Server</strong> to connect to this virtual machine via SSH using the following commands:</p>
@@ -663,9 +662,9 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt install openssh-server
 </span></span><span style="display:flex;"><span>sudo systemctl start ssh
 </span></span><span style="display:flex;"><span>sudo systemctl enable ssh
-</span></span></code></pre></div><p><img alt=" VMWare Workstation" src="/images/2/00010.png?featherlight=false&width=90pc"></p>
-<p><img alt=" VMWare Workstation" src="/images/2/00011.png?featherlight=false&width=90pc"></p>
-<p><img alt=" VMWare Workstation" src="/images/2/00012.png?featherlight=false&width=90pc"></p>
+</span></span></code></pre></div><p><img src="/images/2/00010.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/2/00011.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/2/00012.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
 
 
 
@@ -923,19 +922,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1733747562"></script>
-    <script src="/js/jquery.sticky.js?1733747562"></script>
-    <script src="/js/featherlight.min.js?1733747562"></script>
-    <script src="/js/highlight.pack.js?1733747562"></script>
+    <script src="/js/clipboard.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1761386832"></script>
+    <script src="/js/jquery.sticky.js?1761386832"></script>
+    <script src="/js/featherlight.min.js?1761386832"></script>
+    <script src="/js/highlight.pack.js?1761386832"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1733747562"></script>
-    <script src="/js/learn.js?1733747562"></script>
-    <script src="/js/hugo-learn.js?1733747562"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1761386832"></script>
+    <script src="/js/learn.js?1761386832"></script>
+    <script src="/js/hugo-learn.js?1761386832"></script>
 
-    <link href="/mermaid/mermaid.css?1733747562" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1733747562"></script>
+    <link href="/mermaid/mermaid.css?1761386832" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1761386832"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

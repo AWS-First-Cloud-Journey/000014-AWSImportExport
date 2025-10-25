@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi" class="js csstransforms3d">
-  <head>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.133.0">
+    <meta name="generator" content="Hugo 0.148.1">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>Import máy ảo vào AWS :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1733747562" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1733747562" rel="stylesheet">
-    <link href="/css/hybrid.css?1733747562" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1733747562" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1733747562" rel="stylesheet">
-    <link href="/css/auto-complete.css?1733747562" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1733747562" rel="stylesheet">
-    <link href="/css/theme.css?1733747562" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1733747562" rel="stylesheet">
+    <link href="/css/nucleus.css?1761386832" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1761386832" rel="stylesheet">
+    <link href="/css/hybrid.css?1761386832" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1761386832" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1761386832" rel="stylesheet">
+    <link href="/css/auto-complete.css?1761386832" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1761386832" rel="stylesheet">
+    <link href="/css/theme.css?1761386832" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1761386832" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1733747562" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1761386832" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1733747562"></script>
+    <script src="/js/jquery-3.3.1.min.js?1761386832"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1733747562"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1733747562"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1761386832"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1761386832"></script>
 <script type="text/javascript">
     
-        var baseurl = "\/\/vi";
+        var baseurl = "\/\/localhost:1313\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1733747562"></script>
+<script type="text/javascript" src="/js/search.js?1761386832"></script>
 
     
   </div>
@@ -463,7 +463,7 @@
                   
                     
                     
-                      <option id="en" value="/2-import-vm-to-aws/3-import-vm-to-ami/">English</option>
+                      <option id="en" value="//localhost:1313/2-import-vm-to-aws/3-import-vm-to-ami/">English</option>
                     
                   
               
@@ -477,7 +477,7 @@
                   
                     
                     
-                      <option id="vi" value="/vi/2-import-vm-to-aws/3-import-vm-to-ami/" selected>Tiếng Việt</option>
+                      <option id="vi" value="//localhost:1313/vi/2-import-vm-to-aws/3-import-vm-to-ami/" selected>Tiếng Việt</option>
                     
                   
               
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-12-2024</font></i>
+        <i><font color=orange>25-10-2025</font></i>
     </left>
     <left>
         <br>
@@ -615,15 +615,10 @@
 
 	<p>Ở bước này, bạn sẽ tạo một IAM role có tên <strong>vmimport</strong> và import máy ảo đã được tải lên Amazon S3 bucket ở bước trước thành Amazon Machine Image (AMI). Toàn bộ quá trình sẽ được thực hiện bằng AWS Command Line Interface (CLI).</p>
 <h3 id="tạo-iam-role-vmimport">Tạo IAM role vmimport</h3>
-<p>Trước khi thực hiện việc import máy ảo vào AWS, bạn cần tạo IAM role cần thiết.</p>
+<p><img src="/images/5/1.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+Trước khi thực hiện việc import máy ảo vào AWS, bạn cần tạo IAM role cần thiết.</p>
 <ol>
-<li>Truy cập vào AWS IAM console.</li>
-<li>Trong thanh điều hướng, chọn Roles.</li>
-</ol>
-<p><img alt="IAM Console" src="/images/5/0001.png?featherlight=false&width=90pc"></p>
-<ol start="3">
-<li>Nếu chưa có role vmimport, tiến hành tạo role này.</li>
-<li>Tạo một file có tên trust-policy.json để cho phép dịch vụ VM Import/Export assume role vmimport:</li>
+<li>Tạo một file có tên <code>trust-policy.json</code> để cho phép dịch vụ VM Import/Export assume role vmimport:</li>
 </ol>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
@@ -640,68 +635,66 @@
 </span></span><span style="display:flex;"><span>      }
 </span></span><span style="display:flex;"><span>   ]
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><ol start="5">
+</span></span></code></pre></div><ol start="2">
 <li>Sử dụng AWS CLI command create-role để tạo IAM role vmimport và gán trust policy:</li>
 </ol>
 <pre tabindex="0"><code>aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file://E:\trust-policy.json&#34;
-</code></pre><ol start="6">
-<li>
-<p>Kiểm tra role đã tạo trong IAM console.</p>
-</li>
-<li>
-<p>Xem Trust relationships của role.</p>
-</li>
-<li>
-<p>Tạo file role-policy.json chứa các IAM policy cần thiết:</p>
-</li>
-</ol>
+</code></pre><p><img src="/images/5/2.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+<img src="/images/5/3.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+3. Kiểm tra role đã tạo trong IAM console.
+<img src="/images/5/3.1.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+4. Xem Trust relationships của role.
+<img src="/images/5/3.2.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+5. Tạo file <code>role-policy.json</code> chứa các IAM policy cần thiết:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;Version&#34;</span>:<span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
-</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;Statement&#34;</span>:[
-</span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Action&#34;</span>: [
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:GetBucketLocation&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:GetObject&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:ListBucket&#34;</span> 
-</span></span><span style="display:flex;"><span>         ],
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Resource&#34;</span>: [
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;arn:aws:s3:::disk-image-file-bucket&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;arn:aws:s3:::disk-image-file-bucket/*&#34;</span>
-</span></span><span style="display:flex;"><span>         ]
-</span></span><span style="display:flex;"><span>      },
-</span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Action&#34;</span>: [
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:GetBucketLocation&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:GetObject&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:ListBucket&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:PutObject&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;s3:GetBucketAcl&#34;</span>
-</span></span><span style="display:flex;"><span>         ],
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Resource&#34;</span>: [
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket/*&#34;</span>
-</span></span><span style="display:flex;"><span>         ]
-</span></span><span style="display:flex;"><span>      },
-</span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Action&#34;</span>: [
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ec2:ModifySnapshotAttribute&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ec2:CopySnapshot&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ec2:RegisterImage&#34;</span>,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ec2:Describe*&#34;</span>
-</span></span><span style="display:flex;"><span>         ],
-</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>
-</span></span><span style="display:flex;"><span>      }
-</span></span><span style="display:flex;"><span>   ]
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Statement&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetBucketLocation&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetObject&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:ListBucket&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-2025-1a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-2025-1a/*&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetBucketLocation&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetObject&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:ListBucket&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:PutObject&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetBucketAcl&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket-2025-1a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket-2025-1a/*&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:ModifySnapshotAttribute&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:CopySnapshot&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:RegisterImage&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:Describe*&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ]
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><ol start="9">
+</span></span></code></pre></div><ol start="6">
 <li>Gán policy vào role vmimport sử dụng AWS CLI command put-role-policy:</li>
 </ol>
 <pre tabindex="0"><code>aws iam put-role-policy --role-name vmimport --policy-name vmimport --policy-document &#34;file://E:\role-policy.json&#34;
-</code></pre><ol start="10">
-<li>Kiểm tra permissions của role trong IAM console.</li>
+</code></pre><p><img src="/images/5/4.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="7">
+<li>Kiểm tra permissions của role trong IAM console.
+<img src="/images/5/4.1.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></li>
 </ol>
 <h3 id="import-máy-ảo-thành-ami">Import máy ảo thành AMI</h3>
 <p>Sử dụng AWS CLI để import máy ảo thành AMI:</p>
@@ -716,11 +709,11 @@
 <ol>
 <li>Chạy AWS CLI command ec2 import-image:</li>
 </ol>
-<pre tabindex="0"><code>aws ec2 import-image --description &#34;VM Image&#34; --disk-containers Format=vhdx,UserBucket=&#34;{S3Bucket=import-bucket-2021,S3Key=Ubuntu.vhdx}&#34;
-</code></pre><ol start="2">
-<li>
-<p>Quá trình import có thể mất 5-10 phút tùy kích thước máy ảo.</p>
-</li>
+<pre tabindex="0"><code>aws ec2 import-image --description &#34;VM Image&#34; --disk-containers Format=vmdk,UserBucket=&#34;{S3Bucket=import-bucket-2025-1a,S3Key=Unbutu-disk1.vmdk}&#34;
+</code></pre><p><img src="/images/5/5.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/5/7.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+2. Quá trình import có thể mất 5-10 phút tùy kích thước máy ảo.</p>
+<ol start="3">
 <li>
 <p>Sau khi hoàn thành, AMI mới sẽ xuất hiện trong danh sách AMIs với AMI name là task ID.</p>
 </li>
@@ -728,7 +721,7 @@
 <p>Kiểm tra để đảm bảo Amazon EBS volume không bị encrypted.</p>
 </li>
 </ol>
-<p><img alt=" VMWare Workstation" src="/images/5/00016.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/5/8.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
 
 
 
@@ -993,19 +986,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1733747562"></script>
-    <script src="/js/jquery.sticky.js?1733747562"></script>
-    <script src="/js/featherlight.min.js?1733747562"></script>
-    <script src="/js/highlight.pack.js?1733747562"></script>
+    <script src="/js/clipboard.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1761386832"></script>
+    <script src="/js/jquery.sticky.js?1761386832"></script>
+    <script src="/js/featherlight.min.js?1761386832"></script>
+    <script src="/js/highlight.pack.js?1761386832"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1733747562"></script>
-    <script src="/js/learn.js?1733747562"></script>
-    <script src="/js/hugo-learn.js?1733747562"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1761386832"></script>
+    <script src="/js/learn.js?1761386832"></script>
+    <script src="/js/hugo-learn.js?1761386832"></script>
 
-    <link href="/mermaid/mermaid.css?1733747562" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1733747562"></script>
+    <link href="/mermaid/mermaid.css?1761386832" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1761386832"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

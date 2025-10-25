@@ -2,10 +2,11 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Setting up S3 bucket ACL on IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
-    <link>/3-export-vm-from-aws/1-config-s3-for-exporting/</link>
+    <link>//localhost:1313/3-export-vm-from-aws/1-config-s3-for-exporting/</link>
     <description>Recent content in Setting up S3 bucket ACL on IRTUAL MACHINE (VM) IMPORT/EXPORT</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <atom:link href="/3-export-vm-from-aws/1-config-s3-for-exporting/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate></lastBuildDate>
+    <atom:link href="//localhost:1313/3-export-vm-from-aws/1-config-s3-for-exporting/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

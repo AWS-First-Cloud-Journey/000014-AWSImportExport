@@ -1,71 +1,77 @@
 ---
-title : "Deploy Instance from AMI"
-date : "`r Sys.Date()`"
-weight : 4
-chapter : false
-pre : " <b> 2.4 </b> "
+title: "Deploy Instance from AMI"
+date: "2025-10-23"
+weight: 4
+chapter: false
+pre: "<b> 2.4 </b>"
 ---
 
-#### Initialize EC2 Machine from AMI
+#### Deploy EC2 Instance from AMI
 
-To deploy a virtual machine from an imported AMI, follow these steps:
+Below is a detailed guide to deploy an EC2 instance from the newly imported AMI:
 
-1. Access the EC2 Management Console.
+1. Access the **Amazon EC2 console**.
 
-   - In the navigation bar, select **AMIs**.
-   - Choose the imported AMI for the virtual machine (e.g., `import-ami-08a9efac866dfcb04`).
-   - Click on **Launch**.
+2. In the navigation pane, select **AMIs**.
+![EC2 Console](/images/6/1.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0001.png?featherlight=false&width=90pc)
+3. Find and select the AMI you just imported (e.g., `ami-0f0f06b6fef407b6f`) and click **Launch instance from AMI**.
 
-2. **Name**: Enter **Import-Server**.
+   ![EC2 Console](/images/6/2.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0002.png?featherlight=false&width=90pc)
+4. **Name**: Enter a name for the EC2 instance, for example: **```Import-Server```**.
 
-3. Keep the default AMI selection.
+   ![Instance Name](/images/6/3.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0003.png?featherlight=false&width=90pc)
+5. **AMI**: Keep the default selected AMI.
 
-4. Keep the default **Instance type** and select **Create a new key pair**.
+   ![AMI Selection](/images/6/4.png?featherlight=false&width=90pc)
+   
 
-![VMWare Workstation](/images/6/0004.png?featherlight=false&width=90pc)
+6. **Instance type**: Keep the default selected instance type and click **Create new key pair**.
 
-5. Fill in the key pair information and click on **Create key pair**.
+   ![Instance Type](/images/6/5.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0005.png?featherlight=false&width=90pc)
+7. **Key pair name**: Enter a name for the key pair, for example `import-server-key` and click **Create key pair**.
 
-6. Leave the default **Network settings**.
+   ![Key Pair](/images/6/6.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0006.png?featherlight=false&width=90pc)
+8. **Network settings**: Keep the default network configuration.
 
-7. Select **View all instances**.
+   ![Network Settings](/images/6/7.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0007.png?featherlight=false&width=90pc)
+9. Click **Launch instance**.
 
-8. Check the instance that you have created.
+   ![View Instances](/images/6/8.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0008.png?featherlight=false&width=90pc)
+10. Confirm the information of the newly created instance.
 
-9. SSH into the instance.
+    ![Instance Details](/images/6/9.png?featherlight=false&width=90pc)
+    ![SSH Connection](/images/6/10.png?featherlight=false&width=90pc)
 
-![VMWare Workstation](/images/6/0009.png?featherlight=false&width=90pc)
+11. Perform SSH connection to the instance.
+    ![SSH Connection](/images/6/11.png?featherlight=false&width=90pc)
+    
 
-10. Click on **SSH**.
+12. Select **SSH client** to get connection information.
 
-![VMWare Workstation](/images/6/00010.png?featherlight=false&width=90pc)
+    ![SSH Client](/images/6/12.png?featherlight=false&width=90pc)
 
-11. Complete the SSH credentials.
+13. Complete entering SSH connection information.
 
-![VMWare Workstation](/images/6/00011.png?featherlight=false&width=90pc)
+    ![SSH Info](/images/6/13.png?featherlight=false&width=90pc)
+    ![SSH Info](/images/6/14.png?featherlight=false&width=90pc)
+    
 
-12. Enter the password.
+14. Enter password to complete SSH authentication.
 
-![VMWare Workstation](/images/6/00012.png?featherlight=false&width=90pc)
+    
+    ![SSH Info](/images/6/15.png?featherlight=false&width=90pc)
+    ![SSH Info](/images/6/16.png?featherlight=false&width=90pc)
+    ![SSH Info](/images/6/17.png?featherlight=false&width=90pc)
+    ![SSH Info](/images/6/18.png?featherlight=false&width=90pc)
+    ![SSH Info](/images/6/19.png?featherlight=false&width=90pc)
 
-13. Finish the SSH process.
+15. After successful SSH connection, you have completed deploying the EC2 instance from AMI and can check connectivity using ping command, for example ```ping amazon.com -c5```
 
-![VMWare Workstation](/images/6/00013.png?featherlight=false&width=90pc)
-
-14. Test the ping.
-
-![VMWare Workstation](/images/6/00014.png?featherlight=false&width=90pc)
+    ![Connectivity Check](/images/6/20.png?featherlight=false&width=90pc)

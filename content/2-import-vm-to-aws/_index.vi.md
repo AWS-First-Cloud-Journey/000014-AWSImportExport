@@ -1,6 +1,6 @@
 ---
 title: "Import máy ảo vào AWS"
-date: "`r Sys.Date()`"
+date: "2025-10-23"
 weight: 2
 chapter: false
 pre: "<b>2. </b>"

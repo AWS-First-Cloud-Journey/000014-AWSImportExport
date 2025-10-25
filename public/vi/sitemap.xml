@@ -2,187 +2,197 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/vi/</loc>
-    <lastmod>2021-06-22T09:29:03+07:00</lastmod>
+    <loc>//localhost:1313/vi/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/"
+                href="//localhost:1313/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/"
+                href="//localhost:1313/vi/"
                 />
   </url><url>
-    <loc>/vi/1-deploy-application-server/</loc>
+    <loc>//localhost:1313/vi/1-deploy-application-server/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/1-deploy-application-server/"
+                href="//localhost:1313/1-deploy-application-server/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/1-deploy-application-server/"
+                href="//localhost:1313/vi/1-deploy-application-server/"
                 />
   </url><url>
-    <loc>/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/</loc>
+    <loc>//localhost:1313/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-import-vm-to-aws/1-export-vm-from-virtual-env/"
+                href="//localhost:1313/2-import-vm-to-aws/1-export-vm-from-virtual-env/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/"
+                href="//localhost:1313/vi/2-import-vm-to-aws/1-export-vm-from-virtual-env/"
                 />
   </url><url>
-    <loc>/vi/3-export-vm-from-aws/1-config-s3-for-exporting/</loc>
+    <loc>//localhost:1313/vi/3-export-vm-from-aws/1-config-s3-for-exporting/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/3-export-vm-from-aws/1-config-s3-for-exporting/"
+                href="//localhost:1313/3-export-vm-from-aws/1-config-s3-for-exporting/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/3-export-vm-from-aws/1-config-s3-for-exporting/"
+                href="//localhost:1313/vi/3-export-vm-from-aws/1-config-s3-for-exporting/"
                 />
   </url><url>
-    <loc>/vi/3-export-vm-from-aws/2-export-from-instance/</loc>
+    <loc>//localhost:1313/vi/3-export-vm-from-aws/2-export-from-instance/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/3-export-vm-from-aws/2-export-from-instance/"
+                href="//localhost:1313/3-export-vm-from-aws/2-export-from-instance/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/3-export-vm-from-aws/2-export-from-instance/"
+                href="//localhost:1313/vi/3-export-vm-from-aws/2-export-from-instance/"
                 />
   </url><url>
-    <loc>/vi/2-import-vm-to-aws/</loc>
+    <loc>//localhost:1313/vi/2-import-vm-to-aws/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-import-vm-to-aws/"
+                href="//localhost:1313/2-import-vm-to-aws/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-import-vm-to-aws/"
+                href="//localhost:1313/vi/2-import-vm-to-aws/"
                 />
   </url><url>
-    <loc>/vi/2-import-vm-to-aws/2-upload-vm-to-aws/</loc>
+    <loc>//localhost:1313/vi/2-import-vm-to-aws/2-upload-vm-to-aws/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-import-vm-to-aws/2-upload-vm-to-aws/"
+                href="//localhost:1313/2-import-vm-to-aws/2-upload-vm-to-aws/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-import-vm-to-aws/2-upload-vm-to-aws/"
+                href="//localhost:1313/vi/2-import-vm-to-aws/2-upload-vm-to-aws/"
                 />
   </url><url>
-    <loc>/vi/3-export-vm-from-aws/</loc>
+    <loc>//localhost:1313/vi/3-export-vm-from-aws/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/3-export-vm-from-aws/"
+                href="//localhost:1313/3-export-vm-from-aws/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/3-export-vm-from-aws/"
+                href="//localhost:1313/vi/3-export-vm-from-aws/"
                 />
   </url><url>
-    <loc>/vi/3-export-vm-from-aws/3-export-from-ami/</loc>
+    <loc>//localhost:1313/vi/3-export-vm-from-aws/3-export-from-ami/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/3-export-vm-from-aws/3-export-from-ami/"
+                href="//localhost:1313/3-export-vm-from-aws/3-export-from-ami/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/3-export-vm-from-aws/3-export-from-ami/"
+                href="//localhost:1313/vi/3-export-vm-from-aws/3-export-from-ami/"
                 />
   </url><url>
-    <loc>/vi/2-import-vm-to-aws/3-import-vm-to-ami/</loc>
+    <loc>//localhost:1313/vi/2-import-vm-to-aws/3-import-vm-to-ami/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-import-vm-to-aws/3-import-vm-to-ami/"
+                href="//localhost:1313/2-import-vm-to-aws/3-import-vm-to-ami/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-import-vm-to-aws/3-import-vm-to-ami/"
+                href="//localhost:1313/vi/2-import-vm-to-aws/3-import-vm-to-ami/"
                 />
   </url><url>
-    <loc>/vi/4-video/</loc>
+    <loc>//localhost:1313/vi/2-import-vm-to-aws/4-deploy-imported-vm/</loc>
+    <lastmod>2025-10-23T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="//localhost:1313/2-import-vm-to-aws/4-deploy-imported-vm/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="//localhost:1313/vi/2-import-vm-to-aws/4-deploy-imported-vm/"
+                />
+  </url><url>
+    <loc>//localhost:1313/vi/4-video/</loc>
     <lastmod>1970-01-01T07:33:40+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/4-video/"
+                href="//localhost:1313/4-video/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/4-video/"
+                href="//localhost:1313/vi/4-video/"
                 />
   </url><url>
-    <loc>/vi/2-import-vm-to-aws/4-deploy-imported-vm/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="/2-import-vm-to-aws/4-deploy-imported-vm/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="vi"
-                href="/vi/2-import-vm-to-aws/4-deploy-imported-vm/"
-                />
-  </url><url>
-    <loc>/vi/5-clean-up/</loc>
+    <loc>//localhost:1313/vi/5-clean-up/</loc>
     <lastmod>2021-06-22T09:29:03+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/5-clean-up/"
+                href="//localhost:1313/5-clean-up/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/5-clean-up/"
+                href="//localhost:1313/vi/5-clean-up/"
                 />
   </url><url>
-    <loc>/vi/categories/</loc>
+    <loc>//localhost:1313/vi/categories/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/categories/"
+                href="//localhost:1313/categories/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/categories/"
+                href="//localhost:1313/vi/categories/"
                 />
   </url><url>
-    <loc>/vi/tags/</loc>
+    <loc>//localhost:1313/vi/tags/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/tags/"
+                href="//localhost:1313/tags/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/tags/"
+                href="//localhost:1313/vi/tags/"
                 />
   </url>
 </urlset>

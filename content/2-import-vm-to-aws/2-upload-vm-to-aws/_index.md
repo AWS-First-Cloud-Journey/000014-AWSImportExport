@@ -1,57 +1,62 @@
 ---
-title : "Upload virtual machine to AWS"
-date : "`r Sys.Date()`"
-weight : 2
-chapter : false
-pre : " <b> 2.2 </b> "
+title: "Upload virtual machine to AWS"
+date: "2025-10-23"
+weight: 2
+chapter: false
+pre: " <b> 2.2 </b> "
 ---
 
 #### Storing Virtual Machine Files in Amazon S3
 
-In this step, we will use Amazon S3 to store the virtual machine file that has been exported from the virtualized environment.
+In this step, we will use Amazon S3 to store the virtual machine files that have been exported from the on-premises virtualization environment.
 
-> **Note:** The name of the S3 Bucket must be unique and cannot match any existing names.
+> **Note:** The S3 bucket name must be globally unique and cannot duplicate any existing bucket names.
 
 #### Create S3 Bucket to Store Virtual Machines
 
 To create an S3 bucket, follow these steps:
 
-1. Access the Amazon S3 Management console:
+1. Access the Amazon S3 console.
    - In the navigation bar, select **Buckets**.
-   - Click on **Create bucket** to create a new S3 bucket.
+   - Click **Create bucket** to create a new S3 bucket.
 
-   ![VMWare Workstation](/images/4/0001.png?featherlight=false&width=90pc)
+   ![Amazon S3 Console](/images/4/1.png?featherlight=false&width=90pc)
 
-2. On the Create bucket page, set the parameters for the S3 bucket:
-   - **Bucket name**: Enter a unique bucket name (e.g., import-bucket-2023).
-   - **Region**: Select the storage region of the bucket.
+2. On the Create bucket page, configure the S3 bucket parameters:
+   - **Bucket name:** Enter a name for the bucket. This name must be globally unique. (Example: ```import-bucket-2025-1a```)
+   
 
-   ![VMWare Workstation](/images/4/0002.png?featherlight=false&width=90pc)
+   ![Create Bucket](/images/4/2.png?featherlight=false&width=90pc)
 
-3. Uncheck **Block all public access** to allow public access. AWS will issue a warning; acknowledge it by selecting **I acknowledge that the current settings might result in this bucket and the objects within becoming public**.
+3. Uncheck **Block all public access** to allow public access. AWS will display a warning, select **I acknowledge that the current settings might result in this bucket and the objects within becoming public**.
 
-   ![VMWare Workstation](/images/4/0003.png?featherlight=false&width=90pc)
+   ![Public Access Settings](/images/4/3.png?featherlight=false&width=90pc)
+   ![Create Bucket Button](/images/4/4.png?featherlight=false&width=90pc)
 
-4. Select **Create bucket**.
+4. Click **Create bucket**.
 
-   ![VMWare Workstation](/images/4/0004.png?featherlight=false&width=90pc)
+   ![Bucket Created](/images/4/5.png?featherlight=false&width=90pc)
 
-5. You will see a confirmation message indicating successful bucket creation.
+5. The bucket is created successfully.
 
-   ![VMWare Workstation](/images/4/0005.png?featherlight=false&width=90pc)
+   ![Upload to S3](/images/4/6.png?featherlight=false&width=90pc)
 
-#### Upload Virtual Machine to S3 Bucket
+### Upload Virtual Machine to S3 Bucket
 
-1. After creating the bucket, proceed to upload the virtual machine file exported in the previous section:
-   - Access the S3 bucket you created (e.g., import-bucket-2023).
-   - In the **Objects** section, click on **Upload**.
+1. After creating the bucket, we will upload the virtual machine files that were exported from the on-premises virtualization environment.
 
-   ![VMWare Workstation](/images/4/0006.png?featherlight=false&width=90pc)
+   - Access the S3 bucket you just created. (Example: import-bucket-2023)
+   - In the **Objects** section, click **Upload**.
 
-2. Drag and drop the exported virtual machine file from the on-prem virtualization environment into the window, or select **Add files** to choose the virtual machine file. Then click on **Upload**. For example, if you created a virtual machine using VMWare Workstation, the virtual machine file might be named `Ubuntu-disk1.vmdk`.
+   ![Upload to S3](/images/4/7.png?featherlight=false&width=90pc)
 
-   ![VMWare Workstation](/images/4/0009.png?featherlight=false&width=90pc)
+2. Drag and drop the virtual machine files into this window or click **Add files** to select the virtual machine files. Then click **Upload**.
+   In this example, we created a virtual machine using VMware Workstation, and the virtual machine file is Ubuntu-disk1.vmdk.
 
-3. It may take some time for the file to be uploaded to the S3 bucket.
+   ![Select Files](/images/4/8.png?featherlight=false&width=90pc)
+![Upload Progress](/images/4/9.png?featherlight=false&width=90pc)
+3. The file upload process to the S3 bucket will take some time (approximately 40-60 minutes).
 
-   ![VMWare Workstation](/images/4/00010.png?featherlight=false&width=90pc)
+   
+   ![Upload to S3](/images/4/10.png?featherlight=false&width=90pc)
+   ![Upload to S3](/images/4/11.png?featherlight=false&width=90pc)

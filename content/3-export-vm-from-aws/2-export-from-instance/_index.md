@@ -1,51 +1,73 @@
 ---
-title : "Export virtual machine from Instance"
-date : "`r Sys.Date()`"
-weight : 2
-chapter : false
-pre : " <b> 3.2 </b> "
+title: "Export virtual machine from Instance"
+date: "2025-10-23"
+weight: 2
+chapter: false
+pre: " <b> 3.2 </b> "
 ---
 
-To export virtual machines for deployment to virtualized environments, AWS supports direct export from EC2 Instance using the AWS CLI.
-#### Export virtual machines from EC2 Instance.
+To export virtual machines for deployment to on-premises virtualization environments, AWS supports direct export from EC2 Instance through AWS CLI.
 
-1. Please access the EC2 Management console to get the Instance ID information to export.
+#### Export virtual machine from EC2 Instance
 
-![ VMWare Workstation](/images/8/0001.png?featherlight=false&width=90pc)
+1. Access the Amazon EC2 console to get the Instance ID information needed for export.
 
-2. Run the command aws ec2 create-instance-export-task to launch the process of exporting EC2 Instance to the desired format for your virtualized environment. You need to enter the following parameters:
+![EC2 Console](/images/8/1.png?featherlight=false&width=90pc)
 
-   - **--instance-id**: The Instance ID retrieved from the list of EC2 instances.
-   - **--target-environment**: Target virtualization environment (eg microsoft)
-   - **--export-to-s3-task**: Specify the exported virtual machine parameters:
-- Format (vhd)
-- S3 bucket storage (export-bucket-2021)
-- Storage path in the bucket (vms/)
-- To minimize the possibility of incorrect input, create a file named file.json to store the parameters passed to the parameter **--export-to-s3-task**
+2. Run the `aws ec2 create-instance-export-task` command to initiate the task of exporting EC2 Instance to a format suitable for the target virtualization environment. You need to enter the following parameters:
 
+   - `--instance-id`: Instance ID obtained from the EC2 instances list.
+   - `--target-environment`: Target virtualization environment (e.g., vmware)
+   - `--export-to-s3-task`: Specify the parameters of the exported virtual machine:
+     - Format (vmdk)
+     - Storage S3 bucket (export-bucket-2025-1a)
+     - Prefix in bucket (vms/)
+
+   To avoid input errors, create a JSON file `export-task.json` containing the parameters for `--export-to-s3-task`:
+
+   ```json
+   {
+     "ContainerFormat": "ova",
+     "DiskImageFormat": "VMDK", 
+     "S3Bucket": "export-bucket-2025-1a",
+     "S3Prefix": "vms/"
+   }
+   ```
+  - Then run the `aws ec2 create-instance-export-task` command to initiate the task of exporting EC2 Instance to a format suitable for the target virtualization environment.
+  ```
+  aws ec2 create-instance-export-task --region ap-southeast-1 --instance-id i-0105385d970f46b0d --target-environment vmware --export-to-s3-task file://E:\export-task.json
+  ```
+{{% notice tip %}}
+You can modify the parameters as appropriate (such as **region** and **instance id**)
+{{% /notice %}}
+
+
+
+  ![AWS CLI Export Task](/images/8/2.png?featherlight=false&width=90pc)
+
+3. The export process may take some time (approximately 1 hour 40 minutes). Use the following command to check progress:
+
+   ```
+   aws ec2 describe-export-tasks --export-task-ids <ExportTaskID>
+   ```
+
+![Check Export Task Status](/images/8/3.png?featherlight=false&width=90pc)
+
+![S3 Bucket](/images/8/4.png?featherlight=false&width=90pc)
+
+- Use the following command to check progress in table format:
 ```
-{
-"ContainerFormat": "ova",
-"DiskImageFormat": "VMDK",
-"S3Bucket": "export-bucket-2021",
-"S3Prefix": "vms/"
-}
+for /l %i in (0,0,1) do @aws ec2 describe-export-tasks --export-task-ids export-i-3735a7cb27bdb401t --query "ExportTasks[0].[State,StatusMessage]" --output table & timeout /t 20 >nul
 ```
+{{% notice tip %}}
+You can modify the parameters as appropriate (such as **export-i-3735a7cb27bdb401t** replace with your **export-task-ids**)
+{{% /notice %}}
+![S3 Bucket](/images/8/5.png?featherlight=false&width=90pc)
+![S3 Bucket](/images/8/6.png?featherlight=false&width=90pc)
+4. After completion, the virtual machine file will be saved in the specified S3 bucket (**approximately 1 hour 40 minutes**).
 
-![ VMWare Workstation](/images/8/0002.png?featherlight=false&width=90pc)
+![S3 Bucket](/images/8/7.png?featherlight=false&width=90pc)
 
-3. It will take some time to be able to export the instance to a VHD file used for deployment on a Hyper-V virtualized environment (or a VMDK file if you use VMWare Workstation). You can use aws ec2 describe-export-tasks command to check export progress
+#### Testing deployment of exported virtual machine
 
-```
-aws ec2 describe-export-tasks --export-task-ids <YourExportTaskID>
-```
-
-![ VMWare Workstation](/images/8/0003.png?featherlight=false&width=90pc)
-
-4. Once done, you will have the virtual machine's files stored in the S3 bucket.
-
-![ VMWare Workstation](/images/8/0004.png?featherlight=false&width=90pc)
-
-#### Deployment of exported virtual machine
-
-After downloading the vhd hard disk file to the on-premise system, you can try to deploy the virtual machine using this vhd file.
+After downloading the disk image file (VMDK or VHD) to the on-premises system, you can deploy the virtual machine using this file on the corresponding virtualization platform (VMware or Hyper-V).

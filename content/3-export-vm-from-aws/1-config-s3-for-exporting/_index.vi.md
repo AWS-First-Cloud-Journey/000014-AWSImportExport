@@ -1,6 +1,6 @@
 ---
 title: "Thiết lập ACL cho S3 Bucket"
-date: "`r Sys.Date()`"
+date: "2025-10-23"
 weight: 1
 chapter: false
 pre: "<b> 3.1 </b>"
@@ -16,38 +16,71 @@ Khi thực hiện export instance từ môi trường AWS sang các môi trườ
 - Trong navigation pane, chọn **Buckets**.
 - Click **Create bucket** để tạo một S3 bucket mới.
 - Tại trang Create bucket, nhập các thông tin cần thiết:
-  - **Bucket name**: Nhập tên cho bucket. Tên phải là globally unique. Ví dụ: `export-bucket-2023`
-  - **AWS Region**: Chọn region cho bucket.
+  - **Bucket name**: Nhập tên cho bucket. Tên phải là globally unique. Ví dụ: `export-bucket-2025-1a`
+  
 
-   ![Hình ảnh minh họa](/images/7/0001.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/1.png?featherlight=false&width=90pc)
 
 #### Bước 2: Cấu hình Block Public Access và Permissions
 
 1. Bỏ chọn **Block all public access** để cho phép public access. AWS sẽ hiển thị warning, bạn cần chọn **I acknowledge that the current settings might result in this bucket and the objects within becoming public**.
 
-   ![Hình ảnh minh họa](/images/7/0002.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/2.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/3.png?featherlight=false&width=90pc)
 
 2. Click **Create bucket**.
 
-   ![Hình ảnh minh họa](/images/7/0003.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/4.png?featherlight=false&width=90pc)
 
 #### Bước 3: Cấu hình Access Control List (ACL)
 
 1. Chọn **Bucket owner enforced** trong phần **Object Ownership**.
 
-   ![Hình ảnh minh họa](/images/7/0005.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/5.png?featherlight=false&width=90pc)
+    ![Hình ảnh minh họa](/images/7/6.png?featherlight=false&width=90pc)
 
 2. Enable **ACLs**, sau đó click **Save changes**.
 
-   ![Hình ảnh minh họa](/images/7/0006.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/7.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/8.png?featherlight=false&width=90pc)
 
 3. Click **Add grantee**.
 
-   ![Hình ảnh minh họa](/images/7/0007.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/9.png?featherlight=false&width=90pc)
 
 4. Nhập **Canonical ID** và chọn **Write** Objects và **Read** bucket ACL permissions, sau đó click **Save changes**.
 
-   ![Hình ảnh minh họa](/images/7/0008.png?featherlight=false&width=90pc)
+   ![Hình ảnh minh họa](/images/7/10.png?featherlight=false&width=90pc)
+   
+
+5. Thêm **Bucket Policy** 
+
+ - Vào S3 → Bucket → Permissions → Bucket policy → Edit.
+
+ - Dán policy tối thiểu sau (đổi tên bucket và prefix cho đúng):
+```json
+
+{
+  "Version":"2012-10-17",
+  "Statement":[
+    {
+      "Sid":"AllowVmImportExportToWrite",
+      "Effect":"Allow",
+      "Principal":{"CanonicalUser":"c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322"},
+      "Action":[ "s3:GetBucketAcl", "s3:PutObject" ],
+      "Resource":[
+        "arn:aws:s3:::export-bucket-2025-1a",
+        "arn:aws:s3:::export-bucket-2025-1a/exports/*"
+      ]
+    }
+  ]
+}
+
+```
+![Hình ảnh minh họa](/images/7/12.png?featherlight=false&width=90pc)
+![Hình ảnh minh họa](/images/7/13.png?featherlight=false&width=90pc)
+![Hình ảnh minh họa](/images/7/14.png?featherlight=false&width=90pc)
+
 
 **Lưu ý**: Canonical ID sẽ khác nhau tùy theo AWS Region. Dưới đây là danh sách Canonical ID cho user `vm-import-export@amazon.com` theo từng region.
 

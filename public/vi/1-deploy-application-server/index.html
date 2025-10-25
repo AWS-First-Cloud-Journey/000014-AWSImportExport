@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi" class="js csstransforms3d">
-  <head>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.133.0">
+    <meta name="generator" content="Hugo 0.148.1">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>Chuẩn bị máy ảo :: VIRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1733747562" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1733747562" rel="stylesheet">
-    <link href="/css/hybrid.css?1733747562" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1733747562" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1733747562" rel="stylesheet">
-    <link href="/css/auto-complete.css?1733747562" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1733747562" rel="stylesheet">
-    <link href="/css/theme.css?1733747562" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1733747562" rel="stylesheet">
+    <link href="/css/nucleus.css?1761386832" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1761386832" rel="stylesheet">
+    <link href="/css/hybrid.css?1761386832" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1761386832" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1761386832" rel="stylesheet">
+    <link href="/css/auto-complete.css?1761386832" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1761386832" rel="stylesheet">
+    <link href="/css/theme.css?1761386832" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1761386832" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1733747562" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1761386832" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1733747562"></script>
+    <script src="/js/jquery-3.3.1.min.js?1761386832"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1733747562"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1733747562"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1761386832"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1761386832"></script>
 <script type="text/javascript">
     
-        var baseurl = "\/\/vi";
+        var baseurl = "\/\/localhost:1313\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1733747562"></script>
+<script type="text/javascript" src="/js/search.js?1761386832"></script>
 
     
   </div>
@@ -463,7 +463,7 @@
                   
                     
                     
-                      <option id="en" value="/1-deploy-application-server/">English</option>
+                      <option id="en" value="//localhost:1313/1-deploy-application-server/">English</option>
                     
                   
               
@@ -477,7 +477,7 @@
                   
                     
                     
-                      <option id="vi" value="/vi/1-deploy-application-server/" selected>Tiếng Việt</option>
+                      <option id="vi" value="//localhost:1313/vi/1-deploy-application-server/" selected>Tiếng Việt</option>
                     
                   
               
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-12-2024</font></i>
+        <i><font color=orange>25-10-2025</font></i>
     </left>
     <left>
         <br>
@@ -611,8 +611,7 @@
 <p>Hướng dẫn này sẽ hướng dẫn bạn triển khai instance trên môi trường ảo hóa <strong>VMware Workstation</strong> trên cơ sở hạ tầng on-premises.</p>
 <h4 id="chuẩn-bị-instance-trên-môi-trường-ảo-hóa-vmware-workstation">Chuẩn bị instance trên môi trường ảo hóa VMware Workstation</h4>
 <blockquote>
-<p><strong>Lưu ý:</strong> Để thực hiện bước này, bạn cần cài đặt <strong>VMware Workstation Pro</strong>. Mặc dù phần mềm này có phí, bạn có thể sử dụng miễn phí trong 30 ngày đầu tiên.</p>
-</blockquote>
+<p><strong>Lưu ý:</strong> Để thực hiện bước này, bạn cần cài đặt <strong>VMware Workstation Pro</strong>. Mặc dù phần mềm này có phí, bạn có thể sử dụng miễn phí trong 30 ngày đầu tiên.</p></blockquote>
 <ol>
 <li>
 <p>Bắt đầu bằng việc cài đặt <strong>VMware Workstation Pro</strong> từ <a href="https://www.vmware.com/products/workstation-pro/workstation-pro-evaluation.html">đây</a>.</p>
@@ -622,48 +621,48 @@
 </li>
 <li>
 <p>Mở VMware Workstation và chọn <strong>Create a New Virtual Machine</strong>.</p>
-<p><img alt="VMware Workstation" src="/images/2/0001.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0001.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Ở màn hình <strong>Welcome to the New Virtual Machine Wizard</strong>, chọn <strong>Typical (recommended)</strong>.</p>
-<p><img alt="VMware Workstation" src="/images/2/0002.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0002.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Tại màn hình <strong>Guest Operating System Installation</strong>, chọn <strong>Image file (.iso)</strong> của phiên bản mới nhất của Ubuntu dành cho Desktop. Bạn có thể tải tệp này từ <a href="https://ubuntu.com/download/desktop">Ubuntu Releases</a>.</p>
-<p><img alt="VMware Workstation" src="/images/2/0003.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0003.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Tại màn hình <strong>Easy Install Information</strong>, nhập <strong>Username</strong> là <strong>awsstudent</strong> và đặt <strong>password</strong> tương ứng.</p>
-<p><img alt="VMware Workstation" src="/images/2/0004.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0004.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Đặt tên cho instance tại màn hình <strong>Name the Virtual Machine</strong>, ví dụ: <strong>Ubuntu</strong>.</p>
-<p><img alt="VMware Workstation" src="/images/2/0005.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0005.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Thiết lập dung lượng storage tại màn hình <strong>Specify Disk Capacity</strong>, nhập giá trị <strong>20GB</strong>.</p>
-<p><img alt="VMware Workstation" src="/images/2/0006.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0006.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Xem lại các thông số và chọn <strong>Finish</strong> để bắt đầu quá trình cài đặt.</p>
-<p><img alt="VMware Workstation" src="/images/2/0007.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0007.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Hoàn tất quá trình cài đặt hệ điều hành <strong>Ubuntu</strong> trên VMware.</p>
-<p><img alt="VMware Workstation" src="/images/2/0008.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0008.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Thực hiện cấu hình cho user.</p>
-<p><img alt="VMware Workstation" src="/images/2/0009.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/2/0009.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 <li>
 <p>Khi quá trình cài đặt và cấu hình hoàn tất, bạn cần cài đặt OpenSSH Server để có thể kết nối SSH tới instance qua các lệnh sau:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt install openssh-server
 </span></span><span style="display:flex;"><span>sudo systemctl start ssh
 </span></span><span style="display:flex;"><span>sudo systemctl enable ssh
-</span></span></code></pre></div><p><img alt="VMware Workstation" src="/images/2/00010.png?featherlight=false&width=90pc">
-<img alt="VMware Workstation" src="/images/2/00011.png?featherlight=false&width=90pc">
-<img alt="VMware Workstation" src="/images/2/00012.png?featherlight=false&width=90pc"></p>
+</span></span></code></pre></div><p><img src="/images/2/00010.png?featherlight=false&amp;width=90pc" alt="VMware Workstation">
+<img src="/images/2/00011.png?featherlight=false&amp;width=90pc" alt="VMware Workstation">
+<img src="/images/2/00012.png?featherlight=false&amp;width=90pc" alt="VMware Workstation"></p>
 </li>
 </ol>
 
@@ -923,19 +922,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1733747562"></script>
-    <script src="/js/jquery.sticky.js?1733747562"></script>
-    <script src="/js/featherlight.min.js?1733747562"></script>
-    <script src="/js/highlight.pack.js?1733747562"></script>
+    <script src="/js/clipboard.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1761386832"></script>
+    <script src="/js/jquery.sticky.js?1761386832"></script>
+    <script src="/js/featherlight.min.js?1761386832"></script>
+    <script src="/js/highlight.pack.js?1761386832"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1733747562"></script>
-    <script src="/js/learn.js?1733747562"></script>
-    <script src="/js/hugo-learn.js?1733747562"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1761386832"></script>
+    <script src="/js/learn.js?1761386832"></script>
+    <script src="/js/hugo-learn.js?1761386832"></script>
 
-    <link href="/mermaid/mermaid.css?1733747562" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1733747562"></script>
+    <link href="/mermaid/mermaid.css?1761386832" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1761386832"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

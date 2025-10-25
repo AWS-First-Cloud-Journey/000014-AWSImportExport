@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="js csstransforms3d">
-  <head>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.133.0">
+    <meta name="generator" content="Hugo 0.148.1">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>Import virtual machine to AWS :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1733747562" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1733747562" rel="stylesheet">
-    <link href="/css/hybrid.css?1733747562" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1733747562" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1733747562" rel="stylesheet">
-    <link href="/css/auto-complete.css?1733747562" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1733747562" rel="stylesheet">
-    <link href="/css/theme.css?1733747562" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1733747562" rel="stylesheet">
+    <link href="/css/nucleus.css?1761386832" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1761386832" rel="stylesheet">
+    <link href="/css/hybrid.css?1761386832" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1761386832" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1761386832" rel="stylesheet">
+    <link href="/css/auto-complete.css?1761386832" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1761386832" rel="stylesheet">
+    <link href="/css/theme.css?1761386832" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1761386832" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1733747562" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1761386832" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1733747562"></script>
+    <script src="/js/jquery-3.3.1.min.js?1761386832"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1733747562"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1733747562"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1761386832"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1761386832"></script>
 <script type="text/javascript">
     
-        var baseurl = "\/";
+        var baseurl = "\/\/localhost:1313\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1733747562"></script>
+<script type="text/javascript" src="/js/search.js?1761386832"></script>
 
     
   </div>
@@ -229,7 +229,7 @@
         
         ">
       <a href="/2-import-vm-to-aws/4-deploy-imported-vm/">
-           <b> 2.4 </b> Deploy Instance from AMI
+          <b> 2.4 </b>Deploy Instance from AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -295,7 +295,7 @@
         
         ">
       <a href="/3-export-vm-from-aws/1-config-s3-for-exporting/">
-           <b> 3.1 </b> Setting up S3 bucket ACL
+          <b> 3.1 </b>Setting up S3 bucket ACL
           
             <i class="fas fa-check read-icon"></i>
           
@@ -463,7 +463,7 @@
                   
                     
                     
-                      <option id="en" value="/2-import-vm-to-aws/3-import-vm-to-ami/" selected>English</option>
+                      <option id="en" value="//localhost:1313/2-import-vm-to-aws/3-import-vm-to-ami/" selected>English</option>
                     
                   
               
@@ -477,7 +477,7 @@
                   
                     
                     
-                      <option id="vi" value="/vi/2-import-vm-to-aws/3-import-vm-to-ami/">Tiếng Việt</option>
+                      <option id="vi" value="//localhost:1313/vi/2-import-vm-to-aws/3-import-vm-to-ami/">Tiếng Việt</option>
                     
                   
               
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-12-2024</font></i>
+        <i><font color=orange>25-10-2025</font></i>
     </left>
     <left>
         <br>
@@ -584,7 +584,8 @@
   <ul>
     <li>
       <ul>
-        <li></li>
+        <li><a href="#create-iam-role-vmimport">Create IAM role vmimport</a></li>
+        <li><a href="#import-virtual-machine-to-ami">Import virtual machine to AMI</a></li>
       </ul>
     </li>
   </ul>
@@ -612,143 +613,115 @@
 
 
 
-	<p>In this step, you will create a role named <strong>vmimport</strong> and import the virtual machine that was uploaded to the S3 Bucket in the previous step into an AMI. The entire process will be handled with the AWS CLI.</p>
-<h4 id="create-vmimport-role">Create vmimport role</h4>
-<p>Before performing the Import of virtual machines into AWS. You need to check the role required for this implementation.</p>
+	<p>In this step, you will create an IAM role named <strong>vmimport</strong> and import the virtual machine that was uploaded to the Amazon S3 bucket in the previous step into an Amazon Machine Image (AMI). The entire process will be performed using the AWS Command Line Interface (CLI).</p>
+<h3 id="create-iam-role-vmimport">Create IAM role vmimport</h3>
+<p><img src="/images/5/1.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+Before importing the virtual machine into AWS, you need to create the necessary IAM role.</p>
 <ol>
-<li>Access the IAM Management console.</li>
-<li>In the navigation bar, select Roles</li>
+<li>Create a file named <code>trust-policy.json</code> to allow the VM Import/Export service to assume the vmimport role:</li>
 </ol>
-<p><img alt=" VMWare Workstation" src="/images/5/0001.png?featherlight=false&width=90pc"></p>
-<ol start="3">
-<li>If you do not see the vmimport role, proceed to create the vmimport role.</li>
-<li>Create a file named trust-policy.json to allow the VM Import/Export service to accept your upcoming vmimport role.</li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;Statement&#34;</span>: [
+</span></span><span style="display:flex;"><span>      {
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Principal&#34;</span>: { <span style="color:#f92672">&#34;Service&#34;</span>: <span style="color:#e6db74">&#34;vmie.amazonaws.com&#34;</span> },
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;sts:AssumeRole&#34;</span>,
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;Condition&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;StringEquals&#34;</span>:{
+</span></span><span style="display:flex;"><span>               <span style="color:#f92672">&#34;sts:Externalid&#34;</span>: <span style="color:#e6db74">&#34;vmimport&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>         }
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>   ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ol start="2">
+<li>Use the AWS CLI create-role command to create the vmimport IAM role and assign the trust policy:</li>
 </ol>
-<pre tabindex="0"><code>{
-   &#34;Version&#34;: &#34;2012-10-17&#34;,
-   &#34;Statement&#34;: [
-      {
-         &#34;Effect&#34;: &#34;Allow&#34;,
-         &#34;Principal&#34;: { &#34;Service&#34;: &#34;vmie.amazonaws.com&#34; },
-         &#34;Action&#34;: &#34;sts:AssumeRole&#34;,
-         &#34;Condition&#34;: {
-            &#34;StringEquals&#34;:{
-               &#34;sts:Externalid&#34;: &#34;vmimport&#34;
-            }
-         }
-      }
-   ]
-}
-</code></pre><ol start="5">
-<li>Use the create-role command to create an IAM role named vmimport and assign <strong>trust-policy.jjson</strong> to the parameter <strong><code>--assume-role-policy-document</code></strong></li>
+<pre tabindex="0"><code>aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file://E:\trust-policy.json&#34;
+</code></pre><p><img src="/images/5/2.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+<img src="/images/5/3.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+3. Check the created role in the IAM console.
+<img src="/images/5/3.1.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+4. View the Trust relationships of the role.
+<img src="/images/5/3.2.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+5. Create a file <code>role-policy.json</code> containing the necessary IAM policies:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Statement&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetBucketLocation&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetObject&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:ListBucket&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-2025-1a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::import-bucket-2025-1a/*&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetBucketLocation&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetObject&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:ListBucket&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:PutObject&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;s3:GetBucketAcl&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket-2025-1a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket-2025-1a/*&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:ModifySnapshotAttribute&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:CopySnapshot&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:RegisterImage&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ec2:Describe*&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ol start="6">
+<li>Attach the policy to the vmimport role using the AWS CLI put-role-policy command:</li>
 </ol>
-<pre tabindex="0"><code># replace &#34;E:\trust-policy.json&#34; with the path to the trust-policy.json file on your environment
-aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file://E:\trust-policy.json&#34;
-</code></pre><p><img alt=" VMWare Workstation" src="/images/5/0007.png?featherlight=false&width=90pc"></p>
-<ol start="6">
-<li>Check the created role.</li>
-</ol>
-<p><img alt=" VMWare Workstation" src="/images/5/0008.png?featherlight=false&width=90pc"></p>
-<ol start="7">
-<li>See <strong>Trust relationships</strong></li>
-</ol>
-<p><img alt=" VMWare Workstation" src="/images/5/0009.png?featherlight=false&width=90pc"></p>
-<ol start="8">
-<li>Create a file role-policy.json containing the following policies to allow the IAM role to access buckets containing virtual machines to exercise the permissions in the &ldquo;Action&rdquo; section:. Inside:</li>
-</ol>
-<ul>
-<li>disk-image-file-bucket is the name of the S3 bucket used to store the exported files from onpremise (import-bucket-2023 in this example).</li>
-<li>export-bucket is the name of the S3 bucket used to export the ec2 instance that will be used for the Export VM from AWS later.</li>
-</ul>
-<pre tabindex="0"><code>{
-   &#34;Version&#34;:&#34;2012-10-17&#34;,
-   &#34;Statement&#34;:[
-      {
-         &#34;Effect&#34;: &#34;Allow&#34;,
-         &#34;Action&#34;: [
-            &#34;s3:GetBucketLocation&#34;,
-            &#34;s3:GetObject&#34;,
-            &#34;s3:ListBucket&#34; 
-         ],
-         &#34;Resource&#34;: [
-            &#34;arn:aws:s3:::disk-image-file-bucket&#34;,
-            &#34;arn:aws:s3:::disk-image-file-bucket/*&#34;
-         ]
-      },
-      {
-         &#34;Effect&#34;: &#34;Allow&#34;,
-         &#34;Action&#34;: [
-            &#34;s3:GetBucketLocation&#34;,
-            &#34;s3:GetObject&#34;,
-            &#34;s3:ListBucket&#34;,
-            &#34;s3:PutObject&#34;,
-            &#34;s3:GetBucketAcl&#34;
-         ],
-         &#34;Resource&#34;: [
-            &#34;arn:aws:s3:::export-bucket&#34;,
-            &#34;arn:aws:s3:::export-bucket/*&#34;
-         ]
-      },
-      {
-         &#34;Effect&#34;: &#34;Allow&#34;,
-         &#34;Action&#34;: [
-            &#34;ec2:ModifySnapshotAttribute&#34;,
-            &#34;ec2:CopySnapshot&#34;,
-            &#34;ec2:RegisterImage&#34;,
-            &#34;ec2:Describe*&#34;
-         ],
-         &#34;Resource&#34;: &#34;*&#34;
-      }
-   ]
-}
-</code></pre><ul>
-<li>Use the following command to assign the roles described in the role-policy.json file to the created vmimport role</li>
-</ul>
 <pre tabindex="0"><code>aws iam put-role-policy --role-name vmimport --policy-name vmimport --policy-document &#34;file://E:\role-policy.json&#34;
-</code></pre><p><img alt=" VMWare Workstation" src="/images/5/00010.png?featherlight=false&width=90pc"></p>
-<ol start="9">
-<li>Check permissions. You can also check to see if the vmimport role has been successfully created by going to the IAM Management Console and selecting the role. You can also edit the role policy directly by selecting Edit policy.</li>
+</code></pre><p><img src="/images/5/4.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<ol start="7">
+<li>Check the role permissions in the IAM console.
+<img src="/images/5/4.1.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></li>
 </ol>
-<p><img alt=" VMWare Workstation" src="/images/5/00011.png?featherlight=false&width=90pc"></p>
-<h4 id="import-virtual-machine-to-ami">Import virtual machine to AMI</h4>
-<p>We will use the AWS CLI to launch the Import virtual machine to AMI process.</p>
+<h3 id="import-virtual-machine-to-ami">Import virtual machine to AMI</h3>
+<p>Use the AWS CLI to import the virtual machine to AMI:</p>
 
-<div class="notices warning" ><p>For On-premise virtual machines, make sure you are not using UEFI boot for the virtual machine. UEFI boot is not supported on AWS. The conversion will fail and an error ClientError: EFI partition detected will appear. UEFI booting is not supported in EC2.</p>
+<div class="notices warning" ><p>Ensure that the on-premise virtual machine does not use UEFI boot as Amazon EC2 does not support it.</p>
 </div>
 
 
-<div class="notices warning" ><p>For Linux VMs, check for the latest kernel version supported by AWS. Newer kernels that support AWS won&rsquo;t do it. Operating System Requirements can be found at <a href="https://docs.aws.amazon.com/vm-import/latest/userguide/vmie_prereqs.html#vmimport-operating-systems">Operating System Requirements</a></p>
+<div class="notices warning" ><p>For Linux virtual machines, check the kernel version supported by AWS. Refer to <a href="https://docs.aws.amazon.com/vm-import/latest/userguide/vmie_prereqs.html#vmimport-operating-systems">OS requirements</a>.</p>
 </div>
 
 <ol>
-<li>In Terminal on Linux (or Command Prompt/Power Shell on Windows), run the command aws ec2 import-image to start importing the exported virtual machine and convert it to AMI. The following settings are relevant:</li>
+<li>Run the AWS CLI ec2 import-image command:</li>
 </ol>
-<ul>
-<li><strong>&ndash;deescription</strong>: Set description for AMI</li>
-<li><strong>&ndash;disk-ccontainers</strong>: Contains information identifying virtual machine files such as:</li>
-<li>Format format (eg: vhdx or vmdk)</li>
-<li>Storage bucket (eg import-bucket-2023)</li>
-<li>File path (e.g. Ubuntu.vhdx or Ubuntu-disk1.vmdk)</li>
-</ul>
-<pre tabindex="0"><code>aws ec2 import-image --description &#34;VM Image&#34; --disk-containers Format=vhdx,UserBucket=&#34;{S3Bucket=import-bucket-2021,S3Key=Ubuntu.vhdx}&#34;
-</code></pre><p><img alt=" VMWare Workstation" src="/images/5/00012.png?featherlight=false&width=90pc"></p>
-
-<div class="notices warning" ><p>If when running the command you get the error An error occurred (InvalidParameter) when calling the ImportImage operation: The service role vmimport provided does not exist or does not have sufficient permissions, check the step of creating the vmimport role and make sure the role has been created and set up enough permissions.</p>
-</div>
-
-<ol start="2">
-<li>It will take 5-10 minutes depending on the size of the virtual machine for AWS to convert the virtual machine into an AMI.</li>
-</ol>
-<p><img alt=" VMWare Workstation" src="/images/5/00013.png?featherlight=false&width=90pc"></p>
-<p><img alt=" VMWare Workstation" src="/images/5/00014.png?featherlight=false&width=90pc"></p>
+<pre tabindex="0"><code>aws ec2 import-image --description &#34;VM Image&#34; --disk-containers Format=vmdk,UserBucket=&#34;{S3Bucket=import-bucket-2025-1a,S3Key=Unbutu-disk1.vmdk}&#34;
+</code></pre><p><img src="/images/5/5.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
+<p><img src="/images/5/7.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation">
+2. The import process may take 5-10 minutes depending on the virtual machine size.</p>
 <ol start="3">
-<li>Once completed, we will see in the AMI list there will be one more AMI with the AMI name being the task id we created above.</li>
+<li>
+<p>After completion, the new AMI will appear in the AMIs list with the AMI name being the task ID.</p>
+</li>
+<li>
+<p>Check to ensure the Amazon EBS volume is not encrypted.</p>
+</li>
 </ol>
-<p><img alt=" VMWare Workstation" src="/images/5/00015.png?featherlight=false&width=90pc"></p>
-<ol start="4">
-<li>You must check that EBS is not <strong>Encrypted</strong></li>
-</ol>
-<p><img alt=" VMWare Workstation" src="/images/5/00016.png?featherlight=false&width=90pc"></p>
+<p><img src="/images/5/8.png?featherlight=false&amp;width=90pc" alt=" VMWare Workstation"></p>
 
 
 
@@ -1013,19 +986,19 @@ aws iam create-role --role-name vmimport --assume-role-policy-document &#34;file
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1733747562"></script>
-    <script src="/js/jquery.sticky.js?1733747562"></script>
-    <script src="/js/featherlight.min.js?1733747562"></script>
-    <script src="/js/highlight.pack.js?1733747562"></script>
+    <script src="/js/clipboard.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1761386832"></script>
+    <script src="/js/jquery.sticky.js?1761386832"></script>
+    <script src="/js/featherlight.min.js?1761386832"></script>
+    <script src="/js/highlight.pack.js?1761386832"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1733747562"></script>
-    <script src="/js/learn.js?1733747562"></script>
-    <script src="/js/hugo-learn.js?1733747562"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1761386832"></script>
+    <script src="/js/learn.js?1761386832"></script>
+    <script src="/js/hugo-learn.js?1761386832"></script>
 
-    <link href="/mermaid/mermaid.css?1733747562" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1733747562"></script>
+    <link href="/mermaid/mermaid.css?1761386832" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1761386832"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

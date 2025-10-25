@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="js csstransforms3d">
-  <head>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.133.0">
+    <meta name="generator" content="Hugo 0.148.1">
     <meta name="description" content="">
 <meta name="author" content="journeyoftheaverageguy@gmail.com">
 
@@ -12,21 +12,21 @@
     <title>Setting up S3 bucket ACL :: IRTUAL MACHINE (VM) IMPORT/EXPORT</title>
 
     
-    <link href="/css/nucleus.css?1733747562" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1733747562" rel="stylesheet">
-    <link href="/css/hybrid.css?1733747562" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1733747562" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1733747562" rel="stylesheet">
-    <link href="/css/auto-complete.css?1733747562" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1733747562" rel="stylesheet">
-    <link href="/css/theme.css?1733747562" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1733747562" rel="stylesheet">
+    <link href="/css/nucleus.css?1761386832" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1761386832" rel="stylesheet">
+    <link href="/css/hybrid.css?1761386832" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1761386832" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1761386832" rel="stylesheet">
+    <link href="/css/auto-complete.css?1761386832" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1761386832" rel="stylesheet">
+    <link href="/css/theme.css?1761386832" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1761386832" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1733747562" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1761386832" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1733747562"></script>
+    <script src="/js/jquery-3.3.1.min.js?1761386832"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1733747562"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1733747562"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1761386832"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1761386832"></script>
 <script type="text/javascript">
     
-        var baseurl = "\/";
+        var baseurl = "\/\/localhost:1313\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1733747562"></script>
+<script type="text/javascript" src="/js/search.js?1761386832"></script>
 
     
   </div>
@@ -229,7 +229,7 @@
         
         ">
       <a href="/2-import-vm-to-aws/4-deploy-imported-vm/">
-           <b> 2.4 </b> Deploy Instance from AMI
+          <b> 2.4 </b>Deploy Instance from AMI
           
             <i class="fas fa-check read-icon"></i>
           
@@ -295,7 +295,7 @@
         
         ">
       <a href="/3-export-vm-from-aws/1-config-s3-for-exporting/">
-           <b> 3.1 </b> Setting up S3 bucket ACL
+          <b> 3.1 </b>Setting up S3 bucket ACL
           
             <i class="fas fa-check read-icon"></i>
           
@@ -463,7 +463,7 @@
                   
                     
                     
-                      <option id="en" value="/3-export-vm-from-aws/1-config-s3-for-exporting/" selected>English</option>
+                      <option id="en" value="//localhost:1313/3-export-vm-from-aws/1-config-s3-for-exporting/" selected>English</option>
                     
                   
               
@@ -477,7 +477,7 @@
                   
                     
                     
-                      <option id="vi" value="/vi/3-export-vm-from-aws/1-config-s3-for-exporting/">Tiếng Việt</option>
+                      <option id="vi" value="//localhost:1313/vi/3-export-vm-from-aws/1-config-s3-for-exporting/">Tiếng Việt</option>
                     
                   
               
@@ -515,7 +515,7 @@
     <br>
     <br>
         <b> Last Updated </b> <br>
-        <i><font color=orange>10-12-2024</font></i>
+        <i><font color=orange>25-10-2025</font></i>
     </left>
     <left>
         <br>
@@ -612,65 +612,107 @@
 
 
 
-	<h4 id="exporting-aws-instances-to-virtualized-environments-and-s3-bucket-setup">Exporting AWS Instances to Virtualized Environments and S3 Bucket Setup</h4>
-<p>When exporting instances from AWS to virtualized environment formats, you need to store them in an S3 bucket. The following steps guide you through the process:</p>
-<h4 id="1-create-an-s3-bucket-for-export">1. Create an S3 Bucket for Export</h4>
+	<h4 id="guide-to-storing-export-files-on-amazon-s3-bucket">Guide to storing Export files on Amazon S3 Bucket</h4>
+<p>When exporting instances from AWS environment to other virtualization environments, storing them on S3 bucket is very important.</p>
+<h4 id="step-1-create-s3-bucket-to-store-export-files">Step 1: Create S3 Bucket to store Export files</h4>
 <ul>
-<li>Access the Amazon S3 Management console.</li>
-<li>In the navigation bar, select &ldquo;Buckets.&rdquo;</li>
-<li>Click &ldquo;Create bucket&rdquo; to initiate the creation of a new S3 bucket.</li>
-<li>On the &ldquo;Create bucket&rdquo; page, configure the parameters for the S3 bucket:
+<li>
+<p>Access <a href="https://console.aws.amazon.com/s3/">Amazon S3 Management Console</a>.</p>
+</li>
+<li>
+<p>In the navigation pane, select <strong>Buckets</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Create bucket</strong> to create a new S3 bucket.</p>
+</li>
+<li>
+<p>On the Create bucket page, enter the necessary information:</p>
 <ul>
-<li><strong>Bucket name:</strong> Choose a unique and non-duplicate name for the bucket (e.g., import-bucket-2021).</li>
-<li><strong>Region:</strong> Select the storage region for the bucket.</li>
+<li><strong>Bucket name</strong>: Enter a name for the bucket. The name must be globally unique. Example: <code>export-bucket-2025-1a</code></li>
 </ul>
+<p><img src="/images/7/1.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
 </li>
 </ul>
-<p><img alt="S3 Bucket Creation" src="/images/7/0001.png?featherlight=false&width=90pc"></p>
-<h4 id="2-allowing-public-access">2. Allowing Public Access</h4>
-<p>Uncheck the &ldquo;Block all public access&rdquo; option to enable public access. AWS will issue a warning; acknowledge it by selecting &ldquo;I acknowledge that the current settings might result in this bucket and the objects within becoming public.&rdquo;</p>
-<p><img alt="Public Access Warning" src="/images/7/0002.png?featherlight=false&width=90pc"></p>
-<h4 id="3-finalize-bucket-creation">3. Finalize Bucket Creation</h4>
-<p>Select &ldquo;Create bucket&rdquo; to complete the creation process.</p>
-<p><img alt="Bucket Creation Completion" src="/images/7/0003.png?featherlight=false&width=90pc"></p>
-<h4 id="4-edit-access-control-list-acl">4. Edit Access Control List (ACL)</h4>
-<p>Edit the Access Control List (ACL) by choosing &ldquo;bucket owner enforced.&rdquo;</p>
-<p><img alt="Edit ACL" src="/images/7/0005.png?featherlight=false&width=90pc"></p>
-<h4 id="5-enable-acls-and-save-changes">5. Enable ACLs and Save Changes</h4>
-<p>Enable &ldquo;ACLs enabled&rdquo; and save the changes.</p>
-<p><img alt="Enable ACLs" src="/images/7/0006.png?featherlight=false&width=90pc"></p>
-<h4 id="6-grant-permissions">6. Grant Permissions</h4>
-<ul>
-<li>Select &ldquo;Add grantee.&rdquo;</li>
-<li>Enter the <strong>Canonical ID</strong> and select permissions:
-<ul>
-<li>&ldquo;Write&rdquo; Objects</li>
-<li>&ldquo;Read&rdquo; for the <strong>Bucket ACL</strong></li>
-</ul>
+<h4 id="step-2-configure-block-public-access-and-permissions">Step 2: Configure Block Public Access and Permissions</h4>
+<ol>
+<li>
+<p>Uncheck <strong>Block all public access</strong> to allow public access. AWS will display a warning, you need to select <strong>I acknowledge that the current settings might result in this bucket and the objects within becoming public</strong>.</p>
+<p><img src="/images/7/2.png?featherlight=false&amp;width=90pc" alt="Illustration">
+<img src="/images/7/3.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
 </li>
-<li>Save the changes.</li>
+<li>
+<p>Click <strong>Create bucket</strong>.</p>
+<p><img src="/images/7/4.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
+</li>
+</ol>
+<h4 id="step-3-configure-access-control-list-acl">Step 3: Configure Access Control List (ACL)</h4>
+<ol>
+<li>
+<p>Select <strong>Bucket owner enforced</strong> in the <strong>Object Ownership</strong> section.</p>
+<p><img src="/images/7/5.png?featherlight=false&amp;width=90pc" alt="Illustration">
+<img src="/images/7/6.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
+</li>
+<li>
+<p>Enable <strong>ACLs</strong>, then click <strong>Save changes</strong>.</p>
+<p><img src="/images/7/7.png?featherlight=false&amp;width=90pc" alt="Illustration">
+<img src="/images/7/8.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
+</li>
+<li>
+<p>Click <strong>Add grantee</strong>.</p>
+<p><img src="/images/7/9.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
+</li>
+<li>
+<p>Enter <strong>Canonical ID</strong> and select <strong>Write</strong> Objects and <strong>Read</strong> bucket ACL permissions, then click <strong>Save changes</strong>.</p>
+<p><img src="/images/7/10.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
+</li>
+<li>
+<p>Add <strong>Bucket Policy</strong></p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Go to S3 → Bucket → Permissions → Bucket policy → Edit.</p>
+</li>
+<li>
+<p>Paste the following minimum policy (change bucket name and prefix accordingly):</p>
+</li>
 </ul>
-<p><img alt="Grant Permissions" src="/images/7/0007.png?featherlight=false&width=90pc"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Version&#34;</span>:<span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Statement&#34;</span>:[
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Sid&#34;</span>:<span style="color:#e6db74">&#34;AllowVmImportExportToWrite&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>:<span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Principal&#34;</span>:{<span style="color:#f92672">&#34;CanonicalUser&#34;</span>:<span style="color:#e6db74">&#34;c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322&#34;</span>},
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>:[ <span style="color:#e6db74">&#34;s3:GetBucketAcl&#34;</span>, <span style="color:#e6db74">&#34;s3:PutObject&#34;</span> ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>:[
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket-2025-1a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:s3:::export-bucket-2025-1a/exports/*&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><img src="/images/7/12.png?featherlight=false&amp;width=90pc" alt="Illustration">
+<img src="/images/7/13.png?featherlight=false&amp;width=90pc" alt="Illustration">
+<img src="/images/7/14.png?featherlight=false&amp;width=90pc" alt="Illustration"></p>
+<p><strong>Note</strong>: Canonical ID will vary depending on AWS Region. Below is the list of Canonical IDs for user <code>vm-import-export@amazon.com</code> by region.</p>
+<h4 id="list-of-canonical-ids-for-user--by-aws-region">List of Canonical IDs for user <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a> by AWS Region:</h4>
 <blockquote>
-<p><strong>Note:</strong> The <strong>Canonical ID</strong> varies for different regions. Refer to the Canonical ID list below for the appropriate ID for each region.</p>
-</blockquote>
-<h4 id="canonical-id-list-of-user-vm-import-exportamazoncom-by-region">Canonical ID list of user <a href="mailto:vm-import-export@amazon.com">vm-import-export@amazon.com</a> by Region:</h4>
-<ul>
-<li><strong>Africa (Cape Town):</strong>
-<code>3f7744aeebaf91dd60ab135eb1cf908700c8d2bc9133e61261e6c582be6e33ee</code></li>
-<li><strong>Asia Pacific (Hong Kong):</strong>
-<code>97ee7ab57cc9b5034f31e107741a968e595c0d7a19ec23330eae8d045a46edfb</code></li>
-<li><strong>Europe (Milan):</strong>
-<code>04636d9a349e458b0c1cbf1421858b9788b4ec28b066148d4907bb15c52b5b9c</code></li>
-<li><strong>Middle East (Bahrain):</strong>
-<code>aa763f2cf70006650562c62a09433f04353db3cba6ba6aeb3550fdc8065d3d9f</code></li>
-<li><strong>China (Beijing):</strong>
-<code>834bafd86b15b6ca71074df0fd1f93d234b9d5e848a2cb31f880c149003ce36f</code></li>
-<li><strong>AWS GovCloud (US):</strong>
-<code>af913ca13efe7a94b88392711f6cfc8aa07c9d1454d4f190a624b126733a5602</code></li>
-<li><strong>All other Regions:</strong>
-<code>c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322</code></li>
-</ul>
+<p><strong>Africa (Cape Town)</strong><br>
+<code>3f7744aeebaf91dd60ab135eb1cf908700c8d2bc9133e61261e6c582be6e33ee</code></p>
+<p><strong>Asia Pacific (Hong Kong)</strong><br>
+<code>97ee7ab57cc9b5034f31e107741a968e595c0d7a19ec23330eae8d045a46edfb</code></p>
+<p><strong>Europe (Milan)</strong><br>
+<code>04636d9a349e458b0c1cbf1421858b9788b4ec28b066148d4907bb15c52b5b9c</code></p>
+<p><strong>Middle East (Bahrain)</strong><br>
+<code>aa763f2cf70006650562c62a09433f04353db3cba6ba6aeb3550fdc8065d3d9f</code></p>
+<p><strong>China (Beijing)</strong><br>
+<code>834bafd86b15b6ca71074df0fd1f93d234b9d5e848a2cb31f880c149003ce36f</code></p>
+<p><strong>AWS GovCloud (US)</strong><br>
+<code>af913ca13efe7a94b88392711f6cfc8aa07c9d1454d4f190a624b126733a5602</code></p>
+<p><strong>Other Regions</strong><br>
+<code>c4d8eabf8db69dbe46bfe0e517100c554f01200b104d59cd408e777ba442a322</code></p></blockquote>
 
 
 
@@ -932,19 +974,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.min.js?1733747562"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1733747562"></script>
-    <script src="/js/jquery.sticky.js?1733747562"></script>
-    <script src="/js/featherlight.min.js?1733747562"></script>
-    <script src="/js/highlight.pack.js?1733747562"></script>
+    <script src="/js/clipboard.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.min.js?1761386832"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1761386832"></script>
+    <script src="/js/jquery.sticky.js?1761386832"></script>
+    <script src="/js/featherlight.min.js?1761386832"></script>
+    <script src="/js/highlight.pack.js?1761386832"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1733747562"></script>
-    <script src="/js/learn.js?1733747562"></script>
-    <script src="/js/hugo-learn.js?1733747562"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1761386832"></script>
+    <script src="/js/learn.js?1761386832"></script>
+    <script src="/js/hugo-learn.js?1761386832"></script>
 
-    <link href="/mermaid/mermaid.css?1733747562" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1733747562"></script>
+    <link href="/mermaid/mermaid.css?1761386832" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1761386832"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

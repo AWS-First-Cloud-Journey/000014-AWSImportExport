@@ -1,6 +1,6 @@
 ---
 title: "Export Virtual Machine from On-premises"
-date: "`r Sys.Date()`"
+date: "2025-10-23"
 weight: 1
 chapter: false
 pre: " <b> 2.1 </b> "
